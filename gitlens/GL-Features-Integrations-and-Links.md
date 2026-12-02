@@ -37,7 +37,7 @@ Features marked with <span style="color: #888;">`PRO`</span> require a [trial or
 
 For workflows and examples, see [Integrations](/gitlens/gl-integrations/).
 
-GitLens integrates with many remote providers, including GitHub, GitHub Enterprise, GitLab, Gitea, Gerrit, Bitbucket, Bitbucket Server, and Azure DevOps. You can also define [custom remote providers](/gitlens/gitlens-settings/#remote-provider-integration-settings) or [remote providers with custom domains](/gitlens/gitlens-settings/#remote-provider-integration-settings).
+GitLens integrates with remote providers including GitHub, GitHub Enterprise, GitLab, Gitea, Gerrit, Bitbucket, Bitbucket Server, and Azure DevOps. You can also define [custom remote providers](/gitlens/gitlens-settings/#remote-provider-integration-settings) or [remote providers with custom domains](/gitlens/gitlens-settings/#remote-provider-integration-settings).
 
 Basic integrations offer issue and pull request autolinking. Richer integrations, like GitHub or GitLab, include:
 
@@ -73,7 +73,7 @@ The GitHub and GitLab integrations connect through your GitKraken account at [gi
 
 To connect an integration:
 
-1. Open the Command Palette (`Cmd`/`Ctrl`+`Shift`+`P`).
+1. Open the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>).
 2. Run `GitLens: Manage Integrations...`.
 
 Or select the account button (your avatar and plan) in the Commit Graph header, then select the **Integrations** row (or **Set up integrations** if none are connected) to open the integrations settings in GitLens Settings.
@@ -114,7 +114,7 @@ After you connect, autolink hovers show more context: your GitHub Enterprise Ser
 To connect either integration:
 
 1. Open `settings.json`:
-   - Use the Command Palette (`Cmd`/`Ctrl` + `Shift` + `P`) > **Preferences: Open User Settings (JSON)**
+   - Use the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>) > **Preferences: Open User Settings (JSON)**
 
 2. Add a `gitlens.remotes` entry specifying the domain and type:
 
@@ -214,7 +214,7 @@ Deep Links are URLs that open specific GitLens resources. Share them to point te
 - **Search & Compare** — Link to comparisons in the [Search & Compare view](/gitlens/side-bar/#search-compare-view). Right-click a comparison, hover over _Share_, and select _Copy Link to Comparison_.
 - **GitKraken Workspaces** — Link to a [GitKraken Workspace](/gitlens/side-bar/#workspaces). Right-click a Workspace, hover over _Share_, and select _Copy Link to Workspace_.
 - **Commit Graph** — Link to remote repositories, commits, branches, and tags in the [Commit Graph](/gitlens/gl-features-commit-graph-and-history/#commit-graph). Right-click the resource, hover over _Share_, and select _Copy Link to <resource>_.
-- **Files or Lines** — Link to specific files or lines of code. Right-click highlighted lines or a file, hover over _Share_, and select _Copy vscode.dev Link_.
+- **Files or Lines** — Link to specific files or lines of code. Select the lines, right-click the line numbers, hover over _Share_, and select _Copy Link to Code_. To link to the whole file, select _Copy Link to File_ instead. In GitLens views, right-click a file, hover over _Share_, and select _Copy Link to File_.
 - **Cloud Patches** — Link to a [Cloud Patch](/gitlens/gl-features-pull-requests-and-collaboration/#cloud-patches-preview). After generating a Cloud Patch, click _Copy Link_ from the success prompt.
 
 <figure>

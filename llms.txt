@@ -2,43 +2,84 @@
 
 > GitLens documentation — the #1 Git extension for Visual Studio Code. Supercharge your Git workflows with blame, code history, commit graphs, and more.
 
-## Getting Started
+## Home
 
+- [GitLens Documentation](https://help.gitkraken.com/gitlens/gitlens-docs-home/): What GitLens is, what it does, and where to go in the GitLens Help Center for the Commit Graph, coding agents, worktrees, AI review, Launchpad, blame, integrations, settings, and support.
+
+## Start Here
+
+- [Start Here with GitLens](https://help.gitkraken.com/gitlens/gl-start-here/): Install GitLens, connect your Git host, learn the GitLens views and the Commit Graph, and manage your account and settings.
 - [Get Started with GitLens](https://help.gitkraken.com/gitlens/gitlens-home/): Install GitLens in VS Code or a VS Code-based IDE and try the Commit Graph, inline blame, Launchpad, worktrees, AI Review, Commit Composer, and collaboration features for the first time. No account is needed to start; sign in when you want to connect your Git host or start a Pro trial.
-
-## Documentation Pages
-
-- [Accelerate PR Reviews](https://help.gitkraken.com/gitlens/gl-accelerate-pr-reviews/): Explore how GitLens helps streamline pull request reviews using Launchpad and Worktrees.
-- [Cleaning Up and Preparing Work for Review](https://help.gitkraken.com/gitlens/gl-workflow-cleanup-prepare-for-review/): Use Git intelligence to transform iterative work into clean, reviewable history
-- [GitKraken Account – GitLens](https://help.gitkraken.com/gitlens/gl-gk-account/): Learn how to create and manage your GitKraken account for GitLens features.
-- [GitKraken AI Features in GitLens](https://help.gitkraken.com/gitlens/gl-gk-ai/): Use GitKraken AI in GitLens to write commit and stash messages, explain changes, generate changelogs and pull requests, review changes, and resolve rebase conflicts.
-- [GitLens Cloud Patches](https://help.gitkraken.com/gitlens/gl-cloud-patches/): Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration.
-- [GitLens Code Suggest](https://help.gitkraken.com/gitlens/gl-code-suggest/): Use GitLens Code Suggest to propose edits and code review suggestions across entire projects in GitHub repositories.
-- [GitLens Commit Graph](https://help.gitkraken.com/gitlens/gl-commit-graph/): Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code.
-- [GitLens Community vs. GitLens Pro](https://help.gitkraken.com/gitlens/gitlens-community-vs-gitlens-pro/): Learn the differences between GitLens Community and GitLens Pro
-- [GitLens FAQ](https://help.gitkraken.com/gitlens/gitlens-faq/): Frequently asked questions about GitLens and GitKraken account integration.
-- [GitLens Features](https://help.gitkraken.com/gitlens/gitlens-features/): Learn how to use GitLens in VS Code to see blame and history, work in the Commit Graph and Launchpad, use GitKraken AI, run guided Git commands, and connect integrations.
-- [Commit Graph is Home](https://help.gitkraken.com/gitlens/home-view/): Start your GitLens work in the Commit Graph to see branches, worktrees and agent sessions, then review, compose, compare, rebase and resolve changes.
 - [GitLens Integrations](https://help.gitkraken.com/gitlens/gl-integrations/): Connect GitLens to remote providers and issue trackers, and open or copy remote URLs from VS Code.
-- [GitLens Interactive Code History](https://help.gitkraken.com/gitlens/gl-interactive-code-history/): Learn how GitLens helps you explore and understand your repository’s commit history.
-- [AI Agents in GitLens](https://help.gitkraken.com/gitlens/gl-agents/): Monitor, resume, review and compose the work of Claude Code, Codex, GitHub Copilot CLI and OpenCode sessions in GitLens, with GitKraken Hooks, status pills and the Agent Sessions panel.
-- [Manage Parallel Development from the Commit Graph](https://help.gitkraken.com/gitlens/gl-parallel-dev-workflow/): Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees
-- [Prepare Your Branch to Ship](https://help.gitkraken.com/gitlens/gl-branch-prep-to-ship/): Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge.
-- [Take Agent-Generated Work from Change to Merge](https://help.gitkraken.com/gitlens/gl-agent-generated-work-end-to-end/): Review, revise, compose, compare, and rebase a coding agent's changes in the GitLens Commit Graph until the branch is ready to merge.
-- [GitLens Release Notes](https://help.gitkraken.com/gitlens/gitlens-release-notes-current/): GitLens Release Notes
-- [GitLens Release Notes — Version 17](https://help.gitkraken.com/gitlens/GL-Release-v17-x/): GitLens Release Notes for Version 17.x
-- [GitLens Release Notes — Older Versions](https://help.gitkraken.com/gitlens/GL-Releases-Old/): GitLens Release Notes for Version 16.x and earlier
-- [GitLens Security Information](https://help.gitkraken.com/gitlens/gl-security/): Learn how GitLens secures your data, including collection, transfer, storage, and SOC 2 certification.
-- [GitLens Settings Overview](https://help.gitkraken.com/gitlens/gitlens-settings/): Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json.
-- [GitLens Streamline Collaboration](https://help.gitkraken.com/gitlens/gl-streamline-collaboration/): How GitLens helps teams collaborate efficiently using Cloud Patches and Code Suggest.
-- [GitLens Support Terms and Conditions](https://help.gitkraken.com/gitlens/gl-terms-and-conditions/): Learn about GitLens Support terms and conditions
-- [GitLens Troubleshooting](https://help.gitkraken.com/gitlens/gitlens-troubleshooting/): GitLens Troubleshooting
-- [GitLens Visual File History](https://help.gitkraken.com/gitlens/gl-visual-file-history/): Use GitLens Visual File History to explore file evolution, changes, and authorship over time in VS Code.
-- [GitLens Worktrees](https://help.gitkraken.com/gitlens/gl-worktrees/): Use GitLens Worktrees to develop and test multiple branches in VS Code without switching.
-- [Launchpad](https://help.gitkraken.com/gitlens/gl-launchpad/): Use GitLens Launchpad to organize and prioritize pull requests in VS Code.
-- [Manage Multiple Repositories with GitLens Workspaces](https://help.gitkraken.com/gitlens/gl-workspaces/): Learn how to create and use Workspaces in GitLens to organize your repositories
-- [Orchestrating Complex Git Operations](https://help.gitkraken.com/gitlens/gl-workflow-orchestrate-complex-git-operations/): Apply Git intelligence and AI-aware context to manage complex history safely
-- [Start Here](https://help.gitkraken.com/gitlens/gitlens-start-here/): How to start working with GitLens
-- [Understanding an Unfamiliar Codebase](https://help.gitkraken.com/gitlens/gl-workflow-understanding-codebases/): Use GitLens Git intelligence to gain context, reduce risk, and make confident changes
+- [Commit Graph is Home](https://help.gitkraken.com/gitlens/home-view/): Start your GitLens work in the Commit Graph to see branches, worktrees and agent sessions, then review, compose, compare, rebase and resolve changes.
 - [Using the GitLens Sidebar](https://help.gitkraken.com/gitlens/side-bar/): Explore GitLens sidebar views for working with repositories, authors, commits, and branches.
+- [GitKraken Account – GitLens](https://help.gitkraken.com/gitlens/gl-gk-account/): Learn how to create and manage your GitKraken account for GitLens features.
+- [GitLens Settings Overview](https://help.gitkraken.com/gitlens/gitlens-settings/): Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json.
+
+## Using Gitlens Features to Enhance your workflows
+
+- [Use GitLens Features to Enhance Your Workflows](https://help.gitkraken.com/gitlens/gl-enhance-your-workflows/): Use GitLens Git intelligence to understand an unfamiliar codebase, clean up work for review, and orchestrate complex Git operations.
+- [Understanding an Unfamiliar Codebase](https://help.gitkraken.com/gitlens/gl-workflow-understanding-codebases/): Use GitLens Git intelligence to gain context, reduce risk, and make confident changes
+- [Cleaning Up and Preparing Work for Review](https://help.gitkraken.com/gitlens/gl-workflow-cleanup-prepare-for-review/): Use Git intelligence to transform iterative work into clean, reviewable history
+- [Orchestrating Complex Git Operations](https://help.gitkraken.com/gitlens/gl-workflow-orchestrate-complex-git-operations/): Apply Git intelligence and AI-aware context to manage complex history safely
+
+## Release Notes
+
+- [GitLens Release Notes](https://help.gitkraken.com/gitlens/gitlens-release-notes-current/): GitLens Release Notes
+- [GitLens Release Notes — Version 18](https://help.gitkraken.com/gitlens/gl-release-v18-x/): GitLens Release Notes for Version 18.x
+- [GitLens Release Notes — Version 17](https://help.gitkraken.com/gitlens/gl-release-v17-x/): GitLens Release Notes for Version 17.x
+- [GitLens Release Notes — Older Versions](https://help.gitkraken.com/gitlens/gl-releases-old/): GitLens Release Notes for Version 16.x and earlier
+
+## GitLens Community vs. GitLens Pro
+
+- [GitLens Community vs. GitLens Pro](https://help.gitkraken.com/gitlens/gitlens-community-vs-gitlens-pro/): Learn the differences between GitLens Community and GitLens Pro
+
+## AI in GitLens
+
+- [GitKraken AI Features in GitLens](https://help.gitkraken.com/gitlens/gl-gk-ai/): Use GitKraken AI in GitLens to write commit and stash messages, explain changes, generate changelogs and pull requests, review changes, and resolve rebase conflicts.
+- [AI Agents in GitLens](https://help.gitkraken.com/gitlens/gl-agents/): Monitor, resume, review and compose the work of Claude Code, Codex, GitHub Copilot CLI and OpenCode sessions in GitLens, with GitKraken Hooks, status pills and the Agent Sessions panel.
+
+## Workflows
+
+- [GitLens Workflows](https://help.gitkraken.com/gitlens/gl-workflows/): End-to-end GitLens workflows for parallel development, agent-generated work, shipping branches, code history, pull request reviews, and collaboration.
+- [Manage Parallel Development from the Commit Graph](https://help.gitkraken.com/gitlens/gl-parallel-dev-workflow/): Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees
+- [Take Agent-Generated Work from Change to Merge](https://help.gitkraken.com/gitlens/gl-agent-generated-work-end-to-end/): Review, revise, compose, compare, and rebase a coding agent's changes in the GitLens Commit Graph until the branch is ready to merge.
+- [Prepare Your Branch to Ship](https://help.gitkraken.com/gitlens/gl-branch-prep-to-ship/): Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge.
+- [GitLens Interactive Code History](https://help.gitkraken.com/gitlens/gl-interactive-code-history/): Learn how GitLens helps you explore and understand your repository’s commit history.
+- [Accelerate PR Reviews](https://help.gitkraken.com/gitlens/gl-accelerate-pr-reviews/): Explore how GitLens helps streamline pull request reviews using Launchpad and Worktrees.
+- [GitLens Streamline Collaboration](https://help.gitkraken.com/gitlens/gl-streamline-collaboration/): Share uncommitted changes with Cloud Patches and review Code Suggestions on your pull requests in GitLens.
+
+## Popular Features
+
+- [Popular GitLens Features](https://help.gitkraken.com/gitlens/gl-popular-features/): The most used GitLens features: the Commit Graph, Launchpad, worktrees, Visual History, Cloud Patches, Code Suggest, and Workspaces.
+- [GitLens Commit Graph](https://help.gitkraken.com/gitlens/gl-commit-graph/): Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code.
 - [Review Changes in the Commit Graph](https://help.gitkraken.com/gitlens/gl-review-changes/): Review working changes, commits, branches, and pull requests in the GitLens Commit Graph. Check off files as you read, step through diffs with keyboard shortcuts, and add an AI review or hand the changes to your coding agent.
+- [Launchpad](https://help.gitkraken.com/gitlens/gl-launchpad/): Use GitLens Launchpad to organize and prioritize pull requests in VS Code.
+- [GitLens Worktrees](https://help.gitkraken.com/gitlens/gl-worktrees/): Use GitLens Worktrees to develop and test multiple branches in VS Code without switching.
+- [Visual History](https://help.gitkraken.com/gitlens/gl-visual-file-history/): Use GitLens Visual File History to explore file evolution, changes, and authorship over time in VS Code.
+- [GitLens Cloud Patches](https://help.gitkraken.com/gitlens/gl-cloud-patches/): Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration.
+- [GitLens Code Suggest](https://help.gitkraken.com/gitlens/gl-code-suggest/): Find, apply, and accept or reject Code Suggestions on your GitHub pull requests in GitLens.
+- [Manage Multiple Repositories with GitLens Workspaces](https://help.gitkraken.com/gitlens/gl-workspaces/): Learn how to create and use Workspaces in GitLens to organize your repositories
+
+## All Features
+
+- [GitLens Features](https://help.gitkraken.com/gitlens/gitlens-features/): Index of the GitLens feature reference pages, by feature type, with a map of where each former All Features section now lives.
+- [Commit Graph and History Features](https://help.gitkraken.com/gitlens/gl-features-commit-graph-and-history/): Technical reference for the GitLens Commit Graph, Visual History, and commit file details in large histories: commands, settings, layout, search, and filters.
+- [Blame and Annotation Features](https://help.gitkraken.com/gitlens/gl-features-blame-and-annotations/): Technical reference for GitLens revision navigation, current line blame, Git CodeLens, status bar blame, hovers, and file blame, changes, and heatmap annotations.
+- [Pull Request and Collaboration Features](https://help.gitkraken.com/gitlens/gl-features-pull-requests-and-collaboration/): Technical reference for GitLens Launchpad, Start Review, Start Work, Code Suggest, and Cloud Patches.
+- [AI and Agent Features](https://help.gitkraken.com/gitlens/gl-features-ai-and-agents/): Technical reference for GitKraken AI in GitLens, including commit messages, explanations, Auto-Rebase and the Commit Composer, and AI agent integration.
+- [Git Command and Rebase Features](https://help.gitkraken.com/gitlens/gl-features-git-commands-and-rebase/): Technical reference for the GitLens Git Command Palette, powerful commands, Interactive Rebase Editor, commit signature verification, and Git submodule support.
+- [Integration and Link Features](https://help.gitkraken.com/gitlens/gl-features-integrations-and-links/): Technical reference for GitLens remote provider, GitHub Enterprise Server, GitLab Self-Managed, and Jira integrations, plus autolinks, terminal links, and deep links.
+- [Interface and Customization Features](https://help.gitkraken.com/gitlens/gl-features-interface-and-customization/): Technical reference for GitLens menus and toolbars, modes and the multi-diff editor, the Welcome view, and display language.
+
+## Security
+
+- [GitLens Security Information](https://help.gitkraken.com/gitlens/gl-security/): Learn how GitLens secures your data, including collection, transfer, storage, and SOC 2 certification.
+
+## FAQs
+
+- [GitLens FAQ](https://help.gitkraken.com/gitlens/gitlens-faq/): Frequently asked questions about GitLens and GitKraken account integration.
+
+## Terms & Conditions
+
+- [GitLens Support Terms and Conditions](https://help.gitkraken.com/gitlens/gl-terms-and-conditions/): Learn about GitLens Support terms and conditions
