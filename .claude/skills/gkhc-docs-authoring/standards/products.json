@@ -97,8 +97,8 @@
       "sourceRepo": "gitkraken.dev",
       "stableTagPattern": null,
       "docsRepos": {
-        "gk-insights-docs-expo": {
-          "pagesDir": "gk-insights-expo",
+        "gk-insights-docs": {
+          "pagesDir": "gk-insights",
           "indexFiles": "none",
           "releaseNotesPage": null
         }

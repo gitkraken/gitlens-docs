@@ -447,6 +447,44 @@ def internal_pattern(c):
     return out
 
 
+_SHORTCUT_BAD = [
+    re.compile(r'\b(?:Cmd\s*/\s*Ctrl|Ctrl\s*/\s*Cmd|Mod|Cmd|Command|Option|Opt)\s*\+\s*\S'),
+    re.compile(r'⌘\s*/\s*Ctrl|⌥\s*/\s*Alt'),
+    re.compile(r'(?<!Ctrl/)⌘|(?<!Alt/)⌥|[⇧⌃]'),
+    re.compile(r'(?:Ctrl/⌘|Alt/⌥|\bShift|\bCtrl|\bAlt)\+(?=\S)'),
+]
+
+
+@rule('H-98', 'error', 'Shortcuts use the combined form Ctrl/⌘ + K')
+def shortcut_notation(c):
+    # HOUSE-8. Port of src/lint/rules.ts shortcutNotation: other notations, a ⌘ or
+    # ⌥ outside its Ctrl/⌘ / Alt/⌥ pair, ⇧ ⌃, or a pair without spaces. A line that
+    # names macOS may carry Mac symbols ("⌘ + H (macOS only)").
+    out = []
+    for i, line in enumerate(mask_non_prose(c.body).split('\n')):
+        mac_labeled = re.search(r'\bmacOS\b', line) is not None
+        for n, rx in enumerate(_SHORTCUT_BAD):
+            if n == 2 and mac_labeled:
+                continue
+            m = rx.search(line)
+            if not m:
+                continue
+            frag = line[max(0, m.start() - 4):m.end() + 4].strip()
+            out.append(F('H-98', i + 1 + c.offset, f'Shortcut written as "{frag}"',
+                         'Write it once for both platforms: Ctrl/⌘ + K, Ctrl/⌘ + Shift + P, Alt/⌥ + Enter (HOUSE-8).'))
+            break
+    return out
+
+
+@rule('H-99', 'warn', 'A Ctrl or Alt shortcut without its Mac key')
+def shortcut_bare(c):
+    # HOUSE-8. Port of src/lint/rules.ts shortcutBothPlatforms.
+    rx = re.compile(r'(?<![/\w])(?:Ctrl|Alt)(?!/[⌘⌥])\s*\+\s*\S')
+    return [F('H-99', i + 1 + c.offset, 'Ctrl or Alt shortcut without its Mac key',
+              'Use Ctrl/⌘ + K or Alt/⌥ + K unless the key is Control or Alt on every platform (HOUSE-8).')
+            for i, line in enumerate(mask_non_prose(c.body).split('\n')) if rx.search(line)]
+
+
 SEVERITY = {rid: sev for rid, sev, _, _ in RULES}
 
 

@@ -245,6 +245,8 @@ the editorial pass records. Heuristic rules are warnings, because a pattern cann
 | H-95 | warn | Product source paths in prose or comments (HOUSE-7) |
 | H-96 | error | A product's internal-only syntax (HOUSE-7) |
 | H-97 | error | A sentence or list item that starts with a numeral (HOUSE-3) |
+| H-98 | error | A shortcut not in the combined form: `Cmd/Ctrl+`, `Ctrl/Cmd+`, `Mod+`, `Cmd+`, `Option+`, a loose ⌘ ⌥ ⇧ ⌃ symbol on a line that does not name macOS, or `Ctrl/⌘+K` without spaces (HOUSE-8) |
+| H-99 | warn | A bare `Ctrl + …` or `Alt + …` shortcut (HOUSE-8). Heuristic: a key that is Control or Alt on every platform is left with a reason |
 
 Before 2026-11-18 the linter ran some of these under its own, shifted IDs: H-60 (now H-62), H-61
 (H-63), H-62 (H-64), H-63 (H-62a), H-70 (H-55), H-40 (H-49), H-46 (H-48), H-30 for en dashes (H-36)
@@ -731,7 +733,8 @@ Applying the documentation equation to developers and engineering managers:
 
 **Provenance.** GitKraken's writing rubric (16 files), its *10 major AI giveaways* checklist and its
 product naming conventions, from the internal `gitkraken/gitkraken-marketing-os` repository
-(`writing-rubric/`, `Misc/10 major AI giveaways.txt`, `brand/naming-conventions.md`). The rules are
+(`writing-rubric/`, `Misc/10 major AI giveaways.txt` — moved to `writing-rubric/17. 10 major AI
+giveaways.txt` upstream on 2026-11-30, 0571259, not yet ported — and `brand/naming-conventions.md`). The rules are
 restated here so the system needs no checkout of that repo. `standards/marketing-os-sync.json`
 records the commit they were taken from; `npm run style` lists what has changed there since (§9.6).
 
@@ -785,6 +788,7 @@ clarity for the reader wins (precedence 1), then the house rulings in §9.4.
 | HOUSE-5 | **US English spelling** (*color*, *canceled*, *labeled*, *gray*). Quoted UI text stays as the product spells it. | One spelling per corpus; the products' UIs are US English. |
 | HOUSE-6 | **Name things the way users see them** (decided by the owner 2026-10-30). In help-center pages, a control's, object's or feature's name and capitalization come from what the product's UI shows, not from marketing copy or code. Kepler: *task* in lowercase (New task, Tasks in progress), though `naming-conventions` capitalizes *Task* for marketing copy; the composer that starts a task is *the **New task** composer* (the UI never says "Task Composer"); the branch button on a task row is *the worktree button* (its label is *Worktree actions for {branch}*; "worktree pill" is a code name). Names the UI itself capitalizes (Agent Graph, Actions) stay capitalized. Where the UI shows no name at all, describe the thing by what the reader sees, and use that phrase consistently. | The docs describe the app the reader is looking at. A name or capital the screen never shows reads as a different thing, and a reader can't search the UI for it. |
 | HOUSE-7 | **Document only what users can see, do or affect** (decided by the owner 2026-11-02). A help-center page describes the product as its user meets it: controls, labels, messages, settings, commands the user types, files the user edits, limits the user can notice, and the outcome of each. It does not describe how the product works inside. Test every section and sentence: *can a user see this, do this, or be affected by it in the product?* If not, it is cut; if it explains something visible, it is rewritten as that visible outcome. Out of scope, however accurate: internal routes, anchors and ids; link forms, URL parameters and syntax no UI produces or shows; source paths and component names; launch flags and arguments the product passes for you; timers, intervals, retry and backoff numbers; caches, storage, data models and fallback order; matching, resolution and sync algorithms; protocol names; design rationale ("that is why it is a radio control"); legacy keys kept for compatibility; changelog history. A change with no user surface gets the finding verdict `nothing`, and an empty docs search is a gap only when there is something a user can reach. Each product lists its internal-only syntax in `src/core/registry.ts` (`internalPatterns`). **Lint: H-95, H-96. Gates: `--user-surface` on actionable findings; `--scope` on the editorial pass.** | The Kepler v0.16 audit documented settings hash routes, `kepler://settings/<id>` links and `@id:` search because the diff added them and the docs had none; no user can create, copy or see any of them. A full read then found the same class of content (much of it older, written from the source) on 20 of 29 pages: Kepler-Docs #48. Accurate internals still cost the reader time and read as the product's own documentation of itself. |
+| HOUSE-8 | **Keyboard shortcuts use one combined form** (decided by the owner 2026-11-19). Every shortcut is written once for both platforms: **Ctrl/⌘ + K**, **Ctrl/⌘ + Shift + P**, **Alt/⌥ + Enter**, **Ctrl/⌘ + Alt/⌥ + [** — the Windows and Linux key, a slash, its Mac symbol, then spaced pluses; Shift, Enter, Esc, Tab and F-keys in words; arrow keys as ← → ↑ ↓ where they read naturally (**Alt/⌥ + ↑ / ↓**, a table cell), in words where a sentence reads better (**Down Arrow**). A key that is Control on every platform is **Ctrl + Tab**. A key on one platform only, or each half of a key that differs by platform, is written for its platform and labeled: Mac keys in symbols with spaced pluses, the others in words, as in **Alt + S**, or **⌘ + ⌥ + S** on macOS, and **⌘ + H** (macOS only); never `Ctrl/⌘` for a Mac-only key. The same form everywhere, tables included (one shortcut column). Never `Cmd/Ctrl+K`, `Ctrl/Cmd+K`, `Mod+K`, *Cmd* or *Option* spelled out, or separate Mac symbol forms (`⌘ ⇧ P`). Take each mapping from the product's own key definitions, not by pattern (Kepler: `Mod+` is Ctrl/⌘, `Ctrl+` is Control on both). A terminal's own keys in code (`Ctrl+C`) are exempt. **Lint: H-98 (error), H-99 (warn).** | One form a reader on either platform reads without translating. Kepler-Docs #73's review found three shortcut styles across one help center and a release note that gave only Ctrl+K. |
 
 ### 9.5 Names
 
@@ -824,12 +828,13 @@ edits gets an editorial pass after its prose is written and before `run --apply`
    text that predates the audit: can a user see this, do this, or be affected by it?
 3. **Humanizer last (added 2026-11-17).** After the style edits, the editor runs
    gitkraken-marketing-os's `ai-copy-humanizer` skill (`.agents/skills/ai-copy-humanizer/SKILL.md`)
-   on the text the audit changed, reading its checklist live from `Misc/10 major AI giveaways.txt`
+   on the text the audit changed, reading its checklist live from `writing-rubric/17. 10 major AI
+   giveaways.txt` (formerly `Misc/10 major AI giveaways.txt`)
    (never from memory), in minimal-edit mode: fix real hits only, keep the voice. Where the skill and
    this file differ, this file wins for help-center pages (no negative contractions, UI labels
    verbatim, no new facts). Release-notes pages are exempt. It runs inside the pass, not after it,
    so its edits are in the bytes the record binds. The checklist's source is tracked by §9.6.
-4. `gkdocs lint <page>` reports 0 errors, and no H-90 to H-97 warnings the editor could fix.
+4. `gkdocs lint <page>` reports 0 errors, and no H-90 to H-99 warnings the editor could fix.
 5. The editor records the pass: `gkdocs style review <product> <page> --reason "<what was checked
    and changed>" --scope "<what was confirmed user-facing, and what was cut>" --humanizer "<checklist
    items fixed (by number), or 'no checklist hits', and any hit left on purpose>"`. The record is
