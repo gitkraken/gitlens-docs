@@ -52,7 +52,7 @@ Launchpad groups your pull requests (PRs) by status, so you can see which ones n
 
 ### Accessing Launchpad
 
-- From the **Command Palette**: `Command/Ctrl + Shift + P` → `GitLens: Open Launchpad`
+- From the **Command Palette**: <kbd>Ctrl/⌘ + Shift + P</kbd> → `GitLens: Open Launchpad`
 - From the **Pull Request status bar item** in VS Code
 
 <figure>
@@ -91,13 +91,6 @@ For repositories on GitHub.com that merge through a merge queue, queued pull req
 <figure>
   <img src="/wp-content/uploads/gl-view-pull-request.png" alt="PR detail view in Launchpad" class="help-center-img img-bordered">
   <figcaption style="text-align: center; color: #888">Interact with pull requests directly in VS Code</figcaption>
-</figure>
-
-You can also start or review [Code Suggestions](#code-suggest) directly from the PR action menu.
-
-<figure>
-  <img src="/wp-content/uploads/gl-launchpad-code-suggest.png" alt="Launchpad with Code Suggest options" class="help-center-img img-bordered">
-  <figcaption style="text-align: center; color: #888">Suggest code edits from within the Launchpad</figcaption>
 </figure>
 
 *Launchpad is also available through the [GitKraken MCP](https://help.gitkraken.com/mcp/mcp-tools-reference/).*
@@ -151,46 +144,31 @@ Click the icon again to unpin or unsnooze as needed.
 
 For workflows and examples, see [Code Suggest](/gitlens/gl-code-suggest/).
 
-Use GitKraken Code Suggest to propose edits to any file in a project, including lines that a pull request did not change. You can suggest changes from GitLens, GitKraken Desktop, or [gitkraken.dev](https://gitkraken.dev).
-
-When a pull request is open, collaborators can review your suggestions and apply them to the pull request.
+A Code Suggestion proposes edits to any file in a repository, including lines that a pull request did not change. Reviewers create Code Suggestions in [GitKraken Desktop](/gitkraken-desktop/pull-requests/#how-to-accept-or-reject-suggestions). In GitLens, you find the suggestions on your pull requests, apply them, and accept or reject them.
 
 > **Note:** Code Suggest is currently supported only for repositories hosted on **github.com**.
 
-<figure>
-  <img src="/wp-content/uploads/gl-code-suggest.png" alt="GitLens Code Suggest UI showing a PR suggestion in progress" class="help-center-img img-bordered">
-  <figcaption style="text-align: center; color: #888">Suggest changes beyond just modified lines</figcaption>
-</figure>
+### How to Find Code Suggestions
 
-### How to Create a Code Suggestion
+When someone adds a Code Suggestion, the pull request receives a comment with 2 links:
 
-1. Open the [GitLens Inspect Overview](/gitlens/side-bar/#overview) for the repository.
-2. Check out a branch that has an open pull request.
-3. Click **Start Review for PR #PR**.
-4. Modify and save any files to include in the suggestion.
-5. When ready, select **Suggest Changes for PR**, add a title, and click **Create Code Suggestion**.
-
-<figure>
-  <img src="/wp-content/uploads/gl-code-suggest-create.gif" alt="Creating a code suggestion in GitLens" class="help-center-img img-bordered">
-  <figcaption style="text-align: center; color: #888">Create a suggestion from your local changes</figcaption>
-</figure>
-
-After you submit the suggestion, the pull request receives a comment with 2 options:
-
-- **Code Suggestion for #PR** — opens in gitkraken.dev
-- **Locally on your machine** — opens in GitLens or [GitKraken Desktop](/gitkraken-client/pull-requests/#review-code-and-suggest-changes)
+- **Code Suggestion for #PR** opens the suggestion on gitkraken.dev.
+- **locally on your machine** opens the suggestion in GitLens or GitKraken Desktop.
 
 <figure>
   <img src="/wp-content/uploads/gl-code-suggest-comment.png" alt="Comment with code suggestion options" class="help-center-img img-bordered">
   <figcaption style="text-align: center; color: #888">Collaborators can choose where to review and apply suggestions</figcaption>
 </figure>
 
+In the GitLens views, expand a branch, commit, or worktree that has a pull request, expand the pull request, then expand **Code Suggestions**. Select a suggestion to open it in **Patch Details**.
+
 ### Accepting a Suggestion Locally
 
-1. Open the suggestion in GitLens or GitKraken Desktop.
+1. Open the suggestion in **Patch Details**.
 2. Review each modified file.
-3. Select **Apply** to apply the patch to your current branch.  
-   Or use the dropdown to **Apply to a Branch**.
+3. Select **Apply Patch** to apply the changes to your current branch.
+   Or open the **Apply Patch Options...** menu and select **Apply to a Branch**.
+4. Select **Accept** to mark the suggestion accepted, or **Reject** to decline it.
 
 <figure>
   <img src="/wp-content/uploads/gl-accept-code-suggestion-from-gl.gif" alt="Accepting suggestions from GitLens" class="help-center-img img-bordered">
@@ -229,7 +207,7 @@ Because you can share work before a pull request exists, your team can give feed
 Cloud Patches are on by default. You turn them on or off separately in each GitKraken app. To manage them in GitLens:
 
 1. Open the Command Palette:  
-   `Ctrl`/`Command` + `Shift` + `P` → **Preferences: Open User Settings (JSON)**
+   <kbd>Ctrl/⌘ + Shift + P</kbd> → **Preferences: Open User Settings (JSON)**
 
 2. Add the following line to your settings:
 

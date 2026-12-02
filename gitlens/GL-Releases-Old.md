@@ -20,7 +20,7 @@ last_updated: 2026-05
 custom_fields:
     nav_category: "gitlens-release-notes-current"
     nav_label: "v16.x and older"
-    nav_order: 30
+    nav_order: 40
     nav_parent: "gitlens-release-notes-current"
     page_type: "content"
     layout: "release-notes"
@@ -30,7 +30,7 @@ custom_fields:
 
 Release notes for older GitLens versions (v16.x and earlier).
 
-[Current Release Notes (v18.x)](/gitlens/gitlens-release-notes-current) | [Version 17.x Release Notes](/gitlens/GL-Release-v17-x)
+[Current Release Notes (v19.x)](/gitlens/gitlens-release-notes-current/) | [Version 18.x Release Notes](/gitlens/gl-release-v18-x/) | [Version 17.x Release Notes](/gitlens/gl-release-v17-x/)
 
 ---
 

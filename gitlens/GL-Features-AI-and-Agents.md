@@ -237,7 +237,7 @@ Use Commit Composer to recompose only specific commits within a branch.
 
 Select the commits that need work, such as quick "wip" or "fix" commits, and let GitKraken AI restructure only those changes with clearer messages.
 
-1. Select multiple contiguous commits on the same branch with <kbd>Shift</kbd>-click or <kbd>Cmd</kbd>-click.
+1. Select multiple contiguous commits on the same branch with <kbd>Shift</kbd>-click or <kbd>Ctrl/⌘</kbd>-click.
 2. Right-click and choose **Recompose Selected Commits...**.
 
 Commit Composer opens with only your selected commits as drafts, ready for you or GitKraken AI to refine.
@@ -252,7 +252,7 @@ To open the composer for all your working changes, select the **Compose** (wand)
 The Working Changes row also has a **Run Default Task** (play) button that runs a VS Code task in that row's worktree:
 
 - The first time you select it, GitLens asks you to choose the default task. Later clicks run that task.
-- <kbd>Alt</kbd>-click the button to choose a different task.
+- <kbd>Alt/⌥</kbd>-click the button to choose a different task.
 - While the task runs, the button reads **Running:** and the task name. Clicking it then shows the running task instead of starting another.
 
 To pick a task from a list, right-click a Working Changes row in the Commit Graph, or a worktree in the side bar views, and select **Run Task on Worktree...**. In that list, select a task's checkmark button (**Set as Default Task**) to make it the default.

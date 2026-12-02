@@ -75,7 +75,17 @@ VS Code 1.86 or later is required for these capabilities.
 
 ## Welcome View
 
-Use the **Welcome** side bar view to get started with GitLens. Its guided walkthrough covers getting started with GitLens, the Commit Graph, AI features, Git Blame, Launchpad and worktrees, Kepler for agent workflows, and the GitKraken MCP server. The getting-started content depends on your plan. Select **Get Started with the Commit Graph →** for a second walkthrough of the graph's agent monitoring, parallel work, Review, Compose, and Compare features.
+Use the **Welcome** side bar view to get started with GitLens. Its guided walkthrough covers:
+
+- Getting started with GitLens
+- The Commit Graph
+- AI features
+- Git Blame
+- Launchpad and worktrees
+- Kepler for agent workflows
+- The GitKraken MCP server
+
+The getting-started content depends on your plan. Select **Get Started with the Commit Graph →** for a second walkthrough of the graph's agent monitoring, parallel work, Review, Compose, and Compare features.
 
 Open it from the GitLens side bar. VS Code's **Get Started** walkthrough for GitLens and the Launchpad's learn-more links also open the Welcome view.
 

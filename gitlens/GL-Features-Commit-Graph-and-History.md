@@ -55,7 +55,7 @@ If you are not signed in, opening the Commit Graph on a privately hosted reposit
 The Commit Graph opens automatically when you click the GitLens icon in the Activity Bar. You can also open it from the Command Palette:
 
 1. Open the Command Palette:  
-   <kbd>Cmd/Ctrl + Shift + P</kbd>
+   <kbd>Ctrl/⌘ + Shift + P</kbd>
 
 2. Type:  
    `GitLens: Show Commit Graph`
@@ -94,7 +94,7 @@ From here, you can:
 
 Scoping re-centers the Commit Graph on another worktree of the same repository, so that worktree's `HEAD` and Working Changes are treated as the current ones. To scope the graph, do any of the following:
 
-- Select **Scope to Worktree** on a worktree row in the side bar's **Worktrees** panel. <kbd>Alt</kbd>-click the same button to use **Focus on Branch** instead.
+- Select **Scope to Worktree** on a worktree row in the side bar's **Worktrees** panel. <kbd>Alt/⌥</kbd>-click the same button to use **Focus on Branch** instead.
 - Right-click a worktree row, or the Working Changes row of another worktree, and select **Scope to Worktree** or **Focus on Branch**.
 - Double-click the Working Changes row of another worktree, or its pill in the overview bar above the graph.
 
@@ -201,7 +201,7 @@ You can toggle scroll markers in [Commit Graph settings](#settings).
 You can adjust Commit Graph preferences in GitLens Settings:
 
 1. Open the Command Palette:  
-   <kbd>Cmd/Ctrl + Shift + P</kbd>
+   <kbd>Ctrl/⌘ + Shift + P</kbd>
 
 2. Search for:  
    `GitLens: Open Settings`
@@ -266,17 +266,17 @@ Use the following search prefixes:
 
 Use keyboard shortcuts to navigate results:
 
-- <kbd>F3</kbd> / <kbd>Cmd+G</kbd> — next result  
-- <kbd>Shift+F3</kbd> / <kbd>Shift+Cmd+G</kbd> — previous result  
+- <kbd>F3</kbd>, or <kbd>⌘ + G</kbd> on macOS — next result  
+- <kbd>Shift + F3</kbd> — previous result  
 - Hold <kbd>Shift</kbd> and click arrows to jump to first or last match
 
 The Commit Graph has more keyboard shortcuts. Press <kbd>?</kbd> in the graph to open the keyboard shortcuts reference, which includes the following:
 
 - <kbd>/</kbd> — find a branch, tag, or worktree
-- <kbd>Ctrl/Cmd+F</kbd> — search commits
-- <kbd>1</kbd> through <kbd>9</kbd>, and <kbd>0</kbd> — jump to a recent worktree
-- <kbd>Alt+1</kbd> through <kbd>Alt+8</kbd> — toggle a side bar panel
-- <kbd>Alt+M</kbd>, <kbd>Alt+S</kbd>, and <kbd>Alt+D</kbd> — toggle the minimap, side bar, and details panel
+- <kbd>Ctrl/⌘ + F</kbd> — search commits
+- Number keys <kbd>1</kbd> through <kbd>9</kbd>, and <kbd>0</kbd> — jump to a recent worktree
+- <kbd>Alt/⌥ + 1</kbd> through <kbd>Alt/⌥ + 8</kbd> — toggle a side bar panel
+- <kbd>Alt/⌥ + M</kbd>, <kbd>Alt/⌥ + S</kbd>, and <kbd>Alt/⌥ + D</kbd> — toggle the minimap, side bar, and details panel
 
 To change or turn off a shortcut, hover it in the reference to see its shortcut id, then set that id in `gitlens.graph.shortcuts.overrides` to a new key combination or to `false`. The reference's **Customize…** link opens these settings. To turn off all customizable shortcuts, set `gitlens.graph.shortcuts.enabled` to `false`; navigation keys such as the arrows, <kbd>Enter</kbd>, and <kbd>Esc</kbd> always work.
 
@@ -345,7 +345,7 @@ Click the **Compose** button to generate an AI-assisted commit message based on 
 
 ### Multi-File Selection
 
-The Commit Graph and Inspect panels support multi-file selection using <kbd>Shift</kbd>-click and <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>-click in Working Changes, commit details, compare, compose, and review file lists. You can stage, unstage, discard, or stash all the selected files at once. Each file also has its own inline action buttons.
+The Commit Graph and Inspect panels support multi-file selection using <kbd>Shift</kbd>-click and <kbd>Ctrl/⌘</kbd>-click in Working Changes, commit details, compare, compose, and review file lists. You can stage, unstage, discard, or stash all the selected files at once. Each file also has its own inline action buttons.
 
 To ignore untracked files, right-click one or more of them in Working Changes and select **Add to .gitignore**. GitLens appends an entry for each file to the `.gitignore` at the repository root, creates that file if it does not exist, and opens it so you can review the change.
 
@@ -458,7 +458,7 @@ Visual History supports multiple scopes:
 To open Visual History, use one of the following:
 
 - The **GitLens Inspect** side bar
-- The **Command Palette**: `Cmd/Ctrl + Shift + P` → `GitLens: Show Visual History View`
+- The **Command Palette**: <kbd>Ctrl/⌘ + Shift + P</kbd> → `GitLens: Show Visual History View`
 
 <figure>
   <img src="/wp-content/uploads/gl-visual-file-history-01-v3@2x.png" alt="Visual History view for CHANGELOG.md showing eight commits by four authors plotted as color-coded bubbles over the last four weeks, with the additions and deletions of each commit shown as bars" class="help-center-img img-bordered">

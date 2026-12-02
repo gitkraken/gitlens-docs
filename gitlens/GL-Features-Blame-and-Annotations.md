@@ -118,7 +118,7 @@ You can [customize](/gitlens/gitlens-settings/#git-codelens-settings) what each 
 ### Related Command
 
 - **Toggle Git CodeLens** (`gitlens.toggleCodeLens`)  
-  Shortcut: `Shift+Alt+B`
+  Shortcut: <kbd>Ctrl + Shift + G</kbd>, then <kbd>Shift + B</kbd> (on macOS, <kbd>⌘ + ⌥ + G</kbd>, then <kbd>Shift + B</kbd>)
 
 ***
 
@@ -244,8 +244,8 @@ File Blame adds [customizable](/gitlens/gitlens-settings/#file-blame-settings), 
 - Toggle annotations with:
 
   - **Command**: `gitlens.toggleFileBlame`
-  - **Shortcut**: <kbd>Alt+B</kbd>
-  - **Dismiss**: <kbd>Escape</kbd>
+  - **Shortcut**: <kbd>Ctrl + Shift + G</kbd>, then <kbd>B</kbd> (on macOS, <kbd>⌘ + ⌥ + G</kbd>, then <kbd>B</kbd>)
+  - **Dismiss**: <kbd>Esc</kbd>
 
 ***
 
@@ -262,7 +262,7 @@ The File Changes annotation highlights the lines you changed locally (unpublishe
 
 - **Highlights local changes** and recent commit modifications.
 - Toggle with the command: `gitlens.toggleFileChanges`
-- Press <kbd>Escape</kbd> to disable the annotations
+- Press <kbd>Esc</kbd> to disable the annotations
 
 ***
 
@@ -283,4 +283,4 @@ The File Heatmap adds a color-coded bar to the edge of your file that shows whic
     _(Lines default to "cold" after 90 days.)_
 - Brightness adjusts dynamically based on the **median age** of all changes in the file.
 - Toggle with the command: `gitlens.toggleFileHeatmap`
-- Press <kbd>Escape</kbd> to hide the heatmap annotations
+- Press <kbd>Esc</kbd> to hide the heatmap annotations
