@@ -199,6 +199,73 @@ as cards above its notes. Only front matter changes: add `layout:
 label-only "Release Notes" group an index page if the help center wants a
 landing page.
 
+## Setup guides (`layout: setup-guide`)
+
+A page with `layout: setup-guide` asks the reader which services they use,
+one question at a time, then shows a numbered guide with only the steps
+those services need, and a **Save as PDF** button
+(`includes/gkhc-guide.php`, `js/gkhc-guide.js`, `css/gkhc-guide.css`).
+Without the script the page is the whole guide, every option shown, so it
+is written to read well that way too. Insights' Custom Setup Guide
+(`ai-adoption-custom-setup-guide`) is the first one.
+
+The steps are not written twice. Each step links to sections of the pages
+that already document them, and the plugin inlines those sections, so the
+guide follows those pages when an audit changes them.
+
+```markdown
+## Git hosting
+
+**Required question.** Where does your team's code live? Choose every git provider you use.
+
+Intro paragraph for the group.
+
+### GitHub
+
+**Why.** One line: what connecting it gives you. Also the answer's description.
+
+**You need.** Tokens, scopes, plans, versions.
+
+**Who.** The person with that access. The guide lists every chosen step's Who under "Who to ask."
+
+**Question.** How will you connect GitHub?
+
+#### GitHub App, as an organization owner
+
+**Steps.** Follow these sections of Connect GitHub, in order:
+
+- [Start the GitHub connection](/gk-insights/ai-adoption-connect-github#github)
+- [Connect with the GitHub App](/gk-insights/ai-adoption-connect-github#connect-with-the-github-app)
+
+#### Personal access token
+
+**Steps.** …
+```
+
+| Pattern | Means |
+|---|---|
+| `## Group` | One part of the guide, in page order |
+| `**Question.** …` / `**Required question.** …` under an H2 | The group is a question; its H3s are the answers (checkboxes). A required question needs at least 1 answer; the others offer "None of these". An H2 without a question is always shown (Before you start, Finish setup) |
+| `### Module` | One answer, or one always-shown step. Every shown module is numbered "Step N" in page order |
+| `**Why.**`, `**You need.**`, `**Who.**` | Ordinary run-ins, read by the script: Why is the answer's description, Who builds the "Who to ask" list |
+| `**Who to ask.** …` in an always-shown group | Where the "Who to ask" list goes |
+| `**Needed for.** A, B, C` | The module is not an answer: it shows when any of the named modules (H3 titles, exactly) is chosen. For a shared step such as Enable Agent OTel Data |
+| `**Question.** …` under an H3, then `#### Choice` H4s | A follow-up asked when the module is chosen: one choice, the first preselected. Only the chosen H4 is shown |
+| `**Steps.** Intro text` then a list of links | Each item is replaced by the linked section. The link is `/<category>/<slug>#<heading id>` of a page of the same help center |
+
+**Which part of a page is inlined.** The linked heading's own body: from the
+heading to the next heading of any level, without the heading itself (the
+link text is its title). Link each subsection you want, in order. Links
+inside it that point at its own page (`#anchor`) are rewritten to that page.
+A section linked twice in one guide shows once; the later step says where.
+
+**Lint.** `check_pages.py` fails a setup guide whose Steps link names a page
+or heading id that does not exist (heading ids as in "Heading ids" above), a
+Needed for name that is not an H3 of the page, or a follow-up question with
+fewer than 2 H4 choices. **Rename a heading on a linked page and the guide
+fails the lint**: fix the guide's link in the same change. In the browser an
+unresolved link stays a plain link to the page.
+
 ## Settings spec panels
 
 In Kepler and GitLens (`settings_panels`), a settings table becomes one

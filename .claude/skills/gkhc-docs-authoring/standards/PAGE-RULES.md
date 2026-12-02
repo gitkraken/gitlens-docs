@@ -62,6 +62,10 @@ Product names in full, features capitalized the way the product's UI shows them,
 code name: each product's internal terms, with the name to use, are in `products.json` →
 `internalTerms` (lint H-90, an error).
 
+Keyboard shortcuts use one combined form (HOUSE-8): **Ctrl/⌘ + K**, **Ctrl/⌘ + Shift + P**,
+**Alt/⌥ + Enter**, in prose and tables alike. Never `Cmd/Ctrl+K`, `Mod+K` or separate ⌘ ⇧ forms;
+take each mapping from the product's key definitions (lint H-98, an error; H-99, a warning).
+
 ## 5. Keep the page's markers and the repo's index files current
 
 Source: the docs-audit skill, "Update the last-updated markers and the derived index files", and

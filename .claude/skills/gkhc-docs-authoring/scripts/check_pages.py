@@ -62,7 +62,7 @@ CUSTOM_FIELDS = {'page_type', 'nav_category', 'nav_order', 'nav_label', 'nav_par
                  'anchor_map',  # old anchor -> new location, for split pages
                  'git_hosts'}   # mirrored metadata for the home host grid
 NAV_FIELDS = ('page_type', 'nav_category', 'nav_order', 'nav_label')
-LAYOUTS = {'settings', 'release-notes'}
+LAYOUTS = {'settings', 'release-notes', 'setup-guide'}
 GIT_HOSTS = {'generic', 'n/a', 'github', 'github-enterprise', 'gitlab', 'gitlab-self-managed', 'bitbucket',
              'bitbucket-data-center', 'azure-devops', 'azure-devops-server', 'aws-codecommit', 'gerrit'}
 # Card-set groups of the registry's default home blocks (gkhc-registry.php).
@@ -562,6 +562,7 @@ def check_hierarchy(pages):
             elif parent_key(parts[0]) and parent_key(parts[0]) not in pages and parent_key(parts[0]) not in NAV_EXTRA:
                 unknown_key(slug, 'nav_also parent', parent_key(parts[0]), pages, nav_file_known)
         check_anchor_map(slug, page, pages)
+        check_setup_guide(slug, page, pages)
         if ptype == 'main-index' or cat == 'hidden':
             continue
         if nav_cfg('section_fallback'):
@@ -622,6 +623,45 @@ def check_anchor_map(slug, page, pages):
         tslug = target.split('#', 1)[0].strip('/').lower()  # gkhc-anchors.php lowercases the target
         if tslug not in pages:
             report('ERROR', slug, f'anchor_map "{old}" points at "{tslug}", which is not a page slug of this help center; the plugin skips it')
+
+
+def check_setup_guide(slug, page, pages):
+    """`layout: setup-guide` (includes/gkhc-guide.php, patterns.md "Setup
+    guides"): every **Steps.** link must name a heading of a page of this
+    help center (the plugin inlines that heading's body; an unresolved link
+    stays a plain link), every **Needed for.** name must be an H3 of the
+    page, and a module's follow-up question needs H4 choices."""
+    if s(cf(page).get('layout')) != 'setup-guide':
+        return
+    body = strip_code(page['body'])
+    cat = CFG['category']
+    h3s = {m.group(1).strip() for m in re.finditer(r'^###\s+(.+?)\s*#*\s*$', body, re.M)}
+    if not re.search(r'^\*\*(Required question|Question)[.:]\*\*', body, re.M):
+        report('WARN', slug, 'setup guide has no **Question.** line under any H2, so it has nothing to ask')
+    for m in re.finditer(r'^\*\*Steps[.:]\*\*.*\n\n((?:[-*] .*\n?)+)', body, re.M):
+        for item in m.group(1).splitlines():
+            link = re.search(r'\]\(([^)\s]+)\)', item)
+            if not link:
+                report('ERROR', slug, f'setup guide Steps item "{item.strip()}" is not a link to a page section')
+                continue
+            href = link.group(1)
+            path, _, anchor = href.partition('#')
+            segs = [x for x in path.strip('/').split('/') if x]
+            tslug = segs[-1].lower() if segs else ''
+            if not anchor or not tslug or (len(segs) > 1 and slugify(segs[0]) != slugify(cat)):
+                report('ERROR', slug, f'setup guide Steps link "{href}" must be /{cat}/<slug>#<heading id>; the plugin cannot inline it')
+            elif tslug not in pages:
+                report('ERROR', slug, f'setup guide Steps link "{href}": "{tslug}" is not a page of this help center')
+            elif anchor not in heading_anchors(pages[tslug]['body']):
+                report('ERROR', slug, f'setup guide Steps link "{href}": {tslug} has no heading with the id "{anchor}"; the step would be a bare link')
+    for m in re.finditer(r'^\*\*Needed for[.:]\*\*\s*(.+)$', body, re.M):
+        for name in re.split(r'\s*(?:,|\band\b)\s*', m.group(1).strip().rstrip('.')):
+            if name and name not in h3s:
+                report('ERROR', slug, f'setup guide "Needed for" names "{name}", which is not an H3 of the page')
+    # A module (H3) with a Question needs H4 choices before the next H2/H3.
+    for m in re.finditer(r'^###\s+(.+?)\n(.*?)(?=^#{2,3}\s|\Z)', body, re.M | re.S):
+        if re.search(r'^\*\*Question[.:]\*\*', m.group(2), re.M) and len(re.findall(r'^####\s', m.group(2), re.M)) < 2:
+            report('ERROR', slug, f'setup guide module "{m.group(1).strip()}" asks a question but has fewer than 2 H4 choices')
 
 
 # ------------------------------------------------------------------ body

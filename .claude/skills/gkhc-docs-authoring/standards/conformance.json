@@ -22,7 +22,9 @@
     "H-93": "warn",
     "H-94": "warn",
     "H-95": "warn",
-    "H-96": "error"
+    "H-96": "error",
+    "H-98": "error",
+    "H-99": "warn"
   },
   "cases": [
     { "name": "H-62 missing alt", "body": "<img src=\"/wp-content/uploads/a.png\">", "expect": { "H-62": 1 } },
@@ -90,6 +92,16 @@
       "name": "clean page",
       "body": "## A section\n\nSome prose describing the feature.\n\n<img src=\"/wp-content/uploads/a.png\" alt=\"The Commit Graph with the details panel open\">",
       "expect": { "H-62": 0, "H-63": 0, "H-64": 0, "H-62a": 0, "H-30": 0, "H-51": 0, "H-97": 0, "H-49": 0 }
-    }
+    },
+    {"name": "H-98 combined Cmd/Ctrl notation", "body": "Press **Cmd/Ctrl+K** to open Ask Kepler.", "expect": {"H-98": 1}},
+    {"name": "H-98 Mod notation", "body": "Press Mod+Shift+P.", "expect": {"H-98": 1}},
+    {"name": "H-98 Cmd spelled out", "body": "Press **Cmd+K** on a Mac.", "expect": {"H-98": 1}},
+    {"name": "H-98 separate Mac symbols", "body": "Press **⌘ ⇧ P** (**Ctrl + Shift + P** on Windows and Linux).", "expect": {"H-98": 1}},
+    {"name": "H-98 unspaced pair", "body": "Press **Ctrl/⌘+K**.", "expect": {"H-98": 1}},
+    {"name": "H-98 house form passes", "body": "Press **Ctrl/⌘ + Shift + P**, or **Alt/⌥ + Enter** to send after this turn.", "expect": {"H-98": 0, "H-99": 0}},
+    {"name": "H-98 terminal keys in code are exempt", "body": "Stop it with `Ctrl+C`.", "expect": {"H-98": 0, "H-99": 0}},
+    {"name": "H-99 bare Ctrl shortcut", "body": "Press **Ctrl + Shift + P** to open the palette.", "expect": {"H-99": 1}},
+    {"name": "H-99 table cell in house form", "body": "| Open settings | Ctrl/⌘ + , |", "expect": {"H-98": 0, "H-99": 0}},
+    {"name": "H-98 a Mac-only key labeled macOS", "body": "Hide Kepler with **⌘ + H** (macOS only), or search with **Alt + S**, or **⌘ + ⌥ + S** on macOS.", "expect": {"H-98": 0}}
   ]
 }

@@ -84,7 +84,7 @@ switch"):
 | `nav_label` | on nav pages | H1, nav, breadcrumbs, card title, search | What readers see. Falls back to `title`. |
 | `nav_parent` | on nav pages (`""` at the top) | nav nesting, breadcrumbs, cards | The parent's **key**: its lowercase slug (file name without `.md`), or a group or link key from the product nav file (bare; a `group:` prefix is tolerated). Write `""` for a top-level page; never omit the key. |
 | `nav_also` | no | nav | Extra placements of the same page: a list of `"<parent>\|<order>\|<label>"` strings, e.g. `["configuration\|5\|Overview"]`. A parent of the page's own slug repeats it as its own first child. |
-| `layout` | no | general pipeline, TOC | `settings` turns on settings spec panels where the product has them; `release-notes` collapses the TOC to H2 and shows version pages as cards (patterns.md, "Release notes"). Any other value is an error. |
+| `layout` | no | general pipeline, TOC | `settings` turns on settings spec panels where the product has them; `release-notes` collapses the TOC to H2 and shows version pages as cards (patterns.md, "Release notes"); `setup-guide` makes the page an interactive setup guide (patterns.md, "Setup guides"). Any other value is an error. |
 | `card_icon` | no (Insights: yes) | card grids, home | A [Tabler icon](https://tabler.io/icons) name **without** `ti-`. Fallback: folder / file / external-link by kind. |
 | `card_color` | no (Insights: yes) | card grids, home | `purple`, `blue`, `green`, `amber` or `red`. Fallback purple. |
 | `card_description` | no (Insights: yes) | card subtitle, search index, home hero lede | One short line with no final period. Fallback: the labels of the page's first children. |
