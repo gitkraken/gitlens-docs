@@ -140,7 +140,7 @@ Click the icon again to unpin or unsnooze as needed.
 
 ***
 
-## Code Suggest
+## Code Suggest `PRO`
 
 For workflows and examples, see [Code Suggest](/gitlens/gl-code-suggest/).
 
