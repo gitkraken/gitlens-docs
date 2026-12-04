@@ -73,12 +73,13 @@ Source: the docs-audit skill, "Update the last-updated markers and the derived i
 
 - A page you change substantively gets its date markers set to the current month: the visible
   `<kbd>Last updated: <Month YYYY></kbd>` and any front matter `last_updated` / `last_verified`.
-  A wording-only change is not substantive (S-54): do not fake freshness.
+  A wording-only change is not substantive (S-54): do not fake freshness. Nor is a front matter
+  fix: a new `description`, its two copies, or `post_date` (section 8).
 - Then bring the docs repo's index files up to date with the pages you added, changed, or
   deleted. `products.json` → `docsRepos.<repo>.indexFiles` says which: a generator to run (Kepler-Docs
-  `python scripts/build-llms.py`), the three files `llms.txt`, `llms-full.txt` and `sitemap.xml`
-  (in an audit, `gkdocs aeo`; by hand, edit each entry in place in the shape of its neighbors), or
-  `none` (Insights: never add its pages to any index).
+  `python scripts/build-llms.py`) or the three files `llms.txt`, `llms-full.txt` and `sitemap.xml`
+  (in an audit, `gkdocs aeo`; by hand, edit each entry in place in the shape of its neighbors).
+  A page with `nav_category: hidden` stays out of all three.
 
 ## 6. Pages and structure you leave alone
 
@@ -103,3 +104,22 @@ Every changed page passes both layers of `WRITING-STANDARDS.md` before its commi
    "Standalone checks"), or, with no gk-docs-automation checkout, in the PR description under the
    same three headings (reason, scope, humanizer).
 3. **Images** pass `IMAGE-STANDARDS.md` section 7.
+
+## 8. Opening, title, description and publish date
+
+Source: `WRITING-STANDARDS.md` HOUSE-9 to HOUSE-11, and GK-WP-HC-Design
+`redesign-expansion/FRONTMATTER-SCHEMA.md`, "Git It Write post fields".
+
+- The first sentence says what the feature is or what the reader gets, with the product named,
+  in the page's own words (HOUSE-9). No "Use this page to…", no "Yes, …". Each `##` section's
+  first sentence names its subject.
+- The title names the task or feature and the product, with no tagline after a separator. The
+  `description` is one plain sentence of at most 160 characters, product named, no "Learn how
+  to…" opener and no date (HOUSE-10).
+- `post_excerpt` and `custom_fields.rank_math_description` repeat `description` word for word.
+  Change all three together.
+- `post_date` holds the date the page was first published (`YYYY-MM-DD HH:MM:SS`). A new page
+  gets the date of the commit that adds it. Never change it afterwards, and never leave it out:
+  without it, Git It Write gives the post a new publish date every time the file changes.
+- Name the product with each feature a page or section introduces, and keep one sentence with a
+  renamed feature's former name (HOUSE-11).

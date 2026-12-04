@@ -383,7 +383,8 @@ def narration(c):
     masked = mask_ui_text(mask_non_prose(c.body))
     p = (r'\b(?:this|the following|the next|the previous)\s+(?:page|article|document|doc|guide|section|sections)\s+'
          r'(?:covers?|describes?|documents?|explains?|walks|shows?|lists?|is about|goes through|will)\b|\bthese docs\b'
-         r'|\bin (?:this|these) (?:docs|documents|articles)\b|\bas (?:described|mentioned|explained|shown) (?:above|below|earlier|later)\b')
+         r'|\bin (?:this|these) (?:docs|documents|articles)\b|\bas (?:described|mentioned|explained|shown) (?:above|below|earlier|later)\b'
+         r'|\buse this (?:page|article|document|doc|guide) to\b|\bin this (?:page|article|document|doc|guide)\b')
     return [F('H-91', line_of(masked, m.start()) + c.offset, f'Narrates the document: "{m.group(0)}"',
               'Start with what the reader can do or learn; link to a section by its name.')
             for m in re.finditer(p, masked, re.I)]

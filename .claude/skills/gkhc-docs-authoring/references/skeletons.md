@@ -18,8 +18,10 @@ Check the slug is free site-wide first (frontmatter.md, "Slugs are site-wide").
 
 ````markdown
 ---
-title: "<Task-phrased title>"
-description: "<One sentence, under 160 characters>"
+title: "<Task-phrased title naming the product, no tagline>"
+description: "<One plain sentence, at most 160 characters: what the page helps the reader do, product named>"
+post_date: "<YYYY-MM-DD HH:MM:SS: the day you add the page; never changed afterwards>"
+post_excerpt: "<the description, word for word>"
 product: <constant from product/PRODUCT.md>
 feature: <Feature, reuse an existing value>
 content_type: how-to
@@ -38,10 +40,11 @@ custom_fields:
     nav_order: <between its siblings, steps of 10>
     nav_parent: "<parent slug or group key, or "" at the top>"
     page_type: "content"
+    rank_math_description: "<the description, word for word>"
 ---
 <kbd>Last updated: <Month YYYY></kbd>
 
-<One or two sentences: what this page helps the reader do.>
+<One or two sentences in the page's own words: what the feature is or what the reader gets, with the product named, then how. Not "Use this page to…" (WRITING-STANDARDS.md HOUSE-9).>
 
 > **Note:** <a prerequisite or a fact the reader must not miss>.
 
@@ -65,7 +68,9 @@ help center"; follow its steps for the slug and the children).
 ````markdown
 ---
 title: "<Section title>"
-description: "<what the section covers>"
+description: "<One plain sentence: what the section helps the reader do, product named>"
+post_date: "<YYYY-MM-DD HH:MM:SS>"
+post_excerpt: "<the description, word for word>"
 # … metadata as above, content_type: overview, audience: all
 taxonomy:
     category: <category>
@@ -76,6 +81,7 @@ custom_fields:
     nav_order: <the group's order>
     nav_parent: "<the group's parent, or "">"
     page_type: "index"
+    rank_math_description: "<the description, word for word>"
 ---
 <kbd>Last updated: <Month YYYY></kbd>
 

@@ -42,6 +42,13 @@ help-center documentation for the product's audience.
   paragraph; long paragraphs and runs of facts become lists or tables; steps are numbered;
   headings are task- or topic-based and parallel.
 - **Names** (R-18 to R-20).
+- **Opening, title and description** (HOUSE-9 to HOUSE-11). The page's first sentence says what the
+  feature is or what the reader gets, with the product named, in the page's own words: no "Use this
+  page to…", no "Yes, …". Each section's first sentence names its subject. The title has no tagline;
+  the `description` is one plain sentence, and its two copies (`post_excerpt`,
+  `custom_fields.rank_math_description`) match it. A feature is named with its product, and a
+  renamed feature keeps one mention of its former name. Rewrite an opening only when it misses
+  these; one that already states the point plainly stays.
 
 ## Humanizer, last (added 2026-11-17)
 
@@ -75,7 +82,8 @@ checkout of that repo (`git pull` it first; on 2026-11-30 the local one was 31 c
   from outside the docs repo (the product's in-app links, support replies, search results) cannot be
   found by grep (GKD 12.7.0, 2026-11-17: 12 renames reverted). Rename only a heading the audit's own
   change makes wrong, and then list the old and new anchor.
-- **Frontmatter:** keep every field; `description` may be improved (no `: ` inside it).
+- **Frontmatter:** keep every field; `description` may be improved (no `: ` inside it), and its two
+  copies change with it. Never change `post_date`.
 - **Line endings:** keep the page's own (docs pages are often CRLF). Edit in place; never rewrite
   the whole file through a tool that changes them. `sed -i` in Git Bash on Windows strips CR from
   every line (it did on 3 Kepler pages in one pass, 2026-10-30): use an editor tool, or check that
