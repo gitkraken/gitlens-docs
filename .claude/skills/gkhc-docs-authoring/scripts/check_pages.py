@@ -52,7 +52,7 @@ SKILL = os.path.dirname(HERE)
 SCHEMA_FILE = os.path.join(HERE, 'schema.json')
 
 PAGE_TYPES = {'content', 'index', 'main-index'}
-CARD_COLORS = {'purple', 'blue', 'green', 'amber', 'red'}
+CARD_COLORS = {'purple', 'blue', 'green', 'amber', 'red', 'pink'}
 CUSTOM_FIELDS = {'page_type', 'nav_category', 'nav_order', 'nav_label', 'nav_parent',
                  'card_icon', 'card_color', 'card_description',
                  'nav_also',   # extra placements, NAV-CONTRACT.md
@@ -60,14 +60,19 @@ CUSTOM_FIELDS = {'page_type', 'nav_category', 'nav_order', 'nav_label', 'nav_par
                  # Generic home (NAV-CONTRACT.md, "Fields the plugin reads beyond the nav")
                  'entry_role', 'entry_title', 'entry_desc', 'entry_order', 'home_group', 'home_order',
                  'anchor_map',  # old anchor -> new location, for split pages
-                 'git_hosts'}   # mirrored metadata for the home host grid
+                 'git_hosts',   # mirrored metadata for the home host grid
+                 'rank_math_description'}  # read by Rank Math, not the plugin: the meta description (HOUSE-10)
 NAV_FIELDS = ('page_type', 'nav_category', 'nav_order', 'nav_label')
 LAYOUTS = {'settings', 'release-notes', 'setup-guide'}
 GIT_HOSTS = {'generic', 'n/a', 'github', 'github-enterprise', 'gitlab', 'gitlab-self-managed', 'bitbucket',
              'bitbucket-data-center', 'azure-devops', 'azure-devops-server', 'aws-codecommit', 'gerrit'}
 # Card-set groups of the registry's default home blocks (gkhc-registry.php).
 DEFAULT_HOME_GROUPS = {'cta', 'paths', 'install', 'features', 'chips', 'links'}
-TOP_LEVEL_FIXED = {'title', 'description', 'taxonomy', 'custom_fields'}
+TOP_LEVEL_FIXED = {'title', 'description', 'taxonomy', 'custom_fields',
+                   'post_date', 'post_excerpt'}  # Git It Write post fields (FRONTMATTER-SCHEMA.md)
+POST_DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2}(?::\d{2})?)?$')
+# Description openers that narrate or sell instead of saying what the page helps with (HOUSE-10).
+SUMMARY_OPENER_RE = re.compile(r'^(?:learn|discover|explore|master|unlock|use this (?:page|guide|article)|this (?:page|guide|article)|in this (?:page|guide|article))\b', re.I)
 
 # gkhc_passc_section_order() in GK-WP-HC-Plugin/includes/gkhc-passc.php (metric pipeline)
 METRIC_SECTIONS = [
@@ -288,6 +293,8 @@ def check_front_matter(slug, page):
         report('WARN', slug, 'page template outside the nav: metadata not checked')
     elif metadata_on:
         check_metadata(slug, fm)
+    if not is_template:
+        check_summary_fields(slug, fm)
     for key in CUSTOM_FIELDS - metadata_fields():
         if key in fm:
             report('ERROR', slug, f'{key} is a top-level key; Git It Write only stores fields nested under custom_fields:')
@@ -378,6 +385,44 @@ def check_mirror(slug, fm, fields):
 
 # ------------------------------------------------------------------ metadata
 
+def check_summary_fields(slug, fm):
+    """WRITING-STANDARDS.md HOUSE-10 and FRONTMATTER-SCHEMA.md "Git It Write post fields":
+    the title and description as search and answer engines see them, the description's two
+    copies, and the publish date that Git It Write would otherwise reset."""
+    title = s(fm.get('title')).strip()
+    desc = s(fm.get('description')).strip()
+    if ' | ' in title:
+        report('WARN', slug, 'title has a tagline after " | "; name the task or feature and the product only (HOUSE-10)')
+    if desc:
+        if len(desc) > 160:
+            report('WARN', slug, f'description is {len(desc)} characters; keep it to one sentence of at most 160 (HOUSE-10)')
+        if re.match(r'last updated\b', desc, re.I):
+            report('WARN', slug, 'description is a date; say what the page helps the reader do (HOUSE-10)')
+        elif SUMMARY_OPENER_RE.match(desc):
+            report('WARN', slug, 'description opens with "Learn...", "Discover..." or narration of the page; say what the page '
+                                 'helps the reader do, product named (HOUSE-10)')
+    fields = fm.get('custom_fields') if isinstance(fm.get('custom_fields'), dict) else {}
+    copies = (('post_excerpt', fm.get('post_excerpt')),
+              ('custom_fields.rank_math_description', fields.get('rank_math_description')))
+    missing = [name for name, v in copies if not s(v).strip()]
+    for name, v in copies:
+        if s(v).strip() and s(v).strip() != desc:
+            report('ERROR', slug, f'{name} does not repeat description word for word; change all three together (HOUSE-10)')
+    if desc and missing:
+        report('WARN', slug, f'{" and ".join(missing)} missing; without them Rank Math builds the meta description '
+                             'from the page\'s first line (HOUSE-10)')
+    post_date = s(fm.get('post_date')).strip()
+    if not post_date:
+        report('WARN', slug, 'post_date is missing; Git It Write gives the post a new publish date every time the file '
+                             'changes (FRONTMATTER-SCHEMA.md, "Git It Write post fields")')
+    elif not POST_DATE_RE.match(post_date):
+        report('ERROR', slug, f'post_date "{post_date}" is not "YYYY-MM-DD HH:MM:SS"')
+    else:
+        import datetime
+        if post_date[:10] > datetime.date.today().isoformat():
+            report('ERROR', slug, f'post_date {post_date} is in the future; WordPress would schedule the post instead of publishing it')
+
+
 def metadata_fields():
     return set(SCHEMA.get('core', {})) | set(SCHEMA.get('conditional', {}))
 
@@ -465,6 +510,28 @@ def parent_key(value):
 def section_index(pages, cat, exclude=None):
     return [x for x, p in pages.items() if x != exclude and s(cf(p).get('nav_category')) == cat
             and s(cf(p).get('page_type')) == 'index' and not s(cf(p).get('nav_parent'))]
+
+
+def index_has_cards(slug, fields, pages):
+    """Whether an index page gets a card grid: something names it as nav_parent
+    (a page, a nav_also placement, or a nav file group or link), or, with the
+    section fallback (Insights), it is its section's un-parented index and the
+    section has un-parented content pages. With no cards the template prints
+    the page as plain content, so a --- rule has nothing to place."""
+    for p in pages.values():
+        f = cf(p)
+        if parent_key(f.get('nav_parent')) == slug:
+            return True
+        if any(parent_key(a.split('|')[0]) == slug for a in as_list(f.get('nav_also'))):
+            return True
+    if any(parent_key(item.get('parent', '')) == slug for item in NAV_EXTRA.values()):
+        return True
+    if nav_cfg('section_fallback') and not s(fields.get('nav_parent')):
+        cat = s(fields.get('nav_category'))
+        return any(x != slug and s(cf(p).get('nav_category')) == cat
+                   and (s(cf(p).get('page_type')) or 'content') == 'content'
+                   and not s(cf(p).get('nav_parent')) for x, p in pages.items())
+    return False
 
 
 def nav_depth(slug, pages):
@@ -674,7 +741,8 @@ def check_body(slug, page, pages, images, archived):
     prose = strip_code(body)
 
     if (ptype in ('index', 'main-index') and re.search(r'^##\s', prose, re.M)
-            and not re.search(r'^(---|\*\*\*|___)\s*$', prose, re.M)):
+            and not re.search(r'^(---|\*\*\*|___)\s*$', prose, re.M)
+            and (ptype == 'main-index' or index_has_cards(slug, fields, pages))):
         report('WARN', slug, 'index page has sections but no --- rule; the card grid renders after all of them instead of after the intro')
 
     if CFG.get('features', {}).get('metric_pipeline') and cat == 'metrics' and ptype == 'content':

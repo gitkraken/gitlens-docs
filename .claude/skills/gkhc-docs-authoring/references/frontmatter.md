@@ -9,12 +9,19 @@ Every page opens with a YAML block of two kinds of keys:
 
 Git It Write also maps `title` to the post title and `taxonomy.category` to
 the WordPress category. The category must be this help center's
-(`product/config.json` → `category`), or the post lands outside it.
+(`product/config.json` → `category`), or the post lands outside it. It maps
+`post_date` to the publish date and `post_excerpt` to the excerpt, and
+Rank Math reads `custom_fields.rank_math_description` as the meta
+description: `post_date` is set once, and both summaries repeat
+`description` word for word (FRONTMATTER-SCHEMA.md, "Git It Write post
+fields"; WRITING-STANDARDS.md HOUSE-10).
 
 ```yaml
 ---
 title: "Agent Sessions"
 description: "Run, watch and resume agent sessions in Kepler."
+post_date: "2026-10-14 17:02:11"
+post_excerpt: "Run, watch and resume agent sessions in Kepler."
 product: Kepler
 feature: Agent Sessions
 content_type: how-to
@@ -33,6 +40,7 @@ custom_fields:
     nav_order: 20
     nav_parent: "working-in-kepler"
     page_type: "content"
+    rank_math_description: "Run, watch and resume agent sessions in Kepler."
 ---
 ```
 
@@ -86,7 +94,7 @@ switch"):
 | `nav_also` | no | nav | Extra placements of the same page: a list of `"<parent>\|<order>\|<label>"` strings, e.g. `["configuration\|5\|Overview"]`. A parent of the page's own slug repeats it as its own first child. |
 | `layout` | no | general pipeline, TOC | `settings` turns on settings spec panels where the product has them; `release-notes` collapses the TOC to H2 and shows version pages as cards (patterns.md, "Release notes"); `setup-guide` makes the page an interactive setup guide (patterns.md, "Setup guides"). Any other value is an error. |
 | `card_icon` | no (Insights: yes) | card grids, home | A [Tabler icon](https://tabler.io/icons) name **without** `ti-`. Fallback: folder / file / external-link by kind. |
-| `card_color` | no (Insights: yes) | card grids, home | `purple`, `blue`, `green`, `amber` or `red`. Fallback purple. |
+| `card_color` | no (Insights: yes) | card grids, home | `purple`, `blue`, `green`, `amber`, `red` or `pink`. Fallback purple. |
 | `card_description` | no (Insights: yes) | card subtitle, search index, home hero lede | One short line with no final period. Fallback: the labels of the page's first children. |
 | `entry_title` | no | home `paths` | Makes the page an entry path on its help center's home. |
 | `entry_role` | no | home `paths` | The kicker above the title ("Developer", "Jira admin"). Needs `entry_title`. |
@@ -96,6 +104,7 @@ switch"):
 | `home_order` | no | the same blocks | Integer; order within the set. |
 | `git_hosts` | no | home `facet` | List of `git_hosts` slugs, **mirrored** from the page's top-level host metadata (GIJ Cloud: from `git_host_support`), so the plugin can see it. |
 | `anchor_map` | no | anchor redirects | `["<old anchor>\|<target>", ...]` for a page whose sections moved; see patterns.md, "Anchor map". |
+| `rank_math_description` | every page | Rank Math (not the plugin) | The meta description and social summary: `description`, word for word (HOUSE-10). check_pages.py fails a copy that differs. |
 
 Everything the plugin reads must be under `custom_fields:`. A top-level
 `nav_order:` is silently dropped by Git It Write and the page falls out of

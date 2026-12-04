@@ -99,7 +99,7 @@
       "docsRepos": {
         "gk-insights-docs": {
           "pagesDir": "gk-insights",
-          "indexFiles": "none",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
           "releaseNotesPage": null
         }
       },
