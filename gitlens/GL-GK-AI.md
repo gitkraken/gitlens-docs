@@ -1,7 +1,9 @@
 ---
 
 title: GitKraken AI Features in GitLens
-description: Use GitKraken AI in GitLens to write commit and stash messages, explain changes, generate changelogs and pull requests, review changes, and resolve rebase conflicts.
+description: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
+post_date: "2025-03-28 21:16:22"
+post_excerpt: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
 product: GitLens
 feature: GitKraken AI
 content_type: how-to
@@ -30,6 +32,7 @@ custom_fields:
     card_description: "Learn more about the use of Gitkraken AI in Gitlens"
     home_group: "features"
     home_order: 40
+    rank_math_description: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
 ---
 
 <kbd>Last updated: November 2026</kbd>

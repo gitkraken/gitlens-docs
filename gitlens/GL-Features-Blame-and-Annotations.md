@@ -1,6 +1,8 @@
 ---
-title: Blame and Annotation Features
-description: Technical reference for GitLens revision navigation, current line blame, Git CodeLens, status bar blame, hovers, and file blame, changes, and heatmap annotations.
+title: Blame and Annotation Features in GitLens
+description: "GitLens shows who changed each line and when in the editor, status bar, Git CodeLens, and hovers, and annotates whole files with blame, changes, or a heatmap."
+post_date: "2026-11-09 20:25:21"
+post_excerpt: "GitLens shows who changed each line and when in the editor, status bar, Git CodeLens, and hovers, and annotates whole files with blame, changes, or a heatmap."
 product: GitLens
 feature: Blame and Annotations
 content_type: reference
@@ -28,8 +30,11 @@ custom_fields:
     card_description: "Revision navigation, inline and status bar blame, CodeLens, hovers, and file annotations"
     home_group: "features"
     home_order: 60
+    rank_math_description: "GitLens shows who changed each line and when in the editor, status bar, Git CodeLens, and hovers, and annotates whole files with blame, changes, or a heatmap."
 ---
 <kbd>Last updated: November 2026</kbd>
+
+GitLens shows Git blame details in the editor at the end of the current line, in the status bar, in Git CodeLens, and in hovers. File annotations show the last commit for each line, highlight recent changes, or color lines by age, and revision navigation commands compare a file or a line with other versions.
 
 ## Revision Navigation
 

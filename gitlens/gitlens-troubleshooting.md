@@ -1,6 +1,8 @@
 ---
 title: GitLens Troubleshooting
-description: GitLens Troubleshooting
+description: "If GitLens shows no pull request for a Bitbucket commit, select Pull requests under Apps on any Bitbucket commit to activate Pull Request Commit Links."
+post_date: "2025-04-22 11:42:30"
+post_excerpt: "If GitLens shows no pull request for a Bitbucket commit, select Pull requests under Apps on any Bitbucket commit to activate Pull Request Commit Links."
 product: GitLens
 feature: Troubleshooting
 content_type: troubleshooting
@@ -17,6 +19,8 @@ tags: [troubleshooting, bitbucket, pull-requests, commits]
 taxonomy:
   category: gitlens
 last_updated: 2025-04
+custom_fields:
+    rank_math_description: "If GitLens shows no pull request for a Bitbucket commit, select Pull requests under Apps on any Bitbucket commit to activate Pull Request Commit Links."
 ---
 
 <kbd>Last updated: April 2025</kbd>

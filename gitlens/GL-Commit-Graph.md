@@ -1,6 +1,8 @@
 ---
 title: GitLens Commit Graph
 description: Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code."
 product: GitLens
 feature: Commit Graph
 content_type: how-to
@@ -29,6 +31,7 @@ custom_fields:
     card_description: "Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code"
     home_group: "features"
     home_order: 10
+    rank_math_description: "Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code."
 ---
 
 <kbd>Last updated: November 2026</kbd>

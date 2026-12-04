@@ -1,6 +1,8 @@
 ---
 title: Using the GitLens Sidebar
-description: Explore GitLens sidebar views for working with repositories, authors, commits, and branches.
+description: "GitLens adds views such as Commits, Branches, Worktrees, and Search & Compare to the GitLens Inspect, GitLens, and Source Control sidebars in VS Code."
+post_date: "2022-04-22 18:42:31"
+post_excerpt: "GitLens adds views such as Commits, Branches, Worktrees, and Search & Compare to the GitLens Inspect, GitLens, and Source Control sidebars in VS Code."
 product: GitLens
 feature: Views
 content_type: reference
@@ -26,6 +28,7 @@ custom_fields:
     card_icon: "layout-sidebar"
     card_color: "purple"
     card_description: "Explore GitLens sidebar views for working with repositories, authors, commits, and branches"
+    rank_math_description: "GitLens adds views such as Commits, Branches, Worktrees, and Search & Compare to the GitLens Inspect, GitLens, and Source Control sidebars in VS Code."
 ---
 
 <kbd>Last updated: November 2026</kbd>

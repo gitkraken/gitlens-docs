@@ -1,6 +1,8 @@
 ---
-title: AI and Agent Features
-description: Technical reference for GitKraken AI in GitLens, including commit messages, explanations, Auto-Rebase and the Commit Composer, and AI agent integration.
+title: AI and Agent Features in GitLens
+description: "Generate commit messages and changelogs with GitKraken AI in GitLens, compose commits, run Auto-Rebase, and connect AI coding agents with hooks and MCP."
+post_date: "2026-11-09 20:25:21"
+post_excerpt: "Generate commit messages and changelogs with GitKraken AI in GitLens, compose commits, run Auto-Rebase, and connect AI coding agents with hooks and MCP."
 product: GitLens
 feature: GitKraken AI
 content_type: reference
@@ -26,8 +28,11 @@ custom_fields:
     card_icon: "sparkles"
     card_color: "red"
     card_description: "GitKraken AI features, Auto-Rebase, the Commit Composer, and AI agent integration"
+    rank_math_description: "Generate commit messages and changelogs with GitKraken AI in GitLens, compose commits, run Auto-Rebase, and connect AI coding agents with hooks and MCP."
 ---
 <kbd>Last updated: November 2026</kbd>
+
+GitKraken AI in GitLens writes commit messages and stash descriptions, explains changes, composes commits in the Commit Composer, and resolves rebase conflicts with Auto-Rebase. GitLens also tracks the sessions of your AI coding agents through GitKraken Hooks and installs the GitKraken MCP server for them.
 
 Features marked with <span style="color: #888;">`PRO`</span> require a [trial or paid plan](https://www.gitkraken.com/gitlens/pricing?source=help_center&product=gitlens) for use on privately hosted repositories.
 
@@ -158,7 +163,7 @@ When Auto-Rebase pauses, its notification offers **Review & Resolve** and **Abor
 
 ### Commit Composer View `PRO`
 
-Use the Commit Composer to draft and review commits before you create them. Let GitKraken AI compose them, or compose them yourself. The Commit Composer opens in the Commit Graph details panel as Compose mode, and as a standalone view.
+Use the Commit Composer in GitLens to draft and review commits before you create them. Let GitKraken AI compose them, or compose them yourself. The Commit Composer opens in the Commit Graph details panel as Compose mode, and as a standalone view.
 
 Join the [Commit Composer discussion](https://github.com/gitkraken/vscode-gitlens/discussions/4530) and provide feedback.
 

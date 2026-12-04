@@ -1,6 +1,8 @@
 ---
 title: GitLens Cloud Patches
 description: Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration."
 product: GitLens
 feature: Cloud Patches
 content_type: how-to
@@ -27,13 +29,14 @@ custom_fields:
     card_icon: "cloud-upload"
     card_color: "amber"
     card_description: "Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration"
+    rank_math_description: "Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration."
 ---
 
 <kbd>Last updated: September 2026</kbd>
 
 ## What Are Cloud Patches?
 
-A **Cloud Patch** is a Git patch securely stored by GitKraken so it can be easily shared across **GitLens**, **GitKraken Desktop**, and the **GitKraken CLI**.  
+A **Cloud Patch** is a Git patch securely stored by GitKraken so it can be shared across **GitLens**, **GitKraken Desktop**, and the **GitKraken CLI**.  
 The patch is transferred directly from your machine into secure storage.
 
 Cloud Patches let you collaborate with your team **before creating a pull request**. You can share work in progress, gather feedback early, and minimize delays in pull request reviews.

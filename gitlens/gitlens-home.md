@@ -1,7 +1,9 @@
 ---
 
 title: Get Started with GitLens
-description: Install GitLens in VS Code or a VS Code-based IDE and try the Commit Graph, inline blame, Launchpad, worktrees, AI Review, Commit Composer, and collaboration features for the first time. No account is needed to start; sign in when you want to connect your Git host or start a Pro trial.
+description: "After you install GitLens in VS Code or a VS Code-based IDE, try the Commit Graph, inline blame, Launchpad, and AI review on your own repository."
+post_date: "2022-05-26 14:43:58"
+post_excerpt: "After you install GitLens in VS Code or a VS Code-based IDE, try the Commit Graph, inline blame, Launchpad, and AI review on your own repository."
 product: GitLens
 feature: Getting Started
 content_type: install
@@ -28,10 +30,11 @@ custom_fields:
     card_icon: "rocket"
     card_color: "purple"
     card_description: "Install GitLens in VS Code or a VS Code-based IDE and try the Commit Graph, inline blame, Launchpad, worktrees, AI Review, Commit Composer, and collaboration features for the first time"
+    rank_math_description: "After you install GitLens in VS Code or a VS Code-based IDE, try the Commit Graph, inline blame, Launchpad, and AI review on your own repository."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-Install GitLens, then try its core features on your own repository: the Commit Graph, code history in the editor, pull request reviews, AI review and commits, sharing with your team, and links to your issues. Each step shows where to find a feature and what to try first.
+Install GitLens, then try its core features on your own repository: the Commit Graph, code history in the editor, pull request reviews, AI review and commits, sharing with your team, and links to your issues.
 
 For an overview of what GitLens is and what each feature does, see the [GitLens Documentation](/gitlens/gitlens-docs-home/).
 
@@ -43,7 +46,7 @@ You need:
 - Visual Studio Code, or a VS Code-based IDE such as Cursor, Windsurf, Trae, or Kiro
 - A Git repository open in the editor
 
-Features marked `PRO` in this guide require a GitLens Pro plan or a free 14-day Pro trial. The Commit Graph and Worktrees are free on public and local repositories, and inline blame, hovers, and Git CodeLens are free everywhere. [GitLens Community vs. GitLens Pro](/gitlens/gitlens-community-vs-gitlens-pro/) compares the plans.
+Features marked `PRO` require a GitLens Pro plan or a free 14-day Pro trial. The Commit Graph and Worktrees are free on public and local repositories, and inline blame, hovers, and Git CodeLens are free everywhere. [GitLens Community vs. GitLens Pro](/gitlens/gitlens-community-vs-gitlens-pro/) compares the plans.
 
 ***
 

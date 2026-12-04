@@ -1,7 +1,9 @@
 ---
 
 title: AI Agents in GitLens
-description: Monitor, resume, review and compose the work of Claude Code, Codex, GitHub Copilot CLI and OpenCode sessions in GitLens, with GitKraken Hooks, status pills and the Agent Sessions panel.
+description: "GitLens tracks Claude Code, Codex, GitHub Copilot CLI, and OpenCode sessions through GitKraken Hooks, so you can resume, review, or commit their work."
+post_date: "2026-05-18 16:22:30"
+post_excerpt: "GitLens tracks Claude Code, Codex, GitHub Copilot CLI, and OpenCode sessions through GitKraken Hooks, so you can resume, review, or commit their work."
 product: GitLens
 feature: AI Agents
 content_type: how-to
@@ -29,14 +31,14 @@ custom_fields:
     card_description: "Using AI Agents in GitLens — integrated agent workflows, status pills, the Agent Sessions panel, and GitKraken Hooks for Claude Code, Codex, GitHub Copilot CLI, and OpenCode"
     home_group: "features"
     home_order: 20
-
+    rank_math_description: "GitLens tracks Claude Code, Codex, GitHub Copilot CLI, and OpenCode sessions through GitKraken Hooks, so you can resume, review, or commit their work."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
 ## Using AI Agents in GitLens
 
-Follow and act on your AI coding agents from the Commit Graph, inside your IDE. GitLens shows each agent's status, its worktree, and the Git actions you can take on its work, so you do not have to manage agents through separate terminal tabs, apps, or extensions.
+Follow and act on your AI coding agents from the GitLens Commit Graph, inside your IDE. GitLens shows each agent's status, its worktree, and the Git actions you can take on its work, so you do not have to manage agents through separate terminal tabs, apps, or extensions.
 
 With GitLens, you can:
 

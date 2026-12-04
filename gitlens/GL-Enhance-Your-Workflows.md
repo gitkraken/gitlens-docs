@@ -1,6 +1,8 @@
 ---
 title: "Use GitLens Features to Enhance Your Workflows"
 description: "Use GitLens Git intelligence to understand an unfamiliar codebase, clean up work for review, and orchestrate complex Git operations."
+post_date: "2026-11-10 21:32:57"
+post_excerpt: "Use GitLens Git intelligence to understand an unfamiliar codebase, clean up work for review, and orchestrate complex Git operations."
 product: GitLens
 feature: Workflows
 content_type: overview
@@ -26,6 +28,7 @@ custom_fields:
     card_icon: "tools"
     card_color: "blue"
     card_description: "Use GitLens Git intelligence to understand an unfamiliar codebase, clean up work for review, and orchestrate complex Git operations"
+    rank_math_description: "Use GitLens Git intelligence to understand an unfamiliar codebase, clean up work for review, and orchestrate complex Git operations."
 ---
 <kbd>Last updated: November 2026</kbd>
 

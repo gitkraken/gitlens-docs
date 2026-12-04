@@ -1,6 +1,8 @@
 ---
 title: "GitLens Workflows"
 description: "End-to-end GitLens workflows for parallel development, agent-generated work, shipping branches, code history, pull request reviews, and collaboration."
+post_date: "2026-11-10 21:32:57"
+post_excerpt: "End-to-end GitLens workflows for parallel development, agent-generated work, shipping branches, code history, pull request reviews, and collaboration."
 product: GitLens
 feature: Workflows
 content_type: overview
@@ -26,6 +28,7 @@ custom_fields:
     card_icon: "route"
     card_color: "green"
     card_description: "End-to-end GitLens workflows for parallel development, agent-generated work, shipping branches, code history, pull request reviews, and collaboration"
+    rank_math_description: "End-to-end GitLens workflows for parallel development, agent-generated work, shipping branches, code history, pull request reviews, and collaboration."
 ---
 <kbd>Last updated: November 2026</kbd>
 

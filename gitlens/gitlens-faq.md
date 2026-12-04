@@ -1,6 +1,8 @@
 ---
 title: GitLens FAQ
-description: Frequently asked questions about GitLens and GitKraken account integration.
+description: "The GitLens FAQ covers signing in and out, debug logs, proxies, submodules, display language, and using a Pro license on more than one computer."
+post_date: "2022-11-03 23:03:38"
+post_excerpt: "The GitLens FAQ covers signing in and out, debug logs, proxies, submodules, display language, and using a Pro license on more than one computer."
 product: GitLens
 feature: FAQ
 content_type: faq
@@ -23,11 +25,12 @@ custom_fields:
     nav_order: 110
     nav_parent: ""
     page_type: "content"
+    rank_math_description: "The GitLens FAQ covers signing in and out, debug logs, proxies, submodules, display language, and using a Pro license on more than one computer."
 ---
 
 <kbd>Last updated: September 2026</kbd>
 
-Get answers to frequently asked questions about GitLens features, sign-in options, and GitKraken account integration.
+Get answers to frequently asked questions about GitLens plans, signing in and out, debug logging, proxies, submodules, display language, and your license.
 
 ***
 

@@ -1,6 +1,8 @@
 ---
-title: Pull Request and Collaboration Features
-description: Technical reference for GitLens Launchpad, Start Review, Start Work, Code Suggest, and Cloud Patches.
+title: Pull Request and Collaboration Features in GitLens
+description: "Track your pull requests in GitLens Launchpad, start a review or start work on an issue, apply Code Suggestions, and share work as Cloud Patches."
+post_date: "2026-11-09 20:25:21"
+post_excerpt: "Track your pull requests in GitLens Launchpad, start a review or start work on an issue, apply Code Suggestions, and share work as Cloud Patches."
 product: GitLens
 feature: Pull Requests and Collaboration
 content_type: reference
@@ -26,8 +28,11 @@ custom_fields:
     card_icon: "git-pull-request"
     card_color: "red"
     card_description: "Launchpad, Start Review and Start Work, Code Suggest, and Cloud Patches"
+    rank_math_description: "Track your pull requests in GitLens Launchpad, start a review or start work on an issue, apply Code Suggestions, and share work as Cloud Patches."
 ---
 <kbd>Last updated: November 2026</kbd>
+
+Launchpad in GitLens groups your pull requests by status, Start Review sets up a pull request's branch or worktree for review, and Start Work creates a branch for an issue. With Code Suggest you apply the edits reviewers suggest on your pull requests, and with Cloud Patches you share in-progress work before you open a pull request.
 
 Features marked with <span style="color: #888;">`PRO`</span> require a [trial or paid plan](https://www.gitkraken.com/gitlens/pricing?source=help_center&product=gitlens) for use on privately hosted repositories.
 
