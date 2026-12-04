@@ -1,7 +1,9 @@
 ---
 
 title: GitLens Documentation
-description: What GitLens is, what it does, and where to go in the GitLens Help Center for the Commit Graph, coding agents, worktrees, AI review, Launchpad, blame, integrations, settings, and support.
+description: "GitLens, the open-source Git extension for VS Code, brings history, branches, worktrees, pull requests, and coding agent activity into one view in the editor."
+post_date: "2026-09-23 17:58:02"
+post_excerpt: "GitLens, the open-source Git extension for VS Code, brings history, branches, worktrees, pull requests, and coding agent activity into one view in the editor."
 product: GitLens
 feature: Docs Home
 content_type: home
@@ -25,13 +27,14 @@ custom_fields:
     nav_order: 10
     nav_parent: ""
     page_type: "main-index"
+    rank_math_description: "GitLens, the open-source Git extension for VS Code, brings history, branches, worktrees, pull requests, and coding agent activity into one view in the editor."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
 GitLens is an [open-source](https://github.com/gitkraken/vscode-gitlens) Git extension for Visual Studio Code, built and maintained by GitKraken. It is the most installed Git extension for VS Code, and it also runs in VS Code-based IDEs such as Cursor, Windsurf, Trae, and Kiro.
 
-Start here to learn what GitLens does and to find the guide for your task. The guides assume you already use Git and Visual Studio Code or a VS Code-based IDE. For installation steps, see [Get Started with GitLens](/gitlens/gitlens-home/), and for individual settings, see the [GitLens Settings Overview](/gitlens/gitlens-settings/).
+The GitLens guides assume you already use Git and Visual Studio Code or a VS Code-based IDE. For installation steps, see [Get Started with GitLens](/gitlens/gitlens-home/), and for individual settings, see the [GitLens Settings Overview](/gitlens/gitlens-settings/).
 
 ---
 

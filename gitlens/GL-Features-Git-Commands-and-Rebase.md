@@ -1,6 +1,8 @@
 ---
-title: Git Command and Rebase Features
-description: Technical reference for the GitLens Git Command Palette, powerful commands, Interactive Rebase Editor, commit signature verification, and Git submodule support.
+title: Git Command and Rebase Features in GitLens
+description: "GitLens guides you through Git commands in the Git Command Palette, sets up interactive rebases, verifies commit signatures, and supports Git submodules."
+post_date: "2026-11-09 20:25:21"
+post_excerpt: "GitLens guides you through Git commands in the Git Command Palette, sets up interactive rebases, verifies commit signatures, and supports Git submodules."
 product: GitLens
 feature: Git Commands
 content_type: reference
@@ -26,8 +28,11 @@ custom_fields:
     card_icon: "git-compare"
     card_color: "red"
     card_description: "The Git Command Palette, powerful commands, the Interactive Rebase Editor, signature verification, and submodules"
+    rank_math_description: "GitLens guides you through Git commands in the Git Command Palette, sets up interactive rebases, verifies commit signatures, and supports Git submodules."
 ---
 <kbd>Last updated: November 2026</kbd>
+
+The Git Command Palette in GitLens walks you through common Git commands step by step, and in the Interactive Rebase Editor you reorder, squash, edit, and drop commits before a rebase runs. GitLens also verifies commit signatures and tracks Git submodules.
 
 Features marked with <span style="color: #888;">`PRO`</span> require a [trial or paid plan](https://www.gitkraken.com/gitlens/pricing?source=help_center&product=gitlens) for use on privately hosted repositories.
 

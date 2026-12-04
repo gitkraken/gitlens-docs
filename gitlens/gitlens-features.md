@@ -1,6 +1,8 @@
 ---
 title: GitLens Features
-description: Index of the GitLens feature reference pages, by feature type, with a map of where each former All Features section now lives.
+description: "The GitLens feature reference lists the commands, settings, and options for the Commit Graph, blame, pull requests, AI, Git commands, and integrations."
+post_date: "2022-04-22 18:42:31"
+post_excerpt: "The GitLens feature reference lists the commands, settings, and options for the Commit Graph, blame, pull requests, AI, Git commands, and integrations."
 product: GitLens
 feature: All Features
 content_type: overview
@@ -144,10 +146,11 @@ custom_fields:
         - "modes|gl-features-interface-and-customization#modes"
         - "experimental-multi-diff-editor|gl-features-interface-and-customization#experimental-multi-diff-editor"
         - "commands-using-multi-diff|gl-features-interface-and-customization#commands-using-multi-diff"
+    rank_math_description: "The GitLens feature reference lists the commands, settings, and options for the Commit Graph, blame, pull requests, AI, Git commands, and integrations."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The GitLens feature reference is split by feature type. Each page below holds the technical details for its features: commands, settings, and options. For workflows and examples, see the feature pages under **Popular Features** and **AI in GitLens** in the navigation.
+Look up the commands, settings, and options for each GitLens feature, grouped by feature type. For workflows and examples, see the feature pages under **Popular Features** and **AI in GitLens** in the navigation.
 
 ---
 

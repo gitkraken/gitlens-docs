@@ -1,6 +1,8 @@
 ---
 title: GitLens Release Notes
 description: GitLens Release Notes
+post_date: "2022-08-25 21:05:55"
+post_excerpt: "GitLens Release Notes"
 product: GitLens
 feature: Release Notes
 content_type: release-notes
@@ -25,6 +27,7 @@ custom_fields:
     page_type: "content"
     nav_also: ["gitlens-release-notes-current|10|Current v19.x"]
     layout: "release-notes"
+    rank_math_description: "GitLens Release Notes"
 ---
 
 <kbd>Last updated: November 2026</kbd>

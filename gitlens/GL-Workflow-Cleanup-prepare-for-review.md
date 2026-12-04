@@ -1,6 +1,8 @@
 ---
-title: Cleaning Up and Preparing Work for Review
-description: Use Git intelligence to transform iterative work into clean, reviewable history
+title: Cleaning Up and Preparing Work for Review in GitLens
+description: "Recompose a branch's exploratory commits with GitLens Commit Composer, check Launchpad, and use worktrees for urgent fixes before you open a pull request."
+post_date: "2025-12-29 17:29:18"
+post_excerpt: "Recompose a branch's exploratory commits with GitLens Commit Composer, check Launchpad, and use worktrees for urgent fixes before you open a pull request."
 product: GitLens
 feature: Workflows
 content_type: concept
@@ -26,9 +28,12 @@ custom_fields:
     card_icon: "wand"
     card_color: "blue"
     card_description: "Use Git intelligence to transform iterative work into clean, reviewable history"
+    rank_math_description: "Recompose a branch's exploratory commits with GitLens Commit Composer, check Launchpad, and use worktrees for urgent fixes before you open a pull request."
 ---
 
 <kbd>Last updated: September 2026</kbd>
+
+Commit Composer in GitLens turns a branch's exploratory commits into clearer, more intentional commits before you open a pull request.
 
 **Level:** Intermediate Developers
 **Primary Goal:** Use Git intelligence to transform iterative work into clean, reviewable history

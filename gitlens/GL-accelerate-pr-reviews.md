@@ -1,6 +1,8 @@
 ---
-title: Accelerate PR Reviews
-description: Explore how GitLens helps streamline pull request reviews using Launchpad and Worktrees.
+title: Accelerate PR Reviews with GitLens
+description: "Find the pull requests that need you in GitLens Launchpad, then open each in a worktree or branch to review it without leaving VS Code."
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Find the pull requests that need you in GitLens Launchpad, then open each in a worktree or branch to review it without leaving VS Code."
 product: GitLens
 feature: Workflows
 content_type: how-to
@@ -29,6 +31,7 @@ custom_fields:
     entry_title: "Accelerate PR Reviews"
     entry_desc: "Explore how GitLens helps streamline pull request reviews using Launchpad and Worktrees"
     entry_order: 40
+    rank_math_description: "Find the pull requests that need you in GitLens Launchpad, then open each in a worktree or branch to review it without leaving VS Code."
 ---
 
 <kbd>Last updated: September 2026</kbd>
@@ -39,9 +42,9 @@ custom_fields:
 
 &nbsp;
 
-Reviewing pull requests (PRs) in the browser can interrupt your workflow. Switching tabs, checking email notifications, and managing local branches can be time-consuming—especially when the PRs aren’t even relevant to you.
+GitLens brings pull request (PR) reviews into Visual Studio Code, so you spend less time switching browser tabs, checking email notifications, and managing local branches.
 
-GitLens helps streamline PR reviews directly inside Visual Studio Code. With **Launchpad** and **Worktrees**, you can:
+With **Launchpad** and **Worktrees**, you can:
 
 - View all relevant PRs grouped by actionable categories.
 - Avoid context switching with an integrated experience.

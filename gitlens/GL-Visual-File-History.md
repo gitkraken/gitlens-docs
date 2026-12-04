@@ -1,6 +1,8 @@
 ---
-title: Visual History
-description: Use GitLens Visual File History to explore file evolution, changes, and authorship over time in VS Code.
+title: Visual History in GitLens
+description: "GitLens Visual History (formerly Visual File History) plots the commits to a file, folder, repository, or branch by author, date, and size of change."
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "GitLens Visual History (formerly Visual File History) plots the commits to a file, folder, repository, or branch by author, date, and size of change."
 product: GitLens
 feature: Visual History
 content_type: how-to
@@ -29,6 +31,7 @@ custom_fields:
     card_description: "Use GitLens Visual File History to explore file evolution, changes, and authorship over time in VS Code"
     home_group: "features"
     home_order: 70
+    rank_math_description: "GitLens Visual History (formerly Visual File History) plots the commits to a file, folder, repository, or branch by author, date, and size of change."
 ---
 
 <kbd>Last updated: September 2026</kbd>

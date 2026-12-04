@@ -1,7 +1,9 @@
 ---
 
-title: Take Agent-Generated Work from Change to Merge
+title: Take Agent-Generated Work from Change to Merge in GitLens
 description: Review, revise, compose, compare, and rebase a coding agent's changes in the GitLens Commit Graph until the branch is ready to merge.
+post_date: "2026-08-11 16:36:05"
+post_excerpt: "Review, revise, compose, compare, and rebase a coding agent's changes in the GitLens Commit Graph until the branch is ready to merge."
 product: GitLens
 feature: Workflows
 content_type: how-to
@@ -31,12 +33,13 @@ custom_fields:
     entry_title: "Take Agent Work to Merge"
     entry_desc: "Code Change to Merged branches all through GitLens"
     entry_order: 20
+    rank_math_description: "Review, revise, compose, compare, and rebase a coding agent's changes in the GitLens Commit Graph until the branch is ready to merge."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-Coding agents can produce changes quickly, but generated code still needs to be understood, organized, and prepared before it is ready to merge.
+In the GitLens Commit Graph, you take a coding agent's changes from the first review to a branch that is ready to merge.
 
-GitLens keeps that workflow inside the Commit Graph. Review what your agent changed, send feedback to the agent for another pass, shape the result into clean commits, and use Auto-Rebase to prepare the branch for merge without switching between views and tools.
+Review what your agent changed, send feedback to the agent for another pass, shape the result into clean commits, and use Auto-Rebase to prepare the branch for merge without switching between views and tools.
 
 ## 1. Start with the Agent's Changes
 Open the agent's working changes from the Commit Graph to understand what was modified and how that work relates to the branch and repository around it.

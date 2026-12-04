@@ -1,6 +1,8 @@
 ---
 title: GitLens Settings Overview
 description: Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json.
+post_date: "2022-04-22 18:42:31"
+post_excerpt: "Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json."
 product: GitLens
 feature: Settings
 content_type: reference
@@ -26,6 +28,7 @@ custom_fields:
     card_icon: "settings"
     card_color: "purple"
     card_description: "Learn how to access and customize GitLens settings in Visual Studio Code"
+    rank_math_description: "Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json."
 ---
 <kbd>Last updated: November 2026</kbd>
 

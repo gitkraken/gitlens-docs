@@ -1,6 +1,8 @@
 ---
 title: GitLens Integrations
 description: Connect GitLens to remote providers and issue trackers, and open or copy remote URLs from VS Code.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Connect GitLens to remote providers and issue trackers, and open or copy remote URLs from VS Code."
 product: GitLens
 feature: Integrations
 content_type: integration
@@ -28,6 +30,7 @@ custom_fields:
     card_description: "Explore GitLens integrations with remote providers"
     home_group: "features"
     home_order: 80
+    rank_math_description: "Connect GitLens to remote providers and issue trackers, and open or copy remote URLs from VS Code."
 ---
 
 <kbd>Last updated: November 2026</kbd>

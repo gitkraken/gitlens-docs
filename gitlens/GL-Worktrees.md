@@ -1,6 +1,8 @@
 ---
 title: GitLens Worktrees
 description: Use GitLens Worktrees to develop and test multiple branches in VS Code without switching.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Use GitLens Worktrees to develop and test multiple branches in VS Code without switching."
 product: GitLens
 feature: Worktrees
 content_type: how-to
@@ -29,6 +31,7 @@ custom_fields:
     card_description: "Use GitLens Worktrees to develop and test multiple branches in VS Code without switching"
     home_group: "features"
     home_order: 30
+    rank_math_description: "Use GitLens Worktrees to develop and test multiple branches in VS Code without switching."
 ---
 
 <kbd>Last updated: September 2026</kbd>

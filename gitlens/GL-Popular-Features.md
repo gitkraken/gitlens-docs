@@ -1,6 +1,8 @@
 ---
 title: "Popular GitLens Features"
-description: "The most used GitLens features: the Commit Graph, Launchpad, worktrees, Visual History, Cloud Patches, Code Suggest, and Workspaces."
+description: "The Commit Graph, Launchpad, worktrees, Visual History, Cloud Patches, Code Suggest, and Workspaces are the most used GitLens features."
+post_date: "2026-11-10 21:32:57"
+post_excerpt: "The Commit Graph, Launchpad, worktrees, Visual History, Cloud Patches, Code Suggest, and Workspaces are the most used GitLens features."
 product: GitLens
 feature: Popular Features
 content_type: overview
@@ -26,7 +28,8 @@ custom_fields:
     card_icon: "star"
     card_color: "amber"
     card_description: "The most used GitLens features: the Commit Graph, Launchpad, worktrees, Visual History, Cloud Patches, Code Suggest, and Workspaces"
+    rank_math_description: "The Commit Graph, Launchpad, worktrees, Visual History, Cloud Patches, Code Suggest, and Workspaces are the most used GitLens features."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-The GitLens features most people start with. For the technical reference of every feature, see [All Features](/gitlens/gitlens-features/).
+Most people start with these GitLens features. For the technical reference of every feature, see [All Features](/gitlens/gitlens-features/).

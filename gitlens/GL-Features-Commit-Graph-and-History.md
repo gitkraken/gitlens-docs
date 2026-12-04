@@ -1,6 +1,8 @@
 ---
-title: Commit Graph and History Features
-description: "Technical reference for the GitLens Commit Graph, Visual History, and commit file details in large histories: commands, settings, layout, search, and filters."
+title: Commit Graph and History Features in GitLens
+description: "The GitLens Commit Graph shows branches, worktrees, and pull requests beside your history, and Visual History shows who changed a file and when."
+post_date: "2026-11-09 20:25:21"
+post_excerpt: "The GitLens Commit Graph shows branches, worktrees, and pull requests beside your history, and Visual History shows who changed a file and when."
 product: GitLens
 feature: Commit Graph
 content_type: reference
@@ -26,8 +28,11 @@ custom_fields:
     card_icon: "git-commit"
     card_color: "red"
     card_description: "The Commit Graph, its layout, search and filters, Visual History, and large-history performance"
+    rank_math_description: "The GitLens Commit Graph shows branches, worktrees, and pull requests beside your history, and Visual History shows who changed a file and when."
 ---
 <kbd>Last updated: November 2026</kbd>
+
+You can search and filter the GitLens Commit Graph, change its layout, scope it to a worktree, and check Repository Health from it. Visual History shows when a file, folder, repository, or branch changed, what changed, and who changed it.
 
 Features marked with <span style="color: #888;">`PRO`</span> require a [trial or paid plan](https://www.gitkraken.com/gitlens/pricing?source=help_center&product=gitlens) for use on privately hosted repositories.
 

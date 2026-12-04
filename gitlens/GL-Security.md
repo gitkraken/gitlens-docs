@@ -1,6 +1,8 @@
 ---
 title: GitLens Security Information
-description: Learn how GitLens secures your data, including collection, transfer, storage, and SOC 2 certification.
+description: "See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report."
+post_date: "2023-11-07 15:55:05"
+post_excerpt: "See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report."
 product: GitLens
 feature: Security
 content_type: security
@@ -24,6 +26,7 @@ custom_fields:
     nav_order: 100
     nav_parent: ""
     page_type: "content"
+    rank_math_description: "See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report."
 ---
 
 <kbd>Last updated: August 2025</kbd>

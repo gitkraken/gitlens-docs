@@ -1,7 +1,9 @@
 ---
 
-title: Prepare Your Branch to Ship
+title: Prepare Your Branch to Ship in GitLens
 description: Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge.
+post_date: "2026-08-11 16:36:05"
+post_excerpt: "Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge."
 product: GitLens
 feature: Workflows
 content_type: how-to
@@ -31,10 +33,11 @@ custom_fields:
     entry_title: "Prepare Your Branch to Ship"
     entry_desc: "Managing and Preparing branches to ship"
     entry_order: 30
+    rank_math_description: "Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-Use the Commit Graph to get a finished change ready to merge. Upstream changes, messy commit history, overlapping work, and merge conflicts can all stand between your work and a branch that is ready to ship. From the Commit Graph, you can:
+Use the GitLens Commit Graph to get a finished change ready to merge. Upstream changes, messy commit history, overlapping work, and merge conflicts can all stand between your work and a branch that is ready to ship. From the Commit Graph, you can:
 
 - See where your branch stands
 - Compare what changed
