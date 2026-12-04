@@ -74,7 +74,7 @@
 
 ## Security
 
-- [GitLens Security Information](https://help.gitkraken.com/gitlens/gl-security/): See what data GitLens collects, how it is encrypted in transfer and at rest, where it is stored, and how to request the SOC 2 report.
+- [GitLens Security Information](https://help.gitkraken.com/gitlens/gl-security/): See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report.
 
 ## FAQs
 

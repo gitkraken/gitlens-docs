@@ -39,7 +39,7 @@ custom_fields:
 
 &nbsp;
 
-GitLens surfaces code history in large repositories with multiple branches and contributors through these tools:
+GitLens shows code history in large repositories with multiple branches and contributors through these tools:
 
 - **Commit Graph** – Visualize the structure of your repository.
 - **GitLens Inspect** – Drill into file and line-level history.

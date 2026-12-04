@@ -15,7 +15,7 @@ Last updated: November 2026
 
 GitLens is an [open-source](https://github.com/gitkraken/vscode-gitlens) Git extension for Visual Studio Code, built and maintained by GitKraken. It is the most installed Git extension for VS Code, and it also runs in VS Code-based IDEs such as Cursor, Windsurf, Trae, and Kiro.
 
-The guides assume you already use Git and Visual Studio Code or a VS Code-based IDE. For installation steps, see [Get Started with GitLens](/gitlens/gitlens-home/), and for individual settings, see the [GitLens Settings Overview](/gitlens/gitlens-settings/).
+The GitLens guides assume you already use Git and Visual Studio Code or a VS Code-based IDE. For installation steps, see [Get Started with GitLens](/gitlens/gitlens-home/), and for individual settings, see the [GitLens Settings Overview](/gitlens/gitlens-settings/).
 
 ---
 
@@ -10458,7 +10458,7 @@ Description: Follow your repository's history in GitLens with the Commit Graph, 
 
 Last updated: July 2025
 
-GitLens surfaces code history in large repositories with multiple branches and contributors through these tools:
+GitLens shows code history in large repositories with multiple branches and contributors through these tools:
 
 - **Commit Graph** – Visualize the structure of your repository.
 - **GitLens Inspect** – Drill into file and line-level history.
@@ -13407,7 +13407,7 @@ To switch languages, install Microsoft's language pack for that language, run **
 ## GitLens Security Information
 
 URL: https://help.gitkraken.com/gitlens/gl-security/
-Description: See what data GitLens collects, how it is encrypted in transfer and at rest, where it is stored, and how to request the SOC 2 report.
+Description: See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report.
 
 Last updated: August 2025
 
