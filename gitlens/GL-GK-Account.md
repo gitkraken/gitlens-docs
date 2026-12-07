@@ -1,6 +1,8 @@
 ---
-title: GitKraken Account – GitLens
-description: Learn how to create and manage your GitKraken account for GitLens features.
+title: GitKraken Account for GitLens
+description: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
+post_date: "2025-05-29 22:37:35"
+post_excerpt: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
 product: GitLens
 feature: GitKraken Account
 content_type: how-to
@@ -26,11 +28,12 @@ custom_fields:
     card_icon: "user-circle"
     card_color: "purple"
     card_description: "Learn how to create and manage your GitKraken account for GitLens features"
+    rank_math_description: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
 ---
 
 <kbd>Last updated: September 2026</kbd>
 
-Your GitKraken account is your key to unlocking the most personal experience across GitKraken products.
+Your GitKraken account works across GitKraken products, including GitLens. Create it on gitkraken.dev or in GitLens, and manage it from GitLens Settings or the Commit Graph header.
 
 > **Note:** GitKraken accounts are not compatible with [Git Integration for Jira](/git-integration-for-jira-cloud/git-integration-for-jira-home-gij-cloud/).
 >

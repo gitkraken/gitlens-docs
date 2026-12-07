@@ -1,6 +1,8 @@
 ---
-title: Integration and Link Features
-description: Technical reference for GitLens remote provider, GitHub Enterprise Server, GitLab Self-Managed, and Jira integrations, plus autolinks, terminal links, and deep links.
+title: Integration and Link Features in GitLens
+description: "Connect GitLens to GitHub, GitLab, their self-hosted editions, or Jira for richer autolinks and hovers, and share Deep Links to commits, files, and comparisons."
+post_date: "2026-11-09 20:25:21"
+post_excerpt: "Connect GitLens to GitHub, GitLab, their self-hosted editions, or Jira for richer autolinks and hovers, and share Deep Links to commits, files, and comparisons."
 product: GitLens
 feature: Integrations
 content_type: reference
@@ -26,8 +28,11 @@ custom_fields:
     card_icon: "link"
     card_color: "red"
     card_description: "Remote provider, GitHub Enterprise Server, GitLab Self-Managed, and Jira integrations, plus autolinks, terminal links, and deep links"
+    rank_math_description: "Connect GitLens to GitHub, GitLab, their self-hosted editions, or Jira for richer autolinks and hovers, and share Deep Links to commits, files, and comparisons."
 ---
 <kbd>Last updated: November 2026</kbd>
+
+GitLens turns issue and pull request references in your commits into links, and connecting GitHub, GitLab, GitHub Enterprise Server, GitLab Self-Managed, or Jira adds richer hovers and autolinks. In the integrated terminal, GitLens makes Git references clickable, and Deep Links point teammates to repositories, files, and comparisons.
 
 Features marked with <span style="color: #888;">`PRO`</span> require a [trial or paid plan](https://www.gitkraken.com/gitlens/pricing?source=help_center&product=gitlens) for use on privately hosted repositories.
 

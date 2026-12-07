@@ -1,6 +1,8 @@
 ---
-title: Orchestrating Complex Git Operations
-description: Apply Git intelligence and AI-aware context to manage complex history safely
+title: Orchestrating Complex Git Operations in GitLens
+description: "When a long-running branch needs a rebase and fixes from other branches, use the GitLens Rebase Editor, cherry-pick, and Cloud Patches."
+post_date: "2025-12-29 17:29:18"
+post_excerpt: "When a long-running branch needs a rebase and fixes from other branches, use the GitLens Rebase Editor, cherry-pick, and Cloud Patches."
 product: GitLens
 feature: Workflows
 content_type: concept
@@ -26,9 +28,12 @@ custom_fields:
     card_icon: "git-merge"
     card_color: "blue"
     card_description: "Apply Git intelligence and AI-aware context to manage complex history safely"
+    rank_math_description: "When a long-running branch needs a rebase and fixes from other branches, use the GitLens Rebase Editor, cherry-pick, and Cloud Patches."
 ---
 
 <kbd>Last updated: January 2026</kbd>
+
+Rebase a long-running branch and cherry-pick targeted fixes from the GitLens Commit Graph, while GitKraken MCP gives your AI assistant context about your repository.
 
 **Level:** Advanced Developers
 **Primary Goal:** Apply Git intelligence and AI-aware context to manage complex history safely

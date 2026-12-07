@@ -1,6 +1,8 @@
 ---
 title: GitLens Code Suggest
 description: Find, apply, and accept or reject Code Suggestions on your GitHub pull requests in GitLens.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Find, apply, and accept or reject Code Suggestions on your GitHub pull requests in GitLens."
 product: GitLens
 feature: Code Suggest
 content_type: how-to
@@ -27,13 +29,14 @@ custom_fields:
     card_icon: "message-code"
     card_color: "amber"
     card_description: "Find, apply, and accept or reject Code Suggestions on your GitHub pull requests in GitLens"
+    rank_math_description: "Find, apply, and accept or reject Code Suggestions on your GitHub pull requests in GitLens."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
 ## What Is Code Suggest?
 
-Code Suggest lets a reviewer propose edits to any file in a repository, including lines a pull request did not change, and attach them to the pull request as a Code Suggestion. Reviewers create Code Suggestions in [GitKraken Desktop](/gitkraken-desktop/pull-requests/#how-to-accept-or-reject-suggestions).
+Code Suggest lets a reviewer propose edits to any file in a repository, including lines a pull request did not change, and attach them to the pull request as a Code Suggestion that you can open in GitLens. Reviewers create Code Suggestions in [GitKraken Desktop](/gitkraken-desktop/pull-requests/#how-to-accept-or-reject-suggestions).
 
 In GitLens, you find the Code Suggestions on a pull request, apply them to your working tree, and accept or reject them.
 

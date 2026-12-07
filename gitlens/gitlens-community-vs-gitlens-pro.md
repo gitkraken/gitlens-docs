@@ -1,6 +1,8 @@
 ---
 title: GitLens Community vs. GitLens Pro
-description: Learn the differences between GitLens Community and GitLens Pro
+description: "Compare the free GitLens Community edition with GitLens Pro, which adds Launchpad and the Commit Graph on private repositories."
+post_date: "2024-11-05 00:15:41"
+post_excerpt: "Compare the free GitLens Community edition with GitLens Pro, which adds Launchpad and the Commit Graph on private repositories."
 product: GitLens
 feature: Plans
 content_type: concept
@@ -23,6 +25,7 @@ custom_fields:
     nav_order: 50
     nav_parent: ""
     page_type: "content"
+    rank_math_description: "Compare the free GitLens Community edition with GitLens Pro, which adds Launchpad and the Commit Graph on private repositories."
 ---
 <kbd>Last updated: July 2025</kbd>
 
@@ -32,9 +35,7 @@ custom_fields:
 
 &nbsp;
 
-Whether you're reviewing code, managing pull requests, or exploring your project history, GitLens enhances your Git experience—directly inside Visual Studio Code.
-
-Let’s explore the key differences between the **Community** and **Pro** editions to help you choose the version that fits your workflow.
+GitLens Community is free and includes blame annotations, hovers, CodeLens, and revision navigation through a file's history. GitLens Pro adds Launchpad and the Commit Graph on private repositories.
 
 ## GitLens Community (Free)
 

@@ -1,6 +1,8 @@
 ---
-title: Understanding an Unfamiliar Codebase
-description: Use GitLens Git intelligence to gain context, reduce risk, and make confident changes
+title: Understanding an Unfamiliar Codebase with GitLens
+description: "See who changed unfamiliar code and why with GitLens CodeLens, Inline Blame, the Commit Graph, Launchpad, and GitKraken AI before you edit it."
+post_date: "2025-12-29 17:29:18"
+post_excerpt: "See who changed unfamiliar code and why with GitLens CodeLens, Inline Blame, the Commit Graph, Launchpad, and GitKraken AI before you edit it."
 product: GitLens
 feature: Workflows
 content_type: concept
@@ -27,9 +29,12 @@ custom_fields:
     card_icon: "search"
     card_color: "blue"
     card_description: "Use GitLens Git intelligence to gain context, reduce risk, and make confident changes"
+    rank_math_description: "See who changed unfamiliar code and why with GitLens CodeLens, Inline Blame, the Commit Graph, Launchpad, and GitKraken AI before you edit it."
 ---
 
 <kbd>Last updated: January 2026</kbd>
+
+GitLens CodeLens and Inline Blame show who last changed the code you are about to edit, when, and in which commit, without leaving the editor.
 
 **Level**: New Developers
 **Primary Goal:** Use GitLens Git intelligence to gain context, reduce risk, and make confident changes

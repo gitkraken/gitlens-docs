@@ -1,6 +1,8 @@
 ---
-title: Interface and Customization Features
-description: Technical reference for GitLens menus and toolbars, modes and the multi-diff editor, the Welcome view, and display language.
+title: Interface and Customization Features in GitLens
+description: "Choose where GitLens commands appear in VS Code menus and toolbars, switch modes, open changes in the multi-diff editor, and use GitLens in another language."
+post_date: "2026-11-09 20:25:21"
+post_excerpt: "Choose where GitLens commands appear in VS Code menus and toolbars, switch modes, open changes in the multi-diff editor, and use GitLens in another language."
 product: GitLens
 feature: Interface and Customization
 content_type: reference
@@ -26,8 +28,11 @@ custom_fields:
     card_icon: "adjustments-horizontal"
     card_color: "red"
     card_description: "Menus and toolbars, modes, the Welcome view, and display language"
+    rank_math_description: "Choose where GitLens commands appear in VS Code menus and toolbars, switch modes, open changes in the multi-diff editor, and use GitLens in another language."
 ---
 <kbd>Last updated: November 2026</kbd>
+
+In GitLens settings, you choose which commands appear in VS Code menus and toolbars, and modes such as Zen Mode and Review Mode switch between sets of settings. The Welcome view walks you through GitLens features, and GitLens follows the VS Code display language.
 
 ## Menus & Toolbars
 

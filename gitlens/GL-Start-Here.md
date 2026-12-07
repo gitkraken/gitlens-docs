@@ -1,6 +1,8 @@
 ---
 title: "Start Here with GitLens"
 description: "Install GitLens, connect your Git host, learn the GitLens views and the Commit Graph, and manage your account and settings."
+post_date: "2026-11-10 21:32:57"
+post_excerpt: "Install GitLens, connect your Git host, learn the GitLens views and the Commit Graph, and manage your account and settings."
 product: GitLens
 feature: Getting Started
 content_type: overview
@@ -26,6 +28,7 @@ custom_fields:
     card_icon: "flag"
     card_color: "purple"
     card_description: "Install GitLens, connect your Git host, learn the GitLens views and the Commit Graph, and manage your account and settings"
+    rank_math_description: "Install GitLens, connect your Git host, learn the GitLens views and the Commit Graph, and manage your account and settings."
 ---
 <kbd>Last updated: November 2026</kbd>
 

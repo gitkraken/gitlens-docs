@@ -1,6 +1,8 @@
 ---
-title: GitLens Streamline Collaboration
+title: Streamline Collaboration in GitLens
 description: Share uncommitted changes with Cloud Patches and review Code Suggestions on your pull requests in GitLens.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Share uncommitted changes with Cloud Patches and review Code Suggestions on your pull requests in GitLens."
 product: GitLens
 feature: Workflows
 content_type: how-to
@@ -26,6 +28,7 @@ custom_fields:
     card_icon: "users"
     card_color: "green"
     card_description: "How GitLens helps teams collaborate efficiently using Cloud Patches and Code Suggest"
+    rank_math_description: "Share uncommitted changes with Cloud Patches and review Code Suggestions on your pull requests in GitLens."
 ---
 <kbd>Last updated: November 2026</kbd>
 

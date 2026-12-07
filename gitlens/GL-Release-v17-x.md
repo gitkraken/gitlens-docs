@@ -1,6 +1,8 @@
 ---
 title: GitLens Release Notes — Version 17
 description: GitLens Release Notes for Version 17.x
+post_date: "2026-05-28 16:07:48"
+post_excerpt: "GitLens Release Notes for Version 17.x"
 product: GitLens
 feature: Release Notes
 content_type: release-notes
@@ -24,6 +26,7 @@ custom_fields:
     nav_parent: "gitlens-release-notes-current"
     page_type: "content"
     layout: "release-notes"
+    rank_math_description: "GitLens Release Notes for Version 17.x"
 ---
 
 <kbd>Last updated: May 2026</kbd>
