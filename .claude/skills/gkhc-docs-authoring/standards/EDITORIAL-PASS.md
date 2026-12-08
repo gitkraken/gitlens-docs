@@ -39,7 +39,31 @@ help-center documentation for the product's audience.
   "these docs", "the following sections", "as described above". Don't describe how the app is
   organized ("the first two entries of the sidebar", "the third group holds…") unless a step needs
   it to find something. Open each page and section with what the reader can do there.
-- **Internal names** (R-5, HOUSE-4). Use the UI's name for every control, panel and view.
+- **Internal names** (R-5, HOUSE-4). Use the UI's name for every control, panel and view, looked
+  up in the strings the UI renders, never read off an identifier (Kepler-Docs #81 wrote GitLab
+  "Self-Managed" where the UI says *Self-Hosted*, and "rail" for the context panel).
+- **Must-checks on the text the audit changed** (added 2026-12-08, after Kepler-Docs #81, where two
+  post-PR reviews found about 60 issues in the audit's own prose that existing rules already
+  covered). Check each sentence the audit wrote or changed against every one of these, and fix
+  each miss:
+  - **S-3**: a product term the reader has not met (a feature, a state, a UI surface) is defined
+    or linked at its first use on the page.
+  - **S-6**: one idea per sentence. Split a sentence that carries two facts, a fact and its
+    exception, or a step and its result.
+  - **H-40 / H-41**: anything the reader does in order is a numbered list, one action per step. A
+    run-in procedure ("open X, click Y, then choose Z") becomes steps.
+  - **H-55 / H-56**: every link's text names where it goes and makes sense read alone. Lint
+    catches the vague words (H-55) and text that names a different page (H-103); the rest is yours.
+- **Conditions and lists** (HOUSE-12, HOUSE-13). Every qualifier that keeps a sentence true
+  survives your edit (see "What not to do"). A list of menu items, options, filters or tabs
+  follows the UI's order, checked against the code that renders it; a partial list says
+  "includes".
+- **One term per concept, across the help center** (HOUSE-14). List the terms the audit introduced
+  or changed on the page (controls, surfaces, verbs such as select/clear) and search the rest of
+  the docs repo for each concept. Where pages disagree, use the UI's word; where the UI has none,
+  the word most pages already use. Fix the audit's text to match, and report other pages that
+  disagree rather than editing them outside the audit's set. Checkboxes are selected and cleared;
+  click modifiers are `Ctrl/⌘ + click`, `Shift + click` (lint H-100, H-101).
 - **Plain language and sentences** (R-11 to R-14, S-1 to S-6): one idea per sentence, active voice
   with an actor, everyday words, no padding, officialese, commercialese or marketing (S-7).
 - **Weasel words and AI giveaways** (R-15, R-17).
@@ -56,6 +80,10 @@ help-center documentation for the product's audience.
   `custom_fields.rank_math_description`) match it. A feature is named with its product, and a
   renamed feature keeps one mention of its former name. Rewrite an opening only when it misses
   these; one that already states the point plainly stays.
+- **Opening protection** (HOUSE-15). An opening sentence or `description` that meets HOUSE-9 and
+  HOUSE-10 (often from an SEO/AEO pass) is not restructured or reworded, by you or by a review
+  fix, unless it is inaccurate. Put a new fact after the opening sentence. If the opening is
+  wrong, fix the wrong words and keep its shape.
 
 ## Humanizer, last (added 2026-11-17)
 
@@ -81,6 +109,11 @@ checkout of that repo (`git pull` it first; on 2026-11-30 the local one was 31 c
 - **No new facts, no lost facts** (H-79). Every behavior, label, default and limit survives unless it
   is wrong or out of scope (HOUSE-7). If you think a statement is wrong, check the product source at the audited release and
   fix it only with that evidence; otherwise report it.
+- **Conditions are facts** (HOUSE-12). Never cut a qualifier that keeps a sentence true: *only
+  when*, *while*, *with*, *if*, a version minimum, a host, plan or account limit, a flag. Cutting
+  detail (the product's detail-level rule) removes states, messages and edge cases, never a
+  condition. Never turn a conditional sentence into an absolute (*always*, *every*, *never*,
+  *all*) without code at the audited release that shows no condition.
 - Don't rewrite clear, accurate sentences for the sake of it. Do check the whole page, including
   text that predates the audit.
 - **Figures:** never change `src`/`href`, add, remove or move figures. Change alt text or a
@@ -114,11 +147,12 @@ Read the standards from this folder's files (`WRITING-STANDARDS.md`, `PAGE-RULES
 
 ## Finish
 
-1. `gkdocs lint <page>` → 0 errors, and no H-90 to H-99 warning you could fix. Read every H-30
+1. `gkdocs lint <page>` → 0 errors, and no H-90 to H-104 warning you could fix. Read every H-30
    (serial comma) warning: the rule is a heuristic, so fix each real one and leave the rest.
 2. `gkdocs style review <product> <page> --reason "<what you checked and changed>" --scope "<what
    you confirmed user-facing, and what internal detail you cut>" --humanizer "<checklist items fixed,
    or no checklist hits, and hits left on purpose>"`. Do not edit the page after recording it.
 3. Report per page: what you cut for scope, the kinds of change with a few before → after examples, renamed headings
    (old → new anchor), changed alt text or captions (basename), factual issues found (with the source
-   evidence), and anything you deliberately left.
+   evidence), terms checked across the help center (HOUSE-14) with any other page that disagrees,
+   and anything you deliberately left.

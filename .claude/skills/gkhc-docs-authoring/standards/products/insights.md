@@ -23,6 +23,9 @@ disclose the same content (expo only dropped an internal ticket id).
   per window".
 - Edge cases by outcome ("a developer on PTO for the whole window shows as
   On PTO"), never by mechanism.
+- Conditions are not detail (WRITING-STANDARDS.md HOUSE-12): a qualifier that
+  keeps a sentence true (a plan, a role, a provider, a setting that must be on)
+  stays whenever a sentence is shortened or a mechanism is cut.
 - Anything the product's own help text states: the in-app tooltips are the
   outer bound of what is safe (they say "median", "per working week",
   "PRs ≤ 30 days", show per-provider weights and the formula strip).

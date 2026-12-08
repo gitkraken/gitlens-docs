@@ -63,6 +63,12 @@ level", which applies to every product; Insights adds its disclosure standard
   not hit, timing and ordering, layout narration, and repetition across sections (say it once and
   link to it).
 - Tables: one short sentence per cell.
+- **Conditions are not detail** (`WRITING-STANDARDS.md` HOUSE-12). A qualifier that keeps a
+  sentence true (*only when*, *while*, *with*, a version minimum, a host, plan or account limit, a
+  flag) stays, whatever else is cut. An absolute (*always*, *every*, *never*) needs code with no
+  condition.
+- A list of UI items (menu items, options, filters, tabs) follows the UI's order, read from the
+  code that renders it; a partial list says "includes" (HOUSE-13).
 
 ## 4. Names
 
@@ -75,6 +81,11 @@ code name: each product's internal terms, with the name to use, are in `products
 Keyboard shortcuts use one combined form (HOUSE-8): **Ctrl/⌘ + K**, **Ctrl/⌘ + Shift + P**,
 **Alt/⌥ + Enter**, in prose and tables alike. Never `Cmd/Ctrl+K`, `Mod+K` or separate ⌘ ⇧ forms;
 take each mapping from the product's key definitions (lint H-98, an error; H-99, a warning).
+
+One term per concept across the help center (HOUSE-14): the UI's own word, the same on every
+page. Search the docs repo for the concept before introducing or changing a term. Checkboxes are
+selected and cleared (lint H-100); click modifiers are `Ctrl/⌘ + click`, `Shift + click` (H-101).
+A link's text names the page it opens, not another page (H-103).
 
 ## 5. Keep the page's markers and the repo's index files current
 
@@ -133,3 +144,6 @@ Source: `WRITING-STANDARDS.md` HOUSE-9 to HOUSE-11, and GK-WP-HC-Design
   without it, Git It Write gives the post a new publish date every time the file changes.
 - Name the product with each feature a page or section introduces, and keep one sentence with a
   renamed feature's former name (HOUSE-11).
+- An opening or `description` that already meets these rules (often from an SEO/AEO pass) is not
+  restructured or reworded unless it is inaccurate; add a new fact after the opening sentence
+  (HOUSE-15).
