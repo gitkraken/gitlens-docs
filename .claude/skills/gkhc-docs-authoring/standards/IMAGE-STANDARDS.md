@@ -35,8 +35,12 @@ H-71).
 - A GIF that shows a workflow gets a short alt, and the numbered steps appear in the body (§5.2).
   A GIF that loops for more than 5 seconds needs a way to stop it (§5.3, WCAG 2.2.2).
 
-`gkdocs lint` and the skill's checker test H-62, H-62a, H-63, and H-64 mechanically. The rest is
-judged in the editorial pass and the image review (section 7).
+- No YAML line-wrap artifact ("payment- sdk-v5") and no punctuation slip (".,", "..", " ,") (H-104,
+  an error). Capture specs keep alt text in YAML, where a folded line can split a word.
+
+`gkdocs lint` and the skill's checker test H-62, H-62a, H-63, H-64, H-90 and H-104 mechanically. A
+capture spec's `alt` gets H-63, H-90 and H-104 as errors before it is captured or validated
+(`gkdocs spec alt`). The rest is judged in the editorial pass and the image review (section 7).
 
 ## 2. Annotation
 
@@ -121,7 +125,7 @@ findings".
 
 ## 7. Checks before an image ships
 
-- `gkdocs lint <page>` or the skill's `check_pages.py`: H-62, H-62a, H-63, and H-64 pass, the file
+- `gkdocs lint <page>` or the skill's `check_pages.py`: H-62, H-62a, H-63, H-64, and H-104 pass, the file
   exists in the docs repo's image folder, and no published image was modified in place.
 - The image review: in an audit, the final visual judgement (`final-visual-judgement-comparison`
   skill). Outside an audit, the same review in standalone mode

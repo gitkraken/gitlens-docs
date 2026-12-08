@@ -1,18 +1,18 @@
 {
   "_comment": "Written by GK-WP-HC-Design skills/standards_sync.py pull. The standards in this folder are copies of gk-docs-automation at this commit; edit them there.",
   "source": "https://github.com/Roberto-Vizcarra/gk-docs-automation.git",
-  "ref": "origin/main",
-  "commit": "4b665a255ba57aec332298ca4c6bbffa9a07635a",
+  "ref": "quality/prose-claim-gate",
+  "commit": "bc1545f3bc394ce46577a2cd5cfdf0bdd0f67529",
   "files": {
-    "EDITORIAL-PASS.md": "fb524e0d80b2a2d6d8d1a23380676bc4ce763163e4d635cc85c1715ba90a2d2b",
-    "IMAGE-STANDARDS.md": "6be886b22224115a7a7f40605cc81e6bbfcabe0b5e61bf16314638bf7129f4f2",
-    "PAGE-RULES.md": "214ecc4eeb61cd0e603a0cf88be37d0989d440ed1cfbca781c15b2e42b157977",
-    "WRITING-STANDARDS.md": "758a3c94066483f406cbda32cff12703939a7c352de1ef729767e4d20366bf77",
-    "conformance.json": "d4bdd11187151fed30afb788cec583a3fcc074c4000a5ffbe9fce86ea47cae3e",
+    "EDITORIAL-PASS.md": "8620bdcf07da3d34910596dabe69f9b98feb5678b7ab18dbab54aa4748c360c4",
+    "IMAGE-STANDARDS.md": "37f34c2686ceab843891848d10b1ba3c52a07b173978fb8af4737ee49e4882da",
+    "PAGE-RULES.md": "6f9d6b36d417cd62c234ece1c23e44e894fc2a72677b385a1bee1c492c4c6e4f",
+    "WRITING-STANDARDS.md": "26fd70dfbc8208a0ccce59b930138310e5cc3aafea2535364f54f807cbeed4a0",
+    "conformance.json": "ed6168d746aff2aefeebc81a86d66bf5bca03f1def3c7311bd268f5b6215d21d",
     "polish-policy.json": "b8cdb6dbcd26652040abd9b124cb3164ac7a61c2631f19e51917a1df22e93a6b",
     "products.json": "472c3555b3d4822b4679173c6c2eb9a3817bd4f2f00e2b31d007b954b6dd526f",
-    "products/insights.md": "821ca7848246acc6748ec6b9f698a271652c898225f4dd7580884144033a53aa",
-    "products/kepler.md": "a56fe74d26e96cb49b0b6a708bf47386d6d0863b934cc61abb9d5865d587d4a8",
+    "products/insights.md": "dbb9c39eb3bc172ada79c4897f1767a320f28777ffd76f1172fac3b2e2e0665a",
+    "products/kepler.md": "3f511919d466e30ce6118fad5908b0441f1787d57ac150a5e71f4113f0e3daf4",
     "repo-products.json": "d90c92d0849c2a843376db31d40a1bc1ff50c73644fdbb65e5e101bf53f0c866"
   }
 }

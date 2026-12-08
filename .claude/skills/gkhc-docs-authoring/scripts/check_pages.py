@@ -896,6 +896,29 @@ def changed_since(root, base):
     return out
 
 
+def site_pages(root):
+    """The docs repo's pages for H-103, like gkdocs lint's sitePagesFor: slug (file name without .md, lower
+    case), title and custom_fields.nav_label of every Markdown file with a title, skipping files and folders
+    that start with _ or . (templates, _archive, _images, .claude)."""
+    out = []
+    for d, dirs, names in os.walk(root):
+        dirs[:] = sorted(x for x in dirs if x != 'node_modules' and x[0] not in '_.')
+        for name in sorted(names):
+            if not name.lower().endswith('.md') or name[0] in '_.':
+                continue
+            try:
+                with open(os.path.join(d, name), encoding='utf-8', errors='replace') as fh:
+                    fm, _ = parse_front_matter(fh.read())
+            except OSError:
+                continue
+            if not fm or not isinstance(fm.get('title'), str):
+                continue
+            label = cf({'fm': fm}).get('nav_label')
+            out.append({'slug': name[:-3].lower(), 'title': fm['title'],
+                        'nav_label': label if isinstance(label, str) else None})
+    return out
+
+
 def check_standards(root, pages, files, opts):
     """The house writing and image standards (standards/), on the pages named or the pages this branch changed."""
     import prose_rules
@@ -904,6 +927,7 @@ def check_standards(root, pages, files, opts):
         return set()
     product = prose_rules.product_for_key(CFG.get('key'))
     terms, patterns = prose_rules.product_rules(product) if product else ([], [])
+    repo_pages = site_pages(root)
     base = find_base(root, opts['base'])
     changed = changed_since(root, base[0]) if base else None
     content_rel = CFG['content_dir'].strip('/')
@@ -929,7 +953,7 @@ def check_standards(root, pages, files, opts):
             continue
         with open(os.path.join(root, content_rel, page['file']), encoding='utf-8', errors='replace') as fh:
             raw = fh.read()
-        for f in prose_rules.lint_text(raw, terms, patterns):
+        for f in prose_rules.lint_text(raw, terms, patterns, site_pages=repo_pages):
             level = 'ERROR' if f['severity'] == 'error' else 'WARN'
             report(level, slug, f'{f["rule"]} line {f["line"]}: {f["message"]}' + (f' ({f["hint"]})' if f['hint'] else ''))
         if slug in changed_pages:

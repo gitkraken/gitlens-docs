@@ -18,7 +18,8 @@ branch changed. Run them alone with:
 
 --product is a gk-docs-automation product id (`../standards/products.json`):
 it selects the internal terms (H-90) and internal-only syntax (H-96) to check.
-Exit 1 if any ERROR was found. Standard library only.
+H-103 (link text naming another page) needs the repo's pages, so it runs only
+through check_pages.py; run alone, this script leaves it silent. Exit 1 if any ERROR was found. Standard library only.
 """
 import json
 import os
@@ -76,9 +77,18 @@ def _shield_abbrev(text):
 
 IMG_TAG = re.compile(r'<img\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>', re.I | re.S)
 MD_IMG = re.compile(r'!\[((?:[^\]\\]|\\.)*)\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+"[^"]*")?\s*\)')
-SRC_ATTR = re.compile(r'\bsrc\s*=\s*["\']([^"\']*?)["\']', re.I)
-ALT_ATTR = re.compile(r'\balt\s*=\s*["\']([^"\']*)["\']', re.I)
+# Each value ends at the quote that opened it, so an apostrophe inside a double-quoted alt
+# ("the Dashboard's Tasks view") does not cut it short (scan.ts, gk-docs-automation c78afd1).
+SRC_ATTR = re.compile(r'''\bsrc\s*=\s*(?:"([^"]*?)"|'([^']*?)')''', re.I)
+ALT_ATTR = re.compile(r'''\balt\s*=\s*(?:"([^"]*)"|'([^']*)')''', re.I)
 UPLOADS = '/wp-content/uploads/'
+
+
+def _attr_value(m):
+    """The value of an attribute matched by SRC_ATTR or ALT_ATTR (None when absent)."""
+    if m is None:
+        return None
+    return m.group(1) if m.group(1) is not None else (m.group(2) or '')
 
 
 def _basename_of(url):
@@ -95,11 +105,10 @@ def scan_images(text):
     refs = []
     for m in IMG_TAG.finditer(text):
         src = SRC_ATTR.search(m.group(0))
-        base = _basename_of(src.group(1)) if src else None
+        base = _basename_of(_attr_value(src)) if src else None
         if not base:
             continue
-        alt = ALT_ATTR.search(m.group(0))
-        refs.append({'basename': base, 'line': line_of(text, m.start()), 'alt': alt.group(1) if alt else None})
+        refs.append({'basename': base, 'line': line_of(text, m.start()), 'alt': _attr_value(ALT_ATTR.search(m.group(0)))})
     for m in MD_IMG.finditer(text):
         base = _basename_of(re.sub(r'^<|>$', '', m.group(2)))
         if not base:
@@ -119,12 +128,13 @@ def split_page(raw):
 
 
 class Ctx:
-    def __init__(self, raw, internal_terms=None, internal_patterns=None):
+    def __init__(self, raw, internal_terms=None, internal_patterns=None, site_pages=None):
         self.body, self.offset = split_page(raw)
         self.lines = re.split(r'\r?\n', raw)
         self.images = scan_images(raw)
         self.internal_terms = internal_terms or []
         self.internal_patterns = internal_patterns or []
+        self.site_pages = site_pages or []
 
 
 # ------------------------------------------------------------------ rules
@@ -486,12 +496,145 @@ def shortcut_bare(c):
             for i, line in enumerate(mask_non_prose(c.body).split('\n')) if rx.search(line)]
 
 
+# Added 2026-12-08 after the Kepler-Docs #81 reviews (HOUSE-14, R-17, HOUSE-4):
+# one term per concept, em dashes where a word belongs, link text that names
+# another page, and alt text broken by a YAML line wrap.
+
+@rule('H-100', 'warn', 'Checkboxes are "select" and "clear", not tick/untick or uncheck')
+def checkbox_verb(c):
+    # HOUSE-14. Port of src/lint/rules.ts checkboxVerb: bold and italic UI text is exempt.
+    masked = mask_ui_text(mask_non_prose(c.body))
+    return [F('H-100', line_of(masked, m.start()) + c.offset, f'Checkbox verb "{m.group(0)}"',
+              'Select or clear a checkbox (HOUSE-14).')
+            for m in re.finditer(r'\b(?:un)?tick(?:s|ed|ing)?\b|\buncheck(?:s|ed|ing)?\b', masked, re.I)]
+
+
+@rule('H-101', 'warn', 'Click modifiers are written "Ctrl/⌘ + click", not "Ctrl-click"')
+def click_modifier(c):
+    # HOUSE-14, HOUSE-8. Port of src/lint/rules.ts clickModifier. Code is exempt.
+    masked = mask_non_prose(c.body)
+    rx = (r'(?<![\w/])(Ctrl/⌘|Alt/⌥|Ctrl|Cmd|Command|Shift|Alt|Option|Opt|Meta)-((?:double-|right-)?click)'
+          r'(?:s|ed|ing)?\b')
+    return [F('H-101', line_of(masked, m.start()) + c.offset, f'Click modifier written as "{m.group(0)}"',
+              f'Write "{m.group(1)} + {m.group(2).lower()}" (Ctrl/⌘ + click, Shift + click; HOUSE-14).')
+            for m in re.finditer(rx, masked, re.I)]
+
+
+@rule('H-102', 'warn', 'No em dash as a whole table cell or inside an HTML comment')
+def em_dash_slot(c):
+    # R-17. Port of src/lint/rules.ts emDashSlot. Em dashes in prose are left to the editorial pass.
+    out = []
+    body = re.sub(r'^```[\s\S]*?^```', _blank, c.body, flags=re.M)
+    for cm in re.finditer(r'<!--[\s\S]*?-->', body):
+        for d in re.finditer('—', cm.group(0)):
+            out.append(F('H-102', line_of(body, cm.start() + d.start()) + c.offset, 'Em dash in an HTML comment',
+                         'Comments ship in the page source and llms files: use a comma, colon or parentheses.'))
+    for i, line in enumerate(body.split('\n')):
+        t = line.strip()
+        if not t.startswith('|'):
+            continue
+        for cell in re.sub(r'\|$', '', re.sub(r'^\|', '', t)).split('|'):
+            if cell.strip() == '—':
+                out.append(F('H-102', i + 1 + c.offset, 'Table cell holds only an em dash',
+                             'Write "None" (or what the empty cell means).'))
+    return out
+
+
+def link_key(text):
+    """Link text compared with titles: markup and end punctuation off, lower case."""
+    text = re.sub(r'<[^>]+>|[*_`]', '', text)
+    text = re.sub(r'\s+', ' ', text).strip()
+    return re.sub(r'[.!?,:;]+$', '', text).lower()
+
+
+MD_SITE_LINK = re.compile(r'(?<!!)\[([^\]]+)\]\((/(?!/)[^)\s]*)[^)]*\)')
+HTML_SITE_LINK = re.compile(r'<a\b[^>]*\bhref=["\'](/(?!/)[^"\']*)["\'][^>]*>([\s\S]*?)</a>', re.I)
+
+
+@rule('H-103', 'warn', "Link text is not another page's title or nav label")
+def link_names_other_page(c):
+    # H-55, H-56. Port of src/lint/rules.ts linkNamesOtherPage. Needs the repo's
+    # pages (c.site_pages: slug, title, nav_label); silent without them.
+    pages = c.site_pages
+    if not pages:
+        return []
+    out = []
+    by_slug = {p['slug'].lower(): p for p in pages}
+    named = {}
+    for p in pages:
+        for n in (p.get('title'), p.get('nav_label')):
+            if n and link_key(n) not in named:
+                named[link_key(n)] = p['slug']
+    body = re.sub(r'^```[\s\S]*?^```', _blank, c.body, flags=re.M)
+    body = re.sub(r'`[^`\n]*`', _spaces, body)
+    links = [(m.group(1), m.group(2), m.start()) for m in MD_SITE_LINK.finditer(body)]
+    links += [(m.group(2), m.group(1), m.start()) for m in HTML_SITE_LINK.finditer(body)]
+    for text, href, index in links:
+        if re.match(r'/wp-content/', href, re.I):
+            continue
+        slug = re.sub(r'/+$', '', re.sub(r'[?#].*$', '', href)).split('/')[-1].lower()
+        target = by_slug.get(slug) if slug else None
+        if not target:
+            continue
+        key = link_key(text)
+        # One word ("Settings") is too generic to name a page: only text of 2+ words is checked.
+        if not key or len(key.split(' ')) < 2:
+            continue
+        if any(n and link_key(n) == key for n in (target.get('title'), target.get('nav_label'))):
+            continue
+        # Bold link text quotes a UI label, and text that is the anchor's own heading names the section.
+        if re.match(r'^\s*\*\*[^*]+\*\*\s*$', text):
+            continue
+        anchor = re.search(r'#([^?]+)$', href)
+        if anchor and re.sub(r'^-|-$', '', re.sub(r'[\W_]+', '-', key)) == anchor.group(1).lower():
+            continue
+        other = named.get(key)
+        if not other or other.lower() == target['slug'].lower():
+            continue
+        out.append(F('H-103', line_of(body, index) + c.offset,
+                     f'Link text "{text.strip()}" is the name of /{other}, but the link goes to {href}',
+                     'Name the destination the link opens (its title, nav label, or the section), '
+                     'or link to the page the text names.'))
+    return out
+
+
+# The YAML line-wrap artifact "payment- sdk-v5"; suspended hyphens ("pre- and post-") are not one.
+WRAP_ARTIFACT = re.compile(r'(?<=[A-Za-z0-9])- (?!(?:and|or|to|nor|through)\b)(?=[A-Za-z0-9])')
+# Punctuation slips: ".," and ".." (an ellipsis, "...", is neither), and a space before a comma or period.
+PUNCT_SLIP = re.compile(r'(?<!\.\.)\.,|(?<!\.)\.\.(?!\.)|\s,|\s\.(?=\s|\Z)')
+
+
+def alt_slips(alt):
+    """Wrap artifacts and punctuation slips in one alt string (H-104). Port of rules.ts altSlips."""
+    text = ABBREV.sub(lambda m: m.group(0).replace('.', ONE_DOT), alt)
+    out = []
+    for m in WRAP_ARTIFACT.finditer(text):
+        s = text[max(0, m.start() - 12):m.start() + 14].replace(ONE_DOT, '.')
+        out.append(f'line-wrap artifact "…{s.strip()}…" (a word split by "- ")')
+    for m in PUNCT_SLIP.finditer(text):
+        s = text[max(0, m.start() - 10):m.start() + len(m.group(0)) + 6].replace(ONE_DOT, '.')
+        shown = re.sub(r'\s', '␠', m.group(0))
+        out.append(f'punctuation slip "{shown}" in "…{s.strip()}…"')
+    return out
+
+
+@rule('H-104', 'error', 'Alt text has no line-wrap artifact ("payment- sdk") or punctuation slip (".,", "..", " ,")')
+def alt_slip(c):
+    # [EXTENSION]. Port of src/lint/rules.ts altSlip: an error, a typo a screen reader reads aloud.
+    return [F('H-104', i['line'], f"Alt text on {i['basename']}: {what}",
+              'Join the word or fix the punctuation; in a spec, check how the YAML folded the line.')
+            for i in c.images if i['alt'] for what in alt_slips(i['alt'])]
+
+
 SEVERITY = {rid: sev for rid, sev, _, _ in RULES}
 
 
-def lint_text(raw, internal_terms=None, internal_patterns=None, only=None):
-    """All findings for one page's text: dicts with rule, severity, line, message, hint."""
-    c = Ctx(raw, internal_terms, internal_patterns)
+def lint_text(raw, internal_terms=None, internal_patterns=None, only=None, site_pages=None):
+    """All findings for one page's text: dicts with rule, severity, line, message, hint.
+
+    site_pages: the docs repo's pages for H-103, dicts with slug, title and nav_label
+    (check_pages.site_pages); H-103 is silent without them."""
+    c = Ctx(raw, internal_terms, internal_patterns, site_pages)
     out = []
     for rid, sev, _, fn in RULES:
         if only and rid not in only:
@@ -541,7 +684,8 @@ def run_conformance(path=None):
         failures.append(f'rule set or severities differ: conformance {spec["rules"]} vs port {SEVERITY}')
     fm = '---\ntitle: A page\ndescription: A description.\n---\n\n'
     for case in spec['cases']:
-        found = lint_text(fm + case['body'], case.get('internalTerms'), case.get('internalPatterns'))
+        found = lint_text(fm + case['body'], case.get('internalTerms'), case.get('internalPatterns'),
+                          site_pages=case.get('sitePages'))
         for rid, count in case['expect'].items():
             got = [f for f in found if f['rule'] == rid]
             if len(got) != count:

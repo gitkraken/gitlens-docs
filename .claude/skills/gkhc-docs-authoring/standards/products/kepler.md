@@ -18,6 +18,13 @@ in every prose and editorial brief:
   typical user will not hit; timing, ordering and how it works; layout narration;
   repetition across sections (say it once, link to it).
 - Tables: one short sentence per cell.
+- **Conditions are not detail** (2026-12-08, WRITING-STANDARDS.md HOUSE-12). A
+  qualifier that keeps a sentence true (*only when*, *while*, *with*, a version
+  minimum, a host, plan or account limit, a flag) is never cut by this rule, and an
+  absolute (*always*, *every*, *never*) needs code with no condition. Kepler-Docs
+  #81's reviews found trimmed conditions had made true facts false. "Ordering"
+  above means how the app works inside, not the order of a menu: lists of UI items
+  follow the UI's order (HOUSE-13).
 
 The tightening pass on PR #49 (Kepler-Docs 19ab7c2) removed about a third of the
 audit's added prose across 26 pages without losing a user-facing fact.

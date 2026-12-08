@@ -1,5 +1,5 @@
 {
-  "about": "Conformance cases for the help center prose and image rules. Two implementations must pass every case: `gkdocs lint` (src/lint/rules.ts, run by src/lint/conformance.test.ts) and the gkhc-docs-authoring skill's Python port (scripts/prose_rules.py in GK-WP-HC-Design, run by its own test). `rules` pins the rule set and each rule's severity; a case's `expect` gives the number of findings per rule for its body (rules it does not name are not checked). Each body is a page body: the runner adds a frontmatter block. Edit this file with the rule, never only one implementation; the skill's copy is synced by GK-WP-HC-Design `skills/standards_sync.py`.",
+  "about": "Conformance cases for the help center prose and image rules. Two implementations must pass every case: `gkdocs lint` (src/lint/rules.ts, run by src/lint/conformance.test.ts) and the gkhc-docs-authoring skill's Python port (scripts/prose_rules.py in GK-WP-HC-Design, run by its own test). `rules` pins the rule set and each rule's severity; a case's `expect` gives the number of findings per rule for its body (rules it does not name are not checked). Each body is a page body: the runner adds a frontmatter block. A case may also carry `internalTerms` and `internalPatterns` (the product's, for H-90 and H-96) and `sitePages` (the docs repo's pages for H-103: `slug`, `title`, `nav_label`; without it H-103 finds nothing). Edit this file with the rule, never only one implementation; the skill's copy is synced by GK-WP-HC-Design `skills/standards_sync.py`.",
   "rules": {
     "H-62": "error",
     "H-63": "error",
@@ -24,7 +24,12 @@
     "H-95": "warn",
     "H-96": "error",
     "H-98": "error",
-    "H-99": "warn"
+    "H-99": "warn",
+    "H-100": "warn",
+    "H-101": "warn",
+    "H-102": "warn",
+    "H-103": "warn",
+    "H-104": "error"
   },
   "cases": [
     { "name": "H-62 missing alt", "body": "<img src=\"/wp-content/uploads/a.png\">", "expect": { "H-62": 1 } },
@@ -106,6 +111,42 @@
     {"name": "H-98 terminal keys in code are exempt", "body": "Stop it with `Ctrl+C`.", "expect": {"H-98": 0, "H-99": 0}},
     {"name": "H-99 bare Ctrl shortcut", "body": "Press **Ctrl + Shift + P** to open the palette.", "expect": {"H-99": 1}},
     {"name": "H-99 table cell in house form", "body": "| Open settings | Ctrl/⌘ + , |", "expect": {"H-98": 0, "H-99": 0}},
-    {"name": "H-98 a Mac-only key labeled macOS", "body": "Hide Kepler with **⌘ + H** (macOS only), or search with **Alt + S**, or **⌘ + ⌥ + S** on macOS.", "expect": {"H-98": 0}}
+    {"name": "H-98 a Mac-only key labeled macOS", "body": "Hide Kepler with **⌘ + H** (macOS only), or search with **Alt + S**, or **⌘ + ⌥ + S** on macOS.", "expect": {"H-98": 0}},
+    {"name": "H-100 tick and untick", "body": "Tick the box to keep it, or untick it. An unchecked box is ignored.", "expect": {"H-100": 3}},
+    {"name": "H-100 select and clear pass", "body": "Select **Keep worktree** to keep it, or clear it. A checked label stays: **Uncheck all**.", "expect": {"H-100": 0}},
+    {"name": "H-101 key-click forms", "body": "Ctrl/⌘-click a row, Shift-click another, then Alt-click the third.", "expect": {"H-101": 3}},
+    {"name": "H-101 house form passes", "body": "**Ctrl/⌘ + click** a row, then **Shift + click** another.", "expect": {"H-101": 0}},
+    {"name": "H-101 code is exempt", "body": "The handler is `onShift-click`.", "expect": {"H-101": 0}},
+    {"name": "H-102 em dash as a table cell", "body": "| Setting | Default |\n|---|---|\n| Theme | — |\n| Font | Inter — the app font |", "expect": {"H-102": 1}},
+    {"name": "H-102 em dash in an HTML comment", "body": "Prose.\n\n<!-- Checked at v0.26.0 — see the finding. -->", "expect": {"H-102": 1}},
+    {"name": "H-102 None and prose em dash pass", "body": "| Setting | Default |\n|---|---|\n| Theme | None |\n\nKepler keeps it — until you close it.", "expect": {"H-102": 0}},
+    {
+      "name": "H-103 link text names another page",
+      "body": "See [Insights in Kepler](/kepler/kepler-task-budgets) and <a href=\"/kepler/kepler-insights/\">Task budgets</a>.",
+      "sitePages": [{"slug": "kepler-insights", "title": "Insights in Kepler", "nav_label": "Insights"}, {"slug": "kepler-task-budgets", "title": "Task budgets in Kepler", "nav_label": "Task budgets"}],
+      "expect": {"H-103": 2}
+    },
+    {
+      "name": "H-103 link text names its own page or no page",
+      "body": "See [Insights](/kepler/kepler-insights#cost), [**Task budgets in Kepler**](/kepler/kepler-task-budgets) and [how budgets pause a task](/kepler/kepler-task-budgets).",
+      "sitePages": [{"slug": "kepler-insights", "title": "Insights in Kepler", "nav_label": "Insights"}, {"slug": "kepler-task-budgets", "title": "Task budgets in Kepler", "nav_label": "Task budgets"}],
+      "expect": {"H-103": 0}
+    },
+    {
+      "name": "H-103 a bold UI label or the anchor's own section passes",
+      "body": "Open [**Insights**](/kepler/settings-app) or see [Insights](/kepler/settings-app#insights).",
+      "sitePages": [{"slug": "kepler-insights", "title": "Insights in Kepler", "nav_label": "Insights"}, {"slug": "settings-app", "title": "App settings in Kepler", "nav_label": "App"}],
+      "expect": {"H-103": 0}
+    },
+    {
+      "name": "H-103 a one-word title is too generic to flag",
+      "body": "Change it in [Insights](/kepler/kepler-task-budgets).",
+      "sitePages": [{"slug": "kepler-insights", "title": "Insights", "nav_label": "Insights"}, {"slug": "kepler-task-budgets", "title": "Task budgets in Kepler", "nav_label": "Task budgets"}],
+      "expect": {"H-103": 0}
+    },
+    {"name": "H-103 silent without the repo's pages", "body": "See [Insights in Kepler](/kepler/kepler-task-budgets).", "expect": {"H-103": 0}},
+    {"name": "H-104 YAML line-wrap artifact in alt", "body": "<img src=\"/wp-content/uploads/a.png\" alt=\"The kepler/fix-cart- total worktree in the menu.\">", "expect": {"H-104": 1}},
+    {"name": "H-104 punctuation slips in alt", "body": "<img src=\"/wp-content/uploads/a.png\" alt=\"The review before tax., with a comment , and a draft..\">", "expect": {"H-104": 3}},
+    {"name": "H-104 suspended hyphen, abbreviation and ellipsis pass", "body": "<img src=\"/wp-content/uploads/a.png\" alt=\"Pre- and post-commit hooks, e.g., the Start agent session... menu item.\">", "expect": {"H-104": 0}}
   ]
 }
