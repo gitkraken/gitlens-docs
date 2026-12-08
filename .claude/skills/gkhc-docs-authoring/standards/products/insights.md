@@ -35,7 +35,17 @@ disclose the same content (expo only dropped an internal ticket id).
   fallbacks, `MinWorkingWeeks`, the Devin synthetic session value, Copilot
   and Cursor scoring bands.
 - LLM classifier internals: vendor, model, prompt text, rubric version
-  string, token limits, retry counts.
+  string, token limits, retry counts, and the rubric itself: the Effort
+  level labels and their descriptions (`models/effort_rubric.go`), which
+  are written into the prompt and shown in the UI only behind
+  `gkDotDevAiAdoptionEffortRubric` (gated). The pages give the five scores
+  with hand-written anchors (owner-approved in the PR #28 review, 2026-12-07).
+- Inputs beyond what the Data Collection page lists (it is authoritative on
+  what Insights collects, stores and sends; e.g. the Effort classifier's
+  inputs are the four it names, not the category).
+- Anything a Customer Docs Drive guide or a sales document publishes that the
+  product does not show every customer. Those documents never widen this line
+  (owner, 2026-12-08).
 - Attribution algorithms beyond behaviour: CFR's release windowing and team
   union, lead-time matching mechanics.
 - Calibration figures (conversion factors, accuracy percentages) unless
@@ -45,6 +55,11 @@ disclose the same content (expo only dropped an internal ticket id).
   endpoints, pipeline/worker names and cadences, internal ticket ids, and
   settings that exist in code but not in the Settings UI (`merged_pr_weight`,
   `bug_escape_window_days`, …).
+
+**The test, in one line** (owner, 2026-12-08): every claim traces to something
+every customer can see in the product, or to an approved page. Code proves what
+is true; it never supplies what is said. Copy about a gated feature stays out of
+frames too (Team assignment figure, PR #28).
 
 **Applying it when code and docs disagree.** Many documented values have
 drifted from the code (Maturity Factor default 0.75 vs 1.0; a Cursor boost

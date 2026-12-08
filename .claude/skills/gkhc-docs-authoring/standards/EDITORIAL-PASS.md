@@ -28,6 +28,13 @@ help-center documentation for the product's audience.
   passes for the user; timers, caches, storage, fallback order and matching algorithms; protocol
   names; design rationale; legacy keys; changelog history. Check a doubtful item against the
   product's UI strings: no string and no entry point means it is internal.
+- **The disclosure line** (PAGE-RULES §2 "The source test"; the product's disclosure standard).
+  Every claim traces to something every customer can see or to an owner-approved page. Cut, or
+  bring down to the UI's own wording: prompt or rubric text and labels taken from code; inputs,
+  weights, constants or mechanics the product does not show; labels shown only behind a gated
+  flag; anything a Drive or sales document says that the product does not show every customer;
+  anything that says more than a page the owner ruled authoritative. Check alt text and captions
+  too: copy about a gated feature in frame or in an alt is a FAIL to report, not a style note.
 - **Narrating the docs or the app instead of helping the reader** (R-10). No "this page covers",
   "these docs", "the following sections", "as described above". Don't describe how the app is
   organized ("the first two entries of the sidebar", "the third group holds…") unless a step needs

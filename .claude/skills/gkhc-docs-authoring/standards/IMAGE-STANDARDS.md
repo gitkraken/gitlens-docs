@@ -92,6 +92,11 @@ Source: the docs-audit skill, "Write guard and masking", and hard constraint 8.
   they are.
 - Public names production shows every user (public theme authors, the GitKraken organization)
   are fine.
+- **No copy about a gated or internal feature in frame**, even when the product shows that copy
+  to everyone (owner, 2026-12-08: a Defect owner help paragraph named GitHub issues, a gated
+  connection). Crop the frame so the copy is out, or stage around it; never fake the UI. Record
+  the product string as a copy issue for the product team. Judges treat such copy in frame as a
+  FAIL, like a leaked identity.
 
 ## 6. Names, files, and replacing an image
 

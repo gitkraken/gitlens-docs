@@ -40,6 +40,16 @@ changelog history. Each product's internal-only syntax is in `products.json` →
 `internalPatterns` (lint H-96, an error), and its own list of what is not documented on purpose
 is in `products/<id>.md` where it has one.
 
+**The source test: the disclosure line** (owner, 2026-12-08, after the Insights PR #28 review).
+Every claim must trace to something **every customer can see** (a UI string, label, tooltip or
+message shown to every customer, not only behind a gated flag) or to text on a page the owner
+already approved. Knowledge that exists only in code (prompt or rubric text, config, constants,
+inputs a page does not list, labels shown only behind a gate) never becomes prose, however
+accurate. A product team's internal or customer document (a Drive guide, a sales sheet) never
+widens the line: the product and the product's disclosure standard (`products/<id>.md`) decide,
+even when such a document publishes more. Where a page the owner ruled authoritative covers a
+topic (Insights: the Data Collection page), other pages say no more than it does.
+
 ## 3. Detail level
 
 Source: the Kepler-Docs reviewer's ruling on PR #49 (2026-11-04), `products/kepler.md` "Detail
