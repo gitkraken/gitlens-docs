@@ -1,11 +1,38 @@
 ---
 
 title: GitKraken AI Features in GitLens
-description: Use GitKraken AI in GitLens to write commit and stash messages, explain changes, generate changelogs and pull requests, review changes, and resolve rebase conflicts.
+description: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
+post_date: "2025-03-28 21:16:22"
+post_excerpt: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
+product: GitLens
+feature: GitKraken AI
+content_type: how-to
+audience: developer
+plan_required: [Pro]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [copilot, openai, google, mistral, azure-ai, ollama, openrouter]
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [gitkraken-ai, ai, commit-messages, explain, changelog, ai-review, ai-providers, ai-credits]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
 
+custom_fields:
+    nav_category: "gl-gk-ai"
+    nav_label: "AI in GitLens"
+    nav_order: 60
+    nav_parent: ""
+    page_type: "content"
+    card_icon: "sparkles"
+    card_color: "purple"
+    card_description: "Learn more about the use of Gitkraken AI in Gitlens"
+    home_group: "features"
+    home_order: 40
+    rank_math_description: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
 ---
 
 <kbd>Last updated: November 2026</kbd>
@@ -55,7 +82,7 @@ GitKraken AI explains what a commit changes and why. Use it to understand the in
 
 <img src="/wp-content/uploads/GL-ai-commit-explain.png" alt="The Explain (AI) section of a commit's details with the Explain Changes button and an AI-generated summary of the commit's README.md change." class="help-center-img img-bordered">
 
-### AI Changes Explain `Preview`
+### AI Changes Explain
 GitKraken AI can also summarize commits, branches, working changes, and stashes:
 
 - **✨Explain Commit**: what a specific commit introduced.
@@ -203,6 +230,4 @@ Control which files are included in AI context to protect sensitive data:
 - **Credit allocation management**: Distribute credits across teams and projects
 
 ---
-<div class='callout callout--basic'>
-    <p>More questions about GitKraken AI? See the <a href="https://help.gitkraken.com/general/gitkraken-ai-faq/">GitKraken AI FAQ</a>. For additional questions or support regarding GitKraken AI features, please contact our support team or visit the <a href="https://forum.gitkraken.com/">GitKraken Community forum</a>.</p>
-</div>
+> **Note:** More questions about GitKraken AI? See the [GitKraken AI FAQ](https://help.gitkraken.com/general/gitkraken-ai-faq/). For additional questions or support regarding GitKraken AI features, please contact our support team or visit the [GitKraken Community forum](https://forum.gitkraken.com/).

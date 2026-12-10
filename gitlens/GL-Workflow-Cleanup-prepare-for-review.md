@@ -1,12 +1,39 @@
 ---
-title: Cleaning Up and Preparing Work for Review
-description: Use Git intelligence to transform iterative work into clean, reviewable history
+title: Cleaning Up and Preparing Work for Review in GitLens
+description: "Recompose a branch's exploratory commits with GitLens Commit Composer, check Launchpad, and use worktrees for urgent fixes before you open a pull request."
+post_date: "2025-12-29 17:29:18"
+post_excerpt: "Recompose a branch's exploratory commits with GitLens Commit Composer, check Launchpad, and use worktrees for urgent fixes before you open a pull request."
+product: GitLens
+feature: Workflows
+content_type: concept
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [commit-history, commit-composer, pull-requests, launchpad, worktrees, commit-graph]
 taxonomy:
   category: gitlens
 last_updated: 2026-09
+custom_fields:
+    nav_category: "gl-enhance-your-workflows"
+    nav_label: "Cleaning Up and Preparing Work for Review"
+    nav_order: 20
+    nav_parent: "gl-enhance-your-workflows"
+    page_type: "content"
+    card_icon: "wand"
+    card_color: "blue"
+    card_description: "Use Git intelligence to transform iterative work into clean, reviewable history"
+    rank_math_description: "Recompose a branch's exploratory commits with GitLens Commit Composer, check Launchpad, and use worktrees for urgent fixes before you open a pull request."
 ---
 
 <kbd>Last updated: September 2026</kbd>
+
+Commit Composer in GitLens turns a branch's exploratory commits into clearer, more intentional commits before you open a pull request.
 
 **Level:** Intermediate Developers
 **Primary Goal:** Use Git intelligence to transform iterative work into clean, reviewable history
@@ -68,11 +95,11 @@ GitLens uses Git intelligence to help you ship work that is easier to review, re
 
 ## Key GitLens features used
 
-- [Commit Graph (visual branch and commit context)](https://help.gitkraken.com/gitlens/gitlens-features/#commit-graph-pro)
+- [Commit Graph (visual branch and commit context)](https://help.gitkraken.com/gitlens/gl-features-commit-graph-and-history/#commit-graph)
 
-- [Commit Composer with Selective Recomposition](https://help.gitkraken.com/gitlens/gitlens-features/###Commit-composer:-Selective-Recomposition)
+- [Commit Composer with Selective Recomposition](https://help.gitkraken.com/gitlens/gl-features-ai-and-agents/#commit-composer-selective-recomposition)
 
-- [Launchpad (PR and review awareness)](https://help.gitkraken.com/gitlens/gitlens-features/#launchpad-pro)
+- [Launchpad (PR and review awareness)](https://help.gitkraken.com/gitlens/gl-features-pull-requests-and-collaboration/#launchpad-pro)
 
 - [Start Review](/gitlens/gl-accelerate-pr-reviews/#start-review-pro) (quick-pick wizard to select a PR, check out branch or worktree, and optionally open AI review chat)
 

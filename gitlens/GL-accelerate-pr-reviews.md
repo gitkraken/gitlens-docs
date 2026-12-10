@@ -1,9 +1,37 @@
 ---
-title: Accelerate PR Reviews
-description: Explore how GitLens helps streamline pull request reviews using Launchpad and Worktrees.
+title: Accelerate PR Reviews with GitLens
+description: "Find the pull requests that need you in GitLens Launchpad, then open each in a worktree or branch to review it without leaving VS Code."
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Find the pull requests that need you in GitLens Launchpad, then open each in a worktree or branch to review it without leaving VS Code."
+product: GitLens
+feature: Workflows
+content_type: how-to
+audience: developer
+plan_required: [Pro]
+os_support: [Windows, macOS, Linux]
+git_hosts: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, bitbucket-data-center, azure-devops, azure-devops-server]
+integrations: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, bitbucket-data-center, azure-devops, azure-devops-server]
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [pull-requests, code-review, launchpad, start-review, worktrees]
 taxonomy:
   category: gitlens
 last_updated: 2026-09
+custom_fields:
+    nav_category: "gl-workflows"
+    nav_label: "Accelerate PR Reviews"
+    nav_order: 50
+    nav_parent: "gl-workflows"
+    page_type: "content"
+    card_icon: "git-pull-request"
+    card_color: "green"
+    card_description: "Explore how GitLens helps streamline pull request reviews using Launchpad and Worktrees"
+    entry_title: "Accelerate PR Reviews"
+    entry_desc: "Explore how GitLens helps streamline pull request reviews using Launchpad and Worktrees"
+    entry_order: 40
+    rank_math_description: "Find the pull requests that need you in GitLens Launchpad, then open each in a worktree or branch to review it without leaving VS Code."
 ---
 
 <kbd>Last updated: September 2026</kbd>
@@ -14,9 +42,9 @@ last_updated: 2026-09
 
 &nbsp;
 
-Reviewing pull requests (PRs) in the browser can interrupt your workflow. Switching tabs, checking email notifications, and managing local branches can be time-consuming—especially when the PRs aren’t even relevant to you.
+GitLens brings pull request (PR) reviews into Visual Studio Code, so you spend less time switching browser tabs, checking email notifications, and managing local branches.
 
-GitLens helps streamline PR reviews directly inside Visual Studio Code. With **Launchpad** and **Worktrees**, you can:
+With **Launchpad** and **Worktrees**, you can:
 
 - View all relevant PRs grouped by actionable categories.
 - Avoid context switching with an integrated experience.
@@ -46,9 +74,7 @@ To start reviewing:
 
 [Open the Launchpad in GitLens](vscode://eamodio.gitlens/link/command/launchpad)
 
-<figure class='callout callout--warning'>
-  <p>This feature is available with a GitLens Pro subscription or higher.</p>
-</figure>
+> **Warning:** This feature is available with a GitLens Pro subscription or higher.
 
 
 ## Start Review `PRO`
@@ -65,9 +91,7 @@ To use Start Review:
 
 If GitLens can't find a local copy of the pull request's repository, it asks how to find it. Select **Clone Repository...** to clone it into a folder you choose, or **Choose a Local Folder...** to point GitLens at an existing clone. If the folder you choose doesn't look like a clone of that repository, GitLens asks you to confirm before using it.
 
-<figure class='callout callout--warning'>
-  <p>This feature is available with a GitLens Pro subscription or higher.</p>
-</figure>
+> **Warning:** This feature is available with a GitLens Pro subscription or higher.
 
 ## Worktrees
 
@@ -81,6 +105,4 @@ After opening a worktree, use the Pull Request sidebar to:
 
 [Open the Worktree View in GitLens](vscode://eamodio.gitlens/link/command/worktrees)
 
-<figure class='callout callout--warning'>
-  <p>The Community plan supports only public and local repositories.</p>
-</figure>
+> **Warning:** The Community plan supports only public and local repositories.

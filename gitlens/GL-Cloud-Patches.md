@@ -1,17 +1,42 @@
 ---
 title: GitLens Cloud Patches
 description: Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration."
+product: GitLens
+feature: Cloud Patches
+content_type: how-to
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [cloud-patches, sharing, collaboration, patches, self-hosting]
 taxonomy:
     category: gitlens
 last_updated: 2026-09
 
+custom_fields:
+    nav_category: "gl-popular-features"
+    nav_label: "Cloud Patches"
+    nav_order: 50
+    nav_parent: "gl-popular-features"
+    page_type: "content"
+    card_icon: "cloud-upload"
+    card_color: "amber"
+    card_description: "Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration"
+    rank_math_description: "Use GitLens Cloud Patches to securely share work-in-progress changes across GitKraken tools for early collaboration."
 ---
 
 <kbd>Last updated: September 2026</kbd>
 
 ## What Are Cloud Patches?
 
-A **Cloud Patch** is a Git patch securely stored by GitKraken so it can be easily shared across **GitLens**, **GitKraken Desktop**, and the **GitKraken CLI**.  
+A **Cloud Patch** is a Git patch securely stored by GitKraken so it can be shared across **GitLens**, **GitKraken Desktop**, and the **GitKraken CLI**.  
 The patch is transferred directly from your machine into secure storage.
 
 Cloud Patches let you collaborate with your team **before creating a pull request**. You can share work in progress, gather feedback early, and minimize delays in pull request reviews.
@@ -93,6 +118,4 @@ If you do not want Cloud Patch data stored on GitKraken servers, you can host Cl
 
 For configuration instructions, see [Self-Hosted Documentation](/gk-dev/gk-dev-home/#self-hosted).
 
-<div class='callout callout--basic'>
-  <p>Note: If you belong to multiple organizations, you can switch between them from the GitKraken Account view.</p>
-</div>
+> **Note:** If you belong to multiple organizations, you can switch between them from the GitKraken Account view.

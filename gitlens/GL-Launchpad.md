@@ -1,10 +1,37 @@
 ---
-title: Launchpad
-description: Use GitLens Launchpad to organize and prioritize pull requests in VS Code.
+title: Launchpad in GitLens
+description: "GitLens Launchpad groups your pull requests from GitHub, GitLab, Bitbucket, and Azure DevOps by status, so you can pin, snooze, or merge them in VS Code."
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "GitLens Launchpad groups your pull requests from GitHub, GitLab, Bitbucket, and Azure DevOps by status, so you can pin, snooze, or merge them in VS Code."
+product: GitLens
+feature: Launchpad
+content_type: how-to
+audience: developer
+plan_required: [Pro]
+os_support: [Windows, macOS, Linux]
+git_hosts: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, bitbucket-data-center, azure-devops, azure-devops-server]
+integrations: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, bitbucket-data-center, azure-devops, azure-devops-server]
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [launchpad, pull-requests, code-review, pin, snooze]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
 
+custom_fields:
+    nav_category: "gl-popular-features"
+    nav_label: "Launchpad"
+    nav_order: 20
+    nav_parent: "gl-popular-features"
+    page_type: "content"
+    card_icon: "layout-dashboard"
+    card_color: "amber"
+    card_description: "Use GitLens Launchpad to organize and prioritize pull requests in VS Code"
+    home_group: "features"
+    home_order: 50
+    rank_math_description: "GitLens Launchpad groups your pull requests from GitHub, GitLab, Bitbucket, and Azure DevOps by status, so you can pin, snooze, or merge them in VS Code."
 ---
 
 <kbd>Last updated: November 2026</kbd>

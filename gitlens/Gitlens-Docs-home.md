@@ -1,20 +1,42 @@
 ---
 
 title: GitLens Documentation
-description: What GitLens is, what it does, and where to go in the GitLens Help Center for the Commit Graph, coding agents, worktrees, AI review, Launchpad, blame, integrations, settings, and support.
+description: "GitLens, the open-source Git extension for VS Code, brings history, branches, worktrees, pull requests, and coding agent activity into one view in the editor."
+post_date: "2026-09-23 17:58:02"
+post_excerpt: "GitLens, the open-source Git extension for VS Code, brings history, branches, worktrees, pull requests, and coding agent activity into one view in the editor."
+product: GitLens
+feature: Docs Home
+content_type: home
+audience: all
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [github, gitlab, bitbucket, azure-devops, jira]
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [overview, commit-graph, launchpad, worktrees, ai, blame, integrations]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
 
+custom_fields:
+    nav_category: "gitlens-docs-home"
+    nav_label: "GitLens Docs Home"
+    nav_order: 10
+    nav_parent: ""
+    page_type: "main-index"
+    rank_math_description: "GitLens, the open-source Git extension for VS Code, brings history, branches, worktrees, pull requests, and coding agent activity into one view in the editor."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
 GitLens is an [open-source](https://github.com/gitkraken/vscode-gitlens) Git extension for Visual Studio Code, built and maintained by GitKraken. It is the most installed Git extension for VS Code, and it also runs in VS Code-based IDEs such as Cursor, Windsurf, Trae, and Kiro.
 
-Start here to learn what GitLens does and to find the guide for your task. The guides assume you already use Git and Visual Studio Code or a VS Code-based IDE. For installation steps, see [Get Started with GitLens](/gitlens/gitlens-home/), and for individual settings, see the [GitLens Settings Overview](/gitlens/gitlens-settings/).
+The GitLens guides assume you already use Git and Visual Studio Code or a VS Code-based IDE. For installation steps, see [Get Started with GitLens](/gitlens/gitlens-home/), and for individual settings, see the [GitLens Settings Overview](/gitlens/gitlens-settings/).
 
-<a class="button button--basic" href="https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens" target="_blank">Install GitLens from the VS Code Marketplace</a>
+---
 
 ## What GitLens is
 
@@ -62,7 +84,7 @@ From the Commit Graph, you can review a change file by file, add an AI review or
   <figcaption style="text-align:center; color:#888">Review your changes in the Commit Graph before you open a pull request.</figcaption>
 </figure>
 
-See [Review Changes in the Commit Graph](/gitlens/gl-review-changes/) to work through a review. The [GitKraken AI Features in GitLens](/gitlens/gl-gk-ai/) page covers every AI capability, and the [Commit Composer](/gitlens/gitlens-features/#commit-composer-view-pro) section of the features page explains how to compose commits.
+See [Review Changes in the Commit Graph](/gitlens/gl-review-changes/) to work through a review. The [GitKraken AI Features in GitLens](/gitlens/gl-gk-ai/) page covers every AI capability, and the [Commit Composer](/gitlens/gl-features-ai-and-agents/#commit-composer-view-pro) section of the features page explains how to compose commits.
 
 ### Keep pull requests moving with Launchpad
 

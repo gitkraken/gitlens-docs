@@ -1,9 +1,34 @@
 ---
 title: Using the GitLens Sidebar
-description: Explore GitLens sidebar views for working with repositories, authors, commits, and branches.
+description: "GitLens adds views such as Commits, Branches, Worktrees, and Search & Compare to the GitLens Inspect, GitLens, and Source Control sidebars in VS Code."
+post_date: "2022-04-22 18:42:31"
+post_excerpt: "GitLens adds views such as Commits, Branches, Worktrees, and Search & Compare to the GitLens Inspect, GitLens, and Source Control sidebars in VS Code."
+product: GitLens
+feature: Views
+content_type: reference
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [sidebar, views, inspect, commits, branches, file-history, worktrees, search-compare]
 taxonomy:
   category: gitlens
 last_updated: 2026-11
+custom_fields:
+    nav_category: "gl-start-here"
+    nav_label: "GitLens Views"
+    nav_order: 40
+    nav_parent: "gl-start-here"
+    page_type: "content"
+    card_icon: "layout-sidebar"
+    card_color: "purple"
+    card_description: "Explore GitLens sidebar views for working with repositories, authors, commits, and branches"
+    rank_math_description: "GitLens adds views such as Commits, Branches, Worktrees, and Search & Compare to the GitLens Inspect, GitLens, and Source Control sidebars in VS Code."
 ---
 
 <kbd>Last updated: November 2026</kbd>
@@ -282,7 +307,7 @@ The **Branches** view lists all local branches and includes:
   - **Changes to pull** — incoming commits
 - Associated pull request — shown when linked to a branch
 
-A branch that is not published yet offers **Publish Branch**, inline and in its context menu. If the branch's repository has no remotes at all, **Publish Repository** takes its place; it opens the Git Command Palette's **Publish** step, where you can create a repository on a hosting provider or add a remote (see [Git Command Palette](/gitlens/gitlens-features/#git-command-palette)). Each repository is judged on its own, so in a workspace with several repositories, branches of a published repository still offer **Publish Branch**. Worktree rows in the **Worktrees** view work the same way.
+A branch that is not published yet offers **Publish Branch**, inline and in its context menu. If the branch's repository has no remotes at all, **Publish Repository** takes its place; it opens the Git Command Palette's **Publish** step, where you can create a repository on a hosting provider or add a remote (see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette)). Each repository is judged on its own, so in a workspace with several repositories, branches of a published repository still offer **Publish Branch**. Worktree rows in the **Worktrees** view work the same way.
 
 <figure>
   <img src="/wp-content/uploads/gl-views-publish-repository-01-v4@2x.png" class="help-center-img img-bordered" alt="The Branches view in the Source Control side bar listing two repositories, Playground2026 and release-notes, with the context menu open on release-notes' main branch. The repository has no remotes, so the menu offers Publish Repository (below Switch Branch... and Open in Commit Graph) and no Publish Branch." />

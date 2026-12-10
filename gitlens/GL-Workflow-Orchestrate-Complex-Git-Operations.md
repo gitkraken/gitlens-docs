@@ -1,12 +1,39 @@
 ---
-title: Orchestrating Complex Git Operations
-description: Apply Git intelligence and AI-aware context to manage complex history safely
+title: Orchestrating Complex Git Operations in GitLens
+description: "When a long-running branch needs a rebase and fixes from other branches, use the GitLens Rebase Editor, cherry-pick, and Cloud Patches."
+post_date: "2025-12-29 17:29:18"
+post_excerpt: "When a long-running branch needs a rebase and fixes from other branches, use the GitLens Rebase Editor, cherry-pick, and Cloud Patches."
+product: GitLens
+feature: Workflows
+content_type: concept
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-01
+llms_include: true
+tags: [rebase, rebase-editor, cherry-pick, commit-graph, cloud-patches, mcp]
 taxonomy:
   category: gitlens
 last_updated: 2026-01
+custom_fields:
+    nav_category: "gl-enhance-your-workflows"
+    nav_label: "Orchestrating Complex Git Operations"
+    nav_order: 30
+    nav_parent: "gl-enhance-your-workflows"
+    page_type: "content"
+    card_icon: "git-merge"
+    card_color: "blue"
+    card_description: "Apply Git intelligence and AI-aware context to manage complex history safely"
+    rank_math_description: "When a long-running branch needs a rebase and fixes from other branches, use the GitLens Rebase Editor, cherry-pick, and Cloud Patches."
 ---
 
 <kbd>Last updated: January 2026</kbd>
+
+Rebase a long-running branch and cherry-pick targeted fixes from the GitLens Commit Graph, while GitKraken MCP gives your AI assistant context about your repository.
 
 **Level:** Advanced Developers
 **Primary Goal:** Apply Git intelligence and AI-aware context to manage complex history safely
@@ -49,13 +76,13 @@ GitLens combines Git intelligence and AI-aware workflows to give you confidence 
 
 - [GitKraken MCP (Git-aware AI context)](https://help.gitkraken.com/mcp/mcp-getting-started/)
 
-- [Commit Graph (advanced history visualization)](https://help.gitkraken.com/gitlens/gitlens-features/#commit-graph-pro)
+- [Commit Graph (advanced history visualization)](https://help.gitkraken.com/gitlens/gl-features-commit-graph-and-history/#commit-graph)
 
-- [Rebase Editor (conflict-aware interactive rebasing)](https://help.gitkraken.com/gitlens/gitlens-features/#interactive-rebase-editor)
+- [Rebase Editor (conflict-aware interactive rebasing)](https://help.gitkraken.com/gitlens/gl-features-git-commands-and-rebase/#interactive-rebase-editor)
 
 - Cherry-picking (precise commit reuse)
 
-- [Cloud Patches (lightweight collaboration)](https://help.gitkraken.com/gitlens/gitlens-features/#cloud-patches-preview)
+- [Cloud Patches (lightweight collaboration)](https://help.gitkraken.com/gitlens/gl-features-pull-requests-and-collaboration/#cloud-patches-preview)
 
 ## Outcome
 

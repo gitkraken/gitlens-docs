@@ -1,13 +1,40 @@
 ---
-title: Understanding an Unfamiliar Codebase
-description: Use GitLens Git intelligence to gain context, reduce risk, and make confident changes
+title: Understanding an Unfamiliar Codebase with GitLens
+description: "See who changed unfamiliar code and why with GitLens CodeLens, Inline Blame, the Commit Graph, Launchpad, and GitKraken AI before you edit it."
+post_date: "2025-12-29 17:29:18"
+post_excerpt: "See who changed unfamiliar code and why with GitLens CodeLens, Inline Blame, the Commit Graph, Launchpad, and GitKraken AI before you edit it."
+product: GitLens
+feature: Workflows
+content_type: concept
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-01
+llms_include: true
+tags: [codebase, codelens, blame, commit-graph, launchpad, gitkraken-ai]
 
 taxonomy:
   category: gitlens
 last_updated: 2026-01
+custom_fields:
+    nav_category: "gl-enhance-your-workflows"
+    nav_label: "Understanding an Unfamiliar Codebase"
+    nav_order: 10
+    nav_parent: "gl-enhance-your-workflows"
+    page_type: "content"
+    card_icon: "search"
+    card_color: "blue"
+    card_description: "Use GitLens Git intelligence to gain context, reduce risk, and make confident changes"
+    rank_math_description: "See who changed unfamiliar code and why with GitLens CodeLens, Inline Blame, the Commit Graph, Launchpad, and GitKraken AI before you edit it."
 ---
 
 <kbd>Last updated: January 2026</kbd>
+
+GitLens CodeLens and Inline Blame show who last changed the code you are about to edit, when, and in which commit, without leaving the editor.
 
 **Level**: New Developers
 **Primary Goal:** Use GitLens Git intelligence to gain context, reduce risk, and make confident changes
@@ -70,15 +97,15 @@ GitLens turns Git history into actionable intelligence, helping you understand n
 
 ### Key GitLens features used
 
-- [CodeLens (inline commit and author context)](https://help.gitkraken.com/gitlens/gitlens-features/#git-codelens)
+- [CodeLens (inline commit and author context)](https://help.gitkraken.com/gitlens/gl-features-blame-and-annotations/#git-codelens)
 
-- [Inline Blame (line-level history and intent)](https://help.gitkraken.com/gitlens/gitlens-features/#current-line-blame)
+- [Inline Blame (line-level history and intent)](https://help.gitkraken.com/gitlens/gl-features-blame-and-annotations/#current-line-blame)
 
-- [Commit Graph (visual repository history)](https://help.gitkraken.com/gitlens/gitlens-features/#commit-graph-pro)
+- [Commit Graph (visual repository history)](https://help.gitkraken.com/gitlens/gl-features-commit-graph-and-history/#commit-graph)
 
-- [Launchpad (PR and branch awareness)](https://help.gitkraken.com/gitlens/gitlens-features/#launchpad-pro)
+- [Launchpad (PR and branch awareness)](https://help.gitkraken.com/gitlens/gl-features-pull-requests-and-collaboration/#launchpad-pro)
 
-- [GitKraken AI (explanations and summaries)](https://help.gitkraken.com/gitlens/gitlens-features/#gitkraken-ai)
+- [GitKraken AI (explanations and summaries)](https://help.gitkraken.com/gitlens/gl-features-ai-and-agents/#gitkraken-ai)
 
 ## Outcome
 

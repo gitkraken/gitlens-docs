@@ -1,9 +1,33 @@
 ---
 title: GitLens Release Notes
 description: GitLens Release Notes
+post_date: "2022-08-25 21:05:55"
+post_excerpt: "GitLens Release Notes"
+product: GitLens
+feature: Release Notes
+content_type: release-notes
+audience: all
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [release-notes, changelog, v19, whats-new]
 taxonomy:
   category: gitlens
 last_updated: 2026-11
+custom_fields:
+    nav_category: "gitlens-release-notes-current"
+    nav_label: "Release Notes"
+    nav_order: 40
+    nav_parent: ""
+    page_type: "content"
+    nav_also: ["gitlens-release-notes-current|10|Current v19.x"]
+    layout: "release-notes"
+    rank_math_description: "GitLens Release Notes"
 ---
 
 <kbd>Last updated: November 2026</kbd>
@@ -1227,6 +1251,6 @@ The _GitLens Settings_ page rebuilt in 18.3 gains new sections and a reorganized
 
 ### Previous Release Notes
 
-- [Version 18.x Release Notes](/gitlens/GL-Release-v18-x)
-- [Version 17.x Release Notes](/gitlens/GL-Release-v17-x)
-- [Older Release Notes (v16.x and earlier)](/gitlens/GL-Releases-Old)
+- [Version 18.x Release Notes](/gitlens/gl-release-v18-x/)
+- [Version 17.x Release Notes](/gitlens/gl-release-v17-x/)
+- [Older Release Notes (v16.x and earlier)](/gitlens/gl-releases-old/)

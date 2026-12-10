@@ -1,9 +1,36 @@
 ---
 title: GitLens Integrations
 description: Connect GitLens to remote providers and issue trackers, and open or copy remote URLs from VS Code.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Connect GitLens to remote providers and issue trackers, and open or copy remote URLs from VS Code."
+product: GitLens
+feature: Integrations
+content_type: integration
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, bitbucket-data-center, azure-devops, azure-devops-server, gitea, gerrit]
+integrations: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, bitbucket-data-center, azure-devops, azure-devops-server, jira, jira-data-center, linear, trello]
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [integrations, remote-providers, github, gitlab, jira, self-managed, autolinks]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
+custom_fields:
+    nav_category: "gl-start-here"
+    nav_label: "Integrations"
+    nav_order: 20
+    nav_parent: "gl-start-here"
+    page_type: "content"
+    card_icon: "plug-connected"
+    card_color: "purple"
+    card_description: "Explore GitLens integrations with remote providers"
+    home_group: "features"
+    home_order: 80
+    rank_math_description: "Connect GitLens to remote providers and issue trackers, and open or copy remote URLs from VS Code."
 ---
 
 <kbd>Last updated: November 2026</kbd>
@@ -109,9 +136,7 @@ You can connect several integrations, including more than one account for the sa
   <figcaption style="text-align:center; color:#888">Select the service you want to integrate and finish setup</figcaption>
 </figure>
 
-<div class='callout callout--warning'>
-  <p>On the Community plan, integrations offer basic functionality only.</p>
-</div>
+> **Warning:** On the Community plan, integrations offer basic functionality only.
 
 ***
 
@@ -194,9 +219,7 @@ GitLens Pro connects to Jira Cloud through your GitKraken account. GitLens then 
   <figcaption style="text-align:center; color:#888">Jira issues auto-linked in GitLens hovers and views</figcaption>
 </figure>
 
-<div class='callout callout--warning'>
-  <p>This feature is only available for Pro subscription tiers or higher.</p>
-</div>
+> **Warning:** This feature is only available for Pro subscription tiers or higher.
 
 ### Connect the Jira Integration
 

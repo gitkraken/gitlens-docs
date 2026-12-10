@@ -1,14 +1,39 @@
 ---
 title: Manage Multiple Repositories with GitLens Workspaces
-description: Learn how to create and use Workspaces in GitLens to organize your repositories
+description: "Create a Workspace in GitLens to group your repositories and open them in VS Code, or convert a VS Code workspace into a GitKraken Cloud Workspace."
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Create a Workspace in GitLens to group your repositories and open them in VS Code, or convert a VS Code workspace into a GitKraken Cloud Workspace."
+product: GitLens
+feature: Workspaces
+content_type: how-to
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [workspaces, cloud-workspaces, repositories, multi-repo]
 taxonomy:
     category: gitlens
 last_updated: 2026-09
+custom_fields:
+    nav_category: "gl-popular-features"
+    nav_label: "Workspaces"
+    nav_order: 70
+    nav_parent: "gl-popular-features"
+    page_type: "content"
+    card_icon: "box-multiple"
+    card_color: "amber"
+    card_description: "Learn how to create and use Workspaces in GitLens to organize your repositories"
+    rank_math_description: "Create a Workspace in GitLens to group your repositories and open them in VS Code, or convert a VS Code workspace into a GitKraken Cloud Workspace."
 ---
 
 <kbd>Last updated: September 2026</kbd>
 
-Workspaces in GitLens help you organize and manage multiple repositories from one convenient interface. Whether you're working solo or collaborating with a team, Workspaces simplify project access and context switching.
+Workspaces in GitLens help you organize and manage multiple repositories from one interface.
 
 A Workspace can include:
 - **Local repositories**: The ones currently open in your VS Code window.

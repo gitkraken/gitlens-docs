@@ -1,10 +1,37 @@
 ---
-title: GitLens Visual File History
-description: Use GitLens Visual File History to explore file evolution, changes, and authorship over time in VS Code.
+title: Visual History in GitLens
+description: "GitLens Visual History (formerly Visual File History) plots the commits to a file, folder, repository, or branch by author, date, and size of change."
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "GitLens Visual History (formerly Visual File History) plots the commits to a file, folder, repository, or branch by author, date, and size of change."
+product: GitLens
+feature: Visual History
+content_type: how-to
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [visual-history, file-history, authors, commits, timeline]
 taxonomy:
     category: gitlens
 last_updated: 2026-09
 
+custom_fields:
+    nav_category: "gl-popular-features"
+    nav_label: "Visual History"
+    nav_order: 40
+    nav_parent: "gl-popular-features"
+    page_type: "content"
+    card_icon: "chart-bubble"
+    card_color: "amber"
+    card_description: "Use GitLens Visual File History to explore file evolution, changes, and authorship over time in VS Code"
+    home_group: "features"
+    home_order: 70
+    rank_math_description: "GitLens Visual History (formerly Visual File History) plots the commits to a file, folder, repository, or branch by author, date, and size of change."
 ---
 
 <kbd>Last updated: September 2026</kbd>
@@ -65,6 +92,4 @@ Hover over any commit bubble or bar to see details about:
 
 ### Availability
 
-<div class='callout callout--warning'>
-  <p>The Community plan supports <strong>Public</strong> and <strong>Local</strong> repositories only. A paid GitLens subscription is required for private repositories.</p>
-</div>
+> **Warning:** The Community plan supports **Public** and **Local** repositories only. A paid GitLens subscription is required for private repositories.

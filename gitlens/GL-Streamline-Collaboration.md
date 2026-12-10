@@ -1,9 +1,34 @@
 ---
-title: GitLens Streamline Collaboration
+title: Streamline Collaboration in GitLens
 description: Share uncommitted changes with Cloud Patches and review Code Suggestions on your pull requests in GitLens.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Share uncommitted changes with Cloud Patches and review Code Suggestions on your pull requests in GitLens."
+product: GitLens
+feature: Workflows
+content_type: how-to
+audience: developer
+plan_required: [Pro]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2025-07
+llms_include: true
+tags: [collaboration, cloud-patches, code-suggest, pull-requests]
 taxonomy:
   category: gitlens
 last_updated: 2026-11
+custom_fields:
+    nav_category: "gl-workflows"
+    nav_label: "Streamline Collaboration"
+    nav_order: 60
+    nav_parent: "gl-workflows"
+    page_type: "content"
+    card_icon: "users"
+    card_color: "green"
+    card_description: "How GitLens helps teams collaborate efficiently using Cloud Patches and Code Suggest"
+    rank_math_description: "Share uncommitted changes with Cloud Patches and review Code Suggestions on your pull requests in GitLens."
 ---
 <kbd>Last updated: November 2026</kbd>
 
@@ -33,9 +58,7 @@ Recipients see the patch in the **Cloud Patches** view and can apply it to their
 
 [Open the Cloud Patches View in GitLens](vscode://eamodio.gitlens/link/command/cloud-patches)
 
-<figure class='callout callout--warning'>
-  <p>This feature is available with a GitLens Pro subscription or higher.</p>
-</figure>
+> **Warning:** This feature is available with a GitLens Pro subscription or higher.
 
 
 ## Code Suggest <span style="color: #888;">`PRO`</span>
@@ -51,7 +74,5 @@ To review a Code Suggestion in GitLens:
 
 See [GitLens Code Suggest](/gitlens/gl-code-suggest/).
 
-<figure class='callout callout--warning'>
-  <p>This feature is available with a GitLens Pro subscription or higher.</p>
-</figure>
+> **Warning:** This feature is available with a GitLens Pro subscription or higher.
 

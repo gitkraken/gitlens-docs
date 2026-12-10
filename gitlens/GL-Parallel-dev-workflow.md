@@ -1,17 +1,45 @@
 ---
 
-title: Manage Parallel Development from the Commit Graph
+title: Manage Parallel Development from the GitLens Commit Graph
 description: Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees
+post_date: "2026-08-11 16:36:05"
+post_excerpt: "Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees"
+product: GitLens
+feature: Workflows
+content_type: how-to
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [claude-code, codex, copilot-cli, opencode]
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [parallel-development, worktrees, ai-agents, agent-sessions, commit-graph, ai-review, commit-composer]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
 
+custom_fields:
+    nav_category: "gl-workflows"
+    nav_label: "Manage Parallel Development from the Commit Graph"
+    nav_order: 10
+    nav_parent: "gl-workflows"
+    page_type: "content"
+    card_icon: "git-branch"
+    card_color: "green"
+    card_description: "Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees"
+    entry_title: "Manage Parallel Development"
+    entry_desc: "Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees"
+    entry_order: 10
+    rank_math_description: "Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees"
 ---
 <kbd>Last updated: November 2026</kbd>
 
-Developers and coding agents can work across multiple branches, worktrees, and tasks at the same time. Each one adds a parallel stream of work to understand and coordinate.
+When developers and coding agents work across multiple branches, worktrees, and tasks at the same time, the GitLens Commit Graph shows each stream of work together in one place.
 
-The Commit Graph shows those streams together in one place. See what is changing and where, find what needs your attention, and move work forward without switching between branches, terminal sessions, and separate views.
+See what is changing and where, find what needs your attention, and move work forward without switching between branches, terminal sessions, and separate views.
 <figure>
   <img src="/wp-content/uploads/gl-commit-graph-full-01-v2@2x.png" alt="The Commit Graph in the GitLens side bar: the branch toolbar with Push and Fetch, the natural-language search box, the selected Working Changes row, and commit rows with their branch and tag pills." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">GitLens Commit Graph</figcaption>

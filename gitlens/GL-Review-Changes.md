@@ -1,18 +1,42 @@
 ---
 
 title: Review Changes in the Commit Graph
-description: Review working changes, commits, branches, and pull requests in the GitLens Commit Graph. Check off files as you read, step through diffs with keyboard shortcuts, and add an AI review or hand the changes to your coding agent.
+description: "Review working changes, commits, branches, and pull requests file by file in the GitLens Commit Graph, with optional AI and agent review."
+post_date: "2026-11-11 16:46:24"
+post_excerpt: "Review working changes, commits, branches, and pull requests file by file in the GitLens Commit Graph, with optional AI and agent review."
+product: GitLens
+feature: Review Changes
+content_type: how-to
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [claude-code, codex, copilot-cli, opencode]
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [review-changes, commit-graph, code-review, ai-review, orient, ai-agents]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
-
+custom_fields:
+    nav_category: "gl-popular-features"
+    nav_label: "Review Changes"
+    nav_order: 15
+    nav_parent: "gl-popular-features"
+    page_type: "content"
+    card_icon: "checklist"
+    card_color: "amber"
+    card_description: "Work through changes file by file in the Commit Graph, with optional AI and agent review"
+    rank_math_description: "Review working changes, commits, branches, and pull requests file by file in the GitLens Commit Graph, with optional AI and agent review."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
 ## Review Changes in the Commit Graph
 
-Review Changes turns a set of changes into a checklist you work through in the Commit Graph. You pick what to review, read each file's diff, and mark it viewed. When you want a second reader, GitKraken AI can review the diff or plan a reading order, and your coding agent can review the changes in the repository.
+Review Changes turns a set of changes into a checklist you work through in the GitLens Commit Graph. You pick what to review, read each file's diff, and mark it viewed. When you want a second reader, GitKraken AI can review the diff or plan a reading order, and your coding agent can review the changes in the repository.
 
 <figure>
   <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with Uncommitted and Branch scope presets above the unstaged changes and the unpushed commit, a checklist reading &quot;1 of 3 viewed&quot; with one file checked as viewed and README.md marked excluded, and an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">

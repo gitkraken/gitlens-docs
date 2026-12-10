@@ -1,15 +1,40 @@
 ---
-title: Commit Graph is Home
-description: "Start your GitLens work in the Commit Graph to see branches, worktrees and agent sessions, then review, compose, compare, rebase and resolve changes."
+title: Commit Graph is Home in GitLens
+description: "The Commit Graph replaces the former GitLens Home view as the place to see branches, worktrees, and agent sessions, and to move work toward merge."
+post_date: "2024-12-17 17:04:01"
+post_excerpt: "The Commit Graph replaces the former GitLens Home view as the place to see branches, worktrees, and agent sessions, and to move work toward merge."
+product: GitLens
+feature: Commit Graph
+content_type: concept
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [claude-code, codex, copilot-cli, opencode]
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [commit-graph, home, welcome-view, agent-kanban, ai-agents, merge-target]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
     
+custom_fields:
+    nav_category: "gl-start-here"
+    nav_label: "Commit Graph is Home"
+    nav_order: 30
+    nav_parent: "gl-start-here"
+    page_type: "content"
+    card_icon: "home"
+    card_color: "purple"
+    card_description: "GitLens Commit Graph: Your Development Workbench"
+    rank_math_description: "The Commit Graph replaces the former GitLens Home view as the place to see branches, worktrees, and agent sessions, and to move work toward merge."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
-Start your work in GitLens from the Commit Graph. Besides your repository history, the Commit Graph shows your repository state, working changes, branches, worktrees, and supported coding agent activity together. From the Commit Graph, you can:
+The GitLens Commit Graph replaces the former Home view as the place where you start your work. Besides your repository history, the Commit Graph shows your repository state, working changes, branches, worktrees, and supported coding agent activity together. From the Commit Graph, you can:
 
 - See what is happening across your repository
 - Coordinate parallel work
@@ -76,7 +101,7 @@ From the Commit Graph, you can:
 
 ## Agent Kanban
 
-Agent Kanban shows your parallel agent work as a board. The board sorts agent sessions into columns by status, including **Needs Input**, **Working**, **Idle**, and **Inactive**, so you can see what is progressing and where your attention is needed.
+Agent Kanban in GitLens shows your parallel agent work as a board. The board sorts agent sessions into columns by status, including **Needs Input**, **Working**, **Idle**, and **Inactive**, so you can see what is progressing and where your attention is needed.
 
 From the board, you can inspect agent work and jump into the associated session and working changes.
 
@@ -190,9 +215,9 @@ Continue exploring the workflows available from the Commit Graph:
 - [Agent Sessions](/gitlens/gl-agents/#use-the-agent-sessions-panel) to monitor supported coding agent activity
 - [Worktrees](/gitlens/gl-worktrees/) to manage parallel development
 - [Review](/gitlens/gl-review-changes/) to understand and validate changes
-- [Commit Composer](/gitlens/gitlens-features/#commit-composer-view-pro) to shape changes into logical commits
+- [Commit Composer](/gitlens/gl-features-ai-and-agents/#commit-composer-view-pro) to shape changes into logical commits
 - [Compare](/gitlens/side-bar/#search-compare-view) to understand differences across your work
-- [Auto-Rebase](/gitlens/gitlens-features/#interactive-rebase-editor) to automate and clean up rebases
+- [Auto-Rebase](/gitlens/gl-features-git-commands-and-rebase/#interactive-rebase-editor) to automate and clean up rebases
 - [AI conflict resolution](/gitlens/gl-agents/#resolve-conflicts-in-the-commit-graph) to resolve overlapping work
 - [Visual History](/gitlens/gl-visual-file-history/) to visualize how files, branches, or your entire repository evolved over time
 - [Launchpad](/gitlens/gl-launchpad/) to prioritize pull requests and move work toward merge

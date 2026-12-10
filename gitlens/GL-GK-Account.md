@@ -1,19 +1,43 @@
 ---
-title: GitKraken Account – GitLens
-description: Learn how to create and manage your GitKraken account for GitLens features.
+title: GitKraken Account for GitLens
+description: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
+post_date: "2025-05-29 22:37:35"
+post_excerpt: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
+product: GitLens
+feature: GitKraken Account
+content_type: how-to
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [n/a]
+integrations: []
+hosted_variant: cloud
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [account, sign-in, gitkraken-dev, profile, delete-account]
 taxonomy:
   category: gitlens
 last_updated: 2026-09
+custom_fields:
+    nav_category: "gl-start-here"
+    nav_label: "GitKraken Account"
+    nav_order: 50
+    nav_parent: "gl-start-here"
+    page_type: "content"
+    card_icon: "user-circle"
+    card_color: "purple"
+    card_description: "Learn how to create and manage your GitKraken account for GitLens features"
+    rank_math_description: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
 ---
 
 <kbd>Last updated: September 2026</kbd>
 
-Your GitKraken account is your key to unlocking the most personal experience across GitKraken products.
+Your GitKraken account works across GitKraken products, including GitLens. Create it on gitkraken.dev or in GitLens, and manage it from GitLens Settings or the Commit Graph header.
 
-<figure class='callout callout--basic'>
-  <p><strong>Note:</strong> GitKraken accounts are not compatible with <a href="/git-integration-for-jira-cloud/git-integration-for-jira-home-gij-cloud/">Git Integration for Jira</a>.</p>
-  <p>We recommend creating and using a single GitKraken account per person. Avoid creating duplicate accounts or sharing your account with others.</p>
-</figure>
+> **Note:** GitKraken accounts are not compatible with [Git Integration for Jira](/git-integration-for-jira-cloud/git-integration-for-jira-home-gij-cloud/).
+>
+> We recommend creating and using a single GitKraken account per person. Avoid creating duplicate accounts or sharing your account with others.
 
 ***
 
@@ -58,9 +82,7 @@ You can personalize your GitKraken account to control how your profile appears t
 
 To change your avatar, click your profile picture. This will redirect you to [Gravatar](https://gravatar.com), where you can manage the avatar linked to your email address. GitKraken retrieves your avatar from Gravatar based on the shared email between accounts.
 
-<div class="note">
-Note: It may take several hours for avatar changes to appear in GitKraken or GitLens.
-</div>
+> **Note:** It may take several hours for avatar changes to appear in GitKraken or GitLens.
 
 <figure>
   <img src="/wp-content/uploads/gk-dev-account-personalization.png" srcset="/wp-content/uploads/gk-dev-account-personalization@2x.png" alt="GitKraken account personalization options" class="help-center-img center img-bordered">

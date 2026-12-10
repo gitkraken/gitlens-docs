@@ -1,15 +1,43 @@
 ---
 
-title: Prepare Your Branch to Ship
+title: Prepare Your Branch to Ship in GitLens
 description: Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge.
+post_date: "2026-08-11 16:36:05"
+post_excerpt: "Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge."
+product: GitLens
+feature: Workflows
+content_type: how-to
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-09
+llms_include: true
+tags: [branches, compare, commit-composer, ai-rebase, merge-conflicts, ai-review, commit-graph]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
 
+custom_fields:
+    nav_category: "gl-workflows"
+    nav_label: "Prepare Your Branch to Ship"
+    nav_order: 30
+    nav_parent: "gl-workflows"
+    page_type: "content"
+    card_icon: "ship"
+    card_color: "green"
+    card_description: "Managing and Preparing branches to ship"
+    entry_title: "Prepare Your Branch to Ship"
+    entry_desc: "Managing and Preparing branches to ship"
+    entry_order: 30
+    rank_math_description: "Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-Use the Commit Graph to get a finished change ready to merge. Upstream changes, messy commit history, overlapping work, and merge conflicts can all stand between your work and a branch that is ready to ship. From the Commit Graph, you can:
+Use the GitLens Commit Graph to get a finished change ready to merge. Upstream changes, messy commit history, overlapping work, and merge conflicts can all stand between your work and a branch that is ready to ship. From the Commit Graph, you can:
 
 - See where your branch stands
 - Compare what changed

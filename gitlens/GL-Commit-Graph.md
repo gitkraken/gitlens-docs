@@ -1,10 +1,37 @@
 ---
 title: GitLens Commit Graph
 description: Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code.
+post_date: "2025-05-30 15:46:16"
+post_excerpt: "Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code."
+product: GitLens
+feature: Commit Graph
+content_type: how-to
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [claude-code, codex, copilot-cli, opencode]
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [commit-graph, history, branches, worktrees, commit-search, auto-rebase, minimap]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
 
+custom_fields:
+    nav_category: "gl-popular-features"
+    nav_label: "Commit Graph"
+    nav_order: 10
+    nav_parent: "gl-popular-features"
+    page_type: "content"
+    card_icon: "git-commit"
+    card_color: "amber"
+    card_description: "Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code"
+    home_group: "features"
+    home_order: 10
+    rank_math_description: "Visualize your repository history, branches, and collaborators with the GitLens Commit Graph in VS Code."
 ---
 
 <kbd>Last updated: November 2026</kbd>
@@ -271,7 +298,7 @@ Other branch states change the list too:
 - If you added commits after the branch's pull request merged, the pull request step reads **Create a Pull Request for N New Commits**. If the remote branch was also deleted, those commits exist only on your machine, so the list starts with **Publish N New Commits** instead and offers no delete step.
 - While the branch's pull request is in a GitHub merge queue, the list holds back push, force push, rebase, merge, and recompose steps and shows *This pull request is in the merge queue, so changes to its branch aren't suggested until it merges or leaves the queue.* (see [Pull Request Information](#pull-request-information)).
 
-If the repository has no remotes yet, the list instead offers **Create a remote repository and publish &lt;branch&gt; to it** with a **Publish Repository** button, and **Add a remote, then publish &lt;branch&gt; to it** with an **Add Remote** button. Both open the Git Command Palette's **Publish** step with your choice already selected (see [Git Command Palette](/gitlens/gitlens-features/#git-command-palette)). **Publish Repository…** creates the repository on a hosting provider, adds it as a remote, and pushes the current branch. **Add Remote…** adds a remote you enter, which suits a host VS Code cannot publish to, and then continues to **Confirm Publish** for the branch. In a repository with no remotes, **Publish Repository** also replaces **Publish Branch** in the Commit Graph header and in a branch's context menu, and **Fetch** is hidden. In a branch's details, **Publish Repository** appears only for the current branch, and in the Working Changes header only for the current worktree.
+If the repository has no remotes yet, the list instead offers **Create a remote repository and publish &lt;branch&gt; to it** with a **Publish Repository** button, and **Add a remote, then publish &lt;branch&gt; to it** with an **Add Remote** button. Both open the Git Command Palette's **Publish** step with your choice already selected (see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette)). **Publish Repository…** creates the repository on a hosting provider, adds it as a remote, and pushes the current branch. **Add Remote…** adds a remote you enter, which suits a host VS Code cannot publish to, and then continues to **Confirm Publish** for the branch. In a repository with no remotes, **Publish Repository** also replaces **Publish Branch** in the Commit Graph header and in a branch's context menu, and **Fetch** is hidden. In a branch's details, **Publish Repository** appears only for the current branch, and in the Working Changes header only for the current worktree.
 
 <figure>
   <img src="/wp-content/uploads/gl-graph-publish-repository-01-v4@2x.png" class="help-center-img img-bordered" alt="The Commit Graph for a repository with no remotes: the header shows Publish Repository with no Fetch button, and the Working Changes details list the Next steps &quot;Create a remote repository and publish main to it&quot; with Publish Repository and &quot;Add a remote, then publish main to it&quot; with Add Remote." />
@@ -409,7 +436,7 @@ Scroll markers highlight key points in the Commit Graph, including:
 - Search results
 - Working Changes rows
 
-Use scroll markers to jump to important points such as `HEAD` or refs. You can toggle this feature in the [Commit Graph settings](/gitlens/gitlens-features/#settings).
+Use scroll markers to jump to important points such as `HEAD` or refs. You can toggle this feature in the [Commit Graph settings](/gitlens/gl-features-commit-graph-and-history/#settings).
 
 The `gitlens.graph.showWorktreeWipStats` setting displays file add/change/delete statistics on worktree Working Changes rows. The `gitlens.graph.minimap.reversed` setting reverses the minimap direction.
 
@@ -647,6 +674,4 @@ The Minimap provides a high-level overview of repository activity. It shows comm
   - Pink blocks = stashes  
   - Blue blocks = local branches  
 
-<div class='callout callout--basic'>
-  <p>Note: Share your feedback on the Minimap on the <a href='https://github.com/gitkraken/vscode-gitlens/discussions/2477#discussion-4807133' target='_blank'>GitHub Discussion board</a>.</p>
-</div>
+> **Note:** Share your feedback on the Minimap on the [GitHub Discussion board](https://github.com/gitkraken/vscode-gitlens/discussions/2477#discussion-4807133).

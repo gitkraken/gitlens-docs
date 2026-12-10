@@ -1,17 +1,39 @@
 ---
 
 title: GitLens Support Terms and Conditions
-description: Learn about GitLens Support terms and conditions
+description: "Check which GitLens plans include guaranteed support, the response time for each plan, Support Hours, and how long GitKraken supports each release."
+post_date: "2024-01-09 00:25:11"
+post_excerpt: "Check which GitLens plans include guaranteed support, the response time for each plan, Support Hours, and how long GitKraken supports each release."
+product: GitLens
+feature: Support
+content_type: policy
+audience: all
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [n/a]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2025-03
+llms_include: true
+tags: [support, terms, response-times, end-of-life, policy]
 taxonomy:
     category: gitlens
 last_updated: 2025-03
 
+custom_fields:
+    nav_category: "gl-terms-and-conditions"
+    nav_label: "Terms & Conditions"
+    nav_order: 120
+    nav_parent: ""
+    page_type: "content"
+    rank_math_description: "Check which GitLens plans include guaranteed support, the response time for each plan, Support Hours, and how long GitKraken supports each release."
 ---
 
 
 <kbd>Last updated: March 2025</kbd>
 
-Our goal is to ensure you can use GitLens effortlessly and with minimal friction. In the unlikely event that you need to reach out to a human, refer to our current Terms and Conditions below.
+GitLens support is guaranteed on the Pro, Advanced, Business, and Enterprise plans, with response times that depend on your plan. GitKraken supports each major release for at least 12 months and notifies customers at least 60 days before discontinuing a product.
 
 You can always reach out to us by using the [Contact support](https://help.gitkraken.com/gitlens/gl-contact-support/).
 

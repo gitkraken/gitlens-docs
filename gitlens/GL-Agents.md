@@ -1,18 +1,44 @@
 ---
 
 title: AI Agents in GitLens
-description: Monitor, resume, review and compose the work of Claude Code, Codex, GitHub Copilot CLI and OpenCode sessions in GitLens, with GitKraken Hooks, status pills and the Agent Sessions panel.
+description: "GitLens tracks Claude Code, Codex, GitHub Copilot CLI, and OpenCode sessions through GitKraken Hooks, so you can resume, review, or commit their work."
+post_date: "2026-05-18 16:22:30"
+post_excerpt: "GitLens tracks Claude Code, Codex, GitHub Copilot CLI, and OpenCode sessions through GitKraken Hooks, so you can resume, review, or commit their work."
+product: GitLens
+feature: AI Agents
+content_type: how-to
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [claude-code, codex, copilot-cli, opencode]
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [ai-agents, agent-sessions, gitkraken-hooks, commit-graph, worktrees, ai-review, commit-composer, kepler]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
-
+custom_fields:
+    nav_category: "gl-gk-ai"
+    nav_label: "AI Agents"
+    nav_order: 10
+    nav_parent: "gl-gk-ai"
+    page_type: "content"
+    card_icon: "robot"
+    card_color: "purple"
+    card_description: "Using AI Agents in GitLens — integrated agent workflows, status pills, the Agent Sessions panel, and GitKraken Hooks for Claude Code, Codex, GitHub Copilot CLI, and OpenCode"
+    home_group: "features"
+    home_order: 20
+    rank_math_description: "GitLens tracks Claude Code, Codex, GitHub Copilot CLI, and OpenCode sessions through GitKraken Hooks, so you can resume, review, or commit their work."
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
 ## Using AI Agents in GitLens
 
-Follow and act on your AI coding agents from the Commit Graph, inside your IDE. GitLens shows each agent's status, its worktree, and the Git actions you can take on its work, so you do not have to manage agents through separate terminal tabs, apps, or extensions.
+Follow and act on your AI coding agents from the GitLens Commit Graph, inside your IDE. GitLens shows each agent's status, its worktree, and the Git actions you can take on its work, so you do not have to manage agents through separate terminal tabs, apps, or extensions.
 
 With GitLens, you can:
 
@@ -388,11 +414,11 @@ When GitLens detects Kepler on your computer, the Kepler step in the Welcome vie
 
 These features work with GitLens agent workflows:
 
-- [Commit Composer](/gitlens/gitlens-features/#commit-composer-view-pro)
+- [Commit Composer](/gitlens/gl-features-ai-and-agents/#commit-composer-view-pro)
 - [Review Changes](/gitlens/gl-review-changes/)
 - [Worktrees](/gitlens/gl-worktrees/)
 - [Launchpad](/gitlens/gl-launchpad/)
-- [Interactive Rebase](/gitlens/gitlens-features/#interactive-rebase-editor)
+- [Interactive Rebase](/gitlens/gl-features-git-commands-and-rebase/#interactive-rebase-editor)
 - [GitKraken MCP integrations](https://help.gitkraken.com/mcp/mcp-tools-reference/)
 
 These end-to-end workflows build on the same agent features:

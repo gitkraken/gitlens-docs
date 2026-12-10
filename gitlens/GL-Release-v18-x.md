@@ -1,16 +1,39 @@
 ---
 title: GitLens Release Notes — Version 18
 description: GitLens Release Notes for Version 18.x
+post_date: "2026-11-20 20:13:36"
+post_excerpt: "GitLens Release Notes for Version 18.x"
+product: GitLens
+feature: Release Notes
+content_type: release-notes
+audience: all
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [release-notes, changelog, v18]
 taxonomy:
   category: gitlens
 last_updated: 2026-11
+custom_fields:
+    nav_category: "gitlens-release-notes-current"
+    nav_label: "v18.x"
+    nav_order: 20
+    nav_parent: "gitlens-release-notes-current"
+    page_type: "content"
+    layout: "release-notes"
+    rank_math_description: "GitLens Release Notes for Version 18.x"
 ---
 
 <kbd>Last updated: November 2026</kbd>
 
 Release notes for GitLens version 18.x releases.
 
-[Current Release Notes (v19.x)](/gitlens/gitlens-release-notes-current) | [Version 17.x Release Notes](/gitlens/GL-Release-v17-x) | [Older Release Notes (v16.x and earlier)](/gitlens/GL-Releases-Old)
+[Current Release Notes (v19.x)](/gitlens/gitlens-release-notes-current/) | [Version 17.x Release Notes](/gitlens/gl-release-v17-x/) | [Older Release Notes (v16.x and earlier)](/gitlens/gl-releases-old/)
 
 ---
 

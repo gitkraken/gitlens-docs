@@ -1,15 +1,40 @@
 ---
 
 title: Get Started with GitLens
-description: Install GitLens in VS Code or a VS Code-based IDE and try the Commit Graph, inline blame, Launchpad, worktrees, AI Review, Commit Composer, and collaboration features for the first time. No account is needed to start; sign in when you want to connect your Git host or start a Pro trial.
+description: "After you install GitLens in VS Code or a VS Code-based IDE, try the Commit Graph, inline blame, Launchpad, and AI review on your own repository."
+post_date: "2022-05-26 14:43:58"
+post_excerpt: "After you install GitLens in VS Code or a VS Code-based IDE, try the Commit Graph, inline blame, Launchpad, and AI review on your own repository."
+product: GitLens
+feature: Getting Started
+content_type: install
+audience: developer
+plan_required: [Community]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, azure-devops, jira, linear, claude-code]
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [getting-started, install, sign-in, commit-graph, launchpad, ai-review, cloud-patches]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
     
+custom_fields:
+    nav_category: "gl-start-here"
+    nav_label: "Getting Started"
+    nav_order: 10
+    nav_parent: "gl-start-here"
+    page_type: "content"
+    card_icon: "rocket"
+    card_color: "purple"
+    card_description: "Install GitLens in VS Code or a VS Code-based IDE and try the Commit Graph, inline blame, Launchpad, worktrees, AI Review, Commit Composer, and collaboration features for the first time"
+    rank_math_description: "After you install GitLens in VS Code or a VS Code-based IDE, try the Commit Graph, inline blame, Launchpad, and AI review on your own repository."
 ---
 <kbd>Last updated: November 2026</kbd>
 
-Install GitLens, then try its core features on your own repository: the Commit Graph, code history in the editor, pull request reviews, AI review and commits, sharing with your team, and links to your issues. Each step shows where to find a feature and what to try first.
+Install GitLens, then try its core features on your own repository: the Commit Graph, code history in the editor, pull request reviews, AI review and commits, sharing with your team, and links to your issues.
 
 For an overview of what GitLens is and what each feature does, see the [GitLens Documentation](/gitlens/gitlens-docs-home/).
 
@@ -21,7 +46,7 @@ You need:
 - Visual Studio Code, or a VS Code-based IDE such as Cursor, Windsurf, Trae, or Kiro
 - A Git repository open in the editor
 
-Features marked `PRO` in this guide require a GitLens Pro plan or a free 14-day Pro trial. The Commit Graph and Worktrees are free on public and local repositories, and inline blame, hovers, and Git CodeLens are free everywhere. [GitLens Community vs. GitLens Pro](/gitlens/gitlens-community-vs-gitlens-pro/) compares the plans.
+Features marked `PRO` require a GitLens Pro plan or a free 14-day Pro trial. The Commit Graph and Worktrees are free on public and local repositories, and inline blame, hovers, and Git CodeLens are free everywhere. [GitLens Community vs. GitLens Pro](/gitlens/gitlens-community-vs-gitlens-pro/) compares the plans.
 
 ***
 
@@ -120,7 +145,7 @@ Inline blame, hovers, and Git CodeLens are on by default and free for all reposi
 
 To turn these annotations off, run **GitLens: Toggle Line Blame** or **GitLens: Toggle Git CodeLens** (**Ctrl + Shift + G**, then **Shift + B**; on macOS, **⌘ + ⌥ + G**, then **Shift + B**).
 
-See [Current Line Blame](/gitlens/gitlens-features/#current-line-blame), [Hovers](/gitlens/gitlens-features/#hovers), and [GitLens Inspect](/gitlens/side-bar/#gitlens-inspect) for customization options, and [GitLens Visual File History](/gitlens/gl-visual-file-history/) for a timeline of how a file changed.
+See [Current Line Blame](/gitlens/gl-features-blame-and-annotations/#current-line-blame), [Hovers](/gitlens/gl-features-blame-and-annotations/#hovers), and [GitLens Inspect](/gitlens/side-bar/#gitlens-inspect) for customization options, and [GitLens Visual File History](/gitlens/gl-visual-file-history/) for a timeline of how a file changed.
 
 ***
 
@@ -136,9 +161,7 @@ See [Current Line Blame](/gitlens/gitlens-features/#current-line-blame), [Hovers
 
 ### Open Launchpad `PRO`
 
-<div class='callout callout--warning'>
-    <p>This feature is only available for Pro subscription tiers or higher and requires a connected integration. See <a href="/gitlens/gl-launchpad/#availability">Launchpad availability</a> for supported Git hosts.</p>
-</div>
+> **Warning:** This feature is only available for Pro subscription tiers or higher and requires a connected integration. See [Launchpad availability](/gitlens/gl-launchpad/#availability) for supported Git hosts.
 
 Launchpad lists the pull requests you are involved in, grouped by what needs to happen next.
 
@@ -148,15 +171,13 @@ Launchpad lists the pull requests you are involved in, grouped by what needs to 
 
 [Open the Launchpad in GitLens](vscode://eamodio.gitlens/link/command/launchpad)
 
-To start a guided review instead, run **GitLens: Start Review**. It walks you through selecting a pull request, choosing whether to check out its branch or create a worktree, and optionally opening an AI chat with a review prompt. See [Start Review](/gitlens/gitlens-features/#start-review-pro).
+To start a guided review instead, run **GitLens: Start Review**. It walks you through selecting a pull request, choosing whether to check out its branch or create a worktree, and optionally opening an AI chat with a review prompt. See [Start Review](/gitlens/gl-features-pull-requests-and-collaboration/#start-review-pro).
 
 The [Launchpad](/gitlens/gl-launchpad/) page covers pinning, snoozing, and every status group.
 
 ### Open the Worktrees View
 
-<div class='callout callout--warning'>
-    <p>The Community plan supports only public and local repositories.</p>
-</div>
+> **Warning:** The Community plan supports only public and local repositories.
 
 Worktrees let you check out several branches at once, so you can review a pull request without stashing or committing the work in progress on your current branch. When you open a pull request in a worktree from Launchpad, GitLens creates the worktree for you. Each worktree then gets its own **Working Changes** row in the Commit Graph.
 
@@ -191,13 +212,13 @@ See [Review Changes in the Commit Graph](/gitlens/gl-review-changes/) for the fu
 
 [Open the Commit Graph in Compose mode](vscode://eamodio.gitlens/link/command/graph?mode=compose)
 
-See [Commit Composer](/gitlens/gitlens-features/#commit-composer-view-pro) for other ways to open it, and [GitKraken AI Features in GitLens](/gitlens/gl-gk-ai/) for AI commit messages, AI rebase, and other AI features.
+See [Commit Composer](/gitlens/gl-features-ai-and-agents/#commit-composer-view-pro) for other ways to open it, and [GitKraken AI Features in GitLens](/gitlens/gl-gk-ai/) for AI commit messages, AI rebase, and other AI features.
 
 ### Track Coding Agent Sessions `PRO`
 
 If you use a supported coding agent such as Claude Code, install its hooks so GitLens can show the agent's sessions in the Commit Graph. Select the integration prompt in the Commit Graph header, or run **GitLens: Install GitKraken Hooks for All AI Agents** from the Command Palette. Sessions then appear with their status in the Commit Graph and in the **Agent Sessions** panel.
 
-See [AI Agents in GitLens](/gitlens/gl-agents/) for setup and the [list of supported agents](/gitlens/gitlens-features/#supported-agents).
+See [AI Agents in GitLens](/gitlens/gl-agents/) for setup and the [list of supported agents](/gitlens/gl-features-ai-and-agents/#supported-agents).
 
 ***
 
@@ -215,9 +236,7 @@ You can share changes without pushing a branch, and apply the edits reviewers su
 
 ### Share a Cloud Patch `PRO`
 
-<div class='callout callout--warning'>
-    <p>This feature is only available for Pro subscription tiers or higher.</p>
-</div>
+> **Warning:** This feature is only available for Pro subscription tiers or higher.
 
 1. Make and save changes to any file.
 2. Open the Command Palette and run **GitLens: Share as Cloud Patch...**. You can also choose **Share as Cloud Patch** from the **Share** submenu on working changes, commits, stashes, and comparisons in GitLens views.
@@ -229,9 +248,7 @@ See [GitLens Cloud Patches](/gitlens/gl-cloud-patches/) to apply and manage patc
 
 ### Review Code Suggestions on a Pull Request `PRO`
 
-<div class='callout callout--warning'>
-    <p>This feature is only available for Pro subscription tiers or higher and is supported only for repositories on GitHub.com.</p>
-</div>
+> **Warning:** This feature is only available for Pro subscription tiers or higher and is supported only for repositories on GitHub.com.
 
 Reviewers create Code Suggestions in GitKraken Desktop. To review them in GitLens:
 
@@ -262,7 +279,7 @@ For trackers without an integration, such as Zendesk or an internal tool, add a 
 ]
 ```
 
-See [Autolinks](/gitlens/gitlens-features/#autolinks) for all options.
+See [Autolinks](/gitlens/gl-features-integrations-and-links/#autolinks) for all options.
 
 ***
 

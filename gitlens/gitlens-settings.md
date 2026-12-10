@@ -1,9 +1,34 @@
 ---
 title: GitLens Settings Overview
 description: Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json.
+post_date: "2022-04-22 18:42:31"
+post_excerpt: "Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json."
+product: GitLens
+feature: Settings
+content_type: reference
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: [github, gitlab, bitbucket, azure-devops, jira, jira-data-center, linear, trello, claude-code, codex, copilot-cli, opencode]
+hosted_variant: both
+status: GA
+last_verified: 2026-11
+llms_include: true
+tags: [settings, settings-editor, settings-json, views, blame, commit-graph, ai, keyboard-shortcuts]
 taxonomy:
     category: gitlens
 last_updated: 2026-11
+custom_fields:
+    nav_category: "gl-start-here"
+    nav_label: "GitLens Settings Overview"
+    nav_order: 60
+    nav_parent: "gl-start-here"
+    page_type: "content"
+    card_icon: "settings"
+    card_color: "purple"
+    card_description: "Learn how to access and customize GitLens settings in Visual Studio Code"
+    rank_math_description: "Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json."
 ---
 <kbd>Last updated: November 2026</kbd>
 

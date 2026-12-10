@@ -1,16 +1,39 @@
 ---
 title: GitLens Release Notes — Older Versions
 description: GitLens Release Notes for Version 16.x and earlier
+post_date: "2022-08-25 21:05:55"
+post_excerpt: "GitLens Release Notes for Version 16.x and earlier"
+product: GitLens
+feature: Release Notes
+content_type: release-notes
+audience: all
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [generic]
+integrations: []
+hosted_variant: both
+status: GA
+last_verified: 2026-05
+llms_include: true
+tags: [release-notes, changelog, v16, older-versions]
 taxonomy:
   category: gitlens
 last_updated: 2026-05
+custom_fields:
+    nav_category: "gitlens-release-notes-current"
+    nav_label: "v16.x and older"
+    nav_order: 40
+    nav_parent: "gitlens-release-notes-current"
+    page_type: "content"
+    layout: "release-notes"
+    rank_math_description: "GitLens Release Notes for Version 16.x and earlier"
 ---
 
 <kbd>Last updated: May 2026</kbd>
 
 Release notes for older GitLens versions (v16.x and earlier).
 
-[Current Release Notes (v19.x)](/gitlens/gitlens-release-notes-current) | [Version 18.x Release Notes](/gitlens/GL-Release-v18-x) | [Version 17.x Release Notes](/gitlens/GL-Release-v17-x)
+[Current Release Notes (v19.x)](/gitlens/gitlens-release-notes-current/) | [Version 18.x Release Notes](/gitlens/gl-release-v18-x/) | [Version 17.x Release Notes](/gitlens/gl-release-v17-x/)
 
 ---
 
@@ -86,7 +109,7 @@ GitLens Pro now supports integration with self-hosted GitHub Enterprise and GitL
 
 - Issues and pull/merge requests from GitHub Enterprise and GitLab Self-Managed will now appear in the GitLens [Home View](https://help.gitkraken.com/gitlens/home-view/) when linked to branches.
 - The [Start Work](https://help.gitkraken.com/gitlens/home-view/#starting-work-on-an-issue) flow now allows users to create branches and worktrees from issues in GitHub Enterprise and GitLab Self-Managed.
-- [Launchpad](https://help.gitkraken.com/gitlens/gitlens-features/#launchpad-pro) now supports searching for specific pull/merge requests in GitHub Enterprise and GitLab Self-Managed integrations.
+- [Launchpad](https://help.gitkraken.com/gitlens/gl-features-pull-requests-and-collaboration/#launchpad-pro) now supports searching for specific pull/merge requests in GitHub Enterprise and GitLab Self-Managed integrations.
 
 ### Home View Enhancements
 
@@ -114,11 +137,11 @@ GitLab and GitLab Self-Managed users can now search for specific merge requests 
 
 ### Improved Visual File History
 
-The [Visual File History](https://help.gitkraken.com/gitlens/gitlens-features/#visual-file-history-pro) has been completely rebuilt for a better more polished experience, with more consistent bubble sizing and easier to read hovers. We've also added new zoom in and out buttons and mouse wheel support. When you are zoomed in, drag to scrub (scroll) through the history.
+The [Visual File History](https://help.gitkraken.com/gitlens/gl-features-commit-graph-and-history/#visual-history) has been completely rebuilt for a better more polished experience, with more consistent bubble sizing and easier to read hovers. We've also added new zoom in and out buttons and mouse wheel support. When you are zoomed in, drag to scrub (scroll) through the history.
 
 ### New Visual Folder History
 
-[Visual File History](https://help.gitkraken.com/gitlens/gitlens-features/#visual-file-history-pro) now supports interactive visualizations of an entire folder's change history, allowing you to track how a group of files has evolved over time. From the visualization, you can identify changes made by specific authors and jump directly to commits to inspect changes in detail. Access the Visual Folder History from the _Folder History_ > _Open Visual Folder History_ on folders in the _Explorer_, _Source Control_, and in GitLens views.
+[Visual File History](https://help.gitkraken.com/gitlens/gl-features-commit-graph-and-history/#visual-history) now supports interactive visualizations of an entire folder's change history, allowing you to track how a group of files has evolved over time. From the visualization, you can identify changes made by specific authors and jump directly to commits to inspect changes in detail. Access the Visual Folder History from the _Folder History_ > _Open Visual Folder History_ on folders in the _Explorer_, _Source Control_, and in GitLens views.
 
 <img src="/wp-content/uploads/visual-folder-history.png" class="help-center-img img-bordered">
 

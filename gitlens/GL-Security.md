@@ -1,10 +1,32 @@
 ---
 title: GitLens Security Information
-description: Learn how GitLens secures your data, including collection, transfer, storage, and SOC 2 certification.
+description: "See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report."
+post_date: "2023-11-07 15:55:05"
+post_excerpt: "See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report."
+product: GitLens
+feature: Security
+content_type: security
+audience: developer
+plan_required: [all]
+os_support: [Windows, macOS, Linux]
+git_hosts: [n/a]
+integrations: []
+hosted_variant: cloud
+status: GA
+last_verified: 2025-08
+llms_include: true
+tags: [security, data-collection, encryption, storage, soc-2]
 taxonomy:
     category: gitlens
 last_updated: 2025-08
 
+custom_fields:
+    nav_category: "gl-security"
+    nav_label: "Security"
+    nav_order: 100
+    nav_parent: ""
+    page_type: "content"
+    rank_math_description: "See what data GitLens collects, how it is encrypted and where it is stored, and how Business and Enterprise customers request the SOC 2 report."
 ---
 
 <kbd>Last updated: August 2025</kbd>
@@ -29,6 +51,4 @@ If you would like to request a copy of our SOC 2 report, please visit our [Trust
 
 Please note: an MNDA must be signed before we can provide a copy of the report.
 
-<div class='callout callout--info'>
-  <p><strong>Note:</strong> SOC 2 reports are only available for <strong>Business</strong> and <strong>Enterprise</strong> customers.</p>
-</div>
+> **Note:** SOC 2 reports are only available for **Business** and **Enterprise** customers.
