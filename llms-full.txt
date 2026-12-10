@@ -2,7 +2,7 @@
 
 > GitLens documentation — the #1 Git extension for Visual Studio Code. Supercharge your Git workflows with blame, code history, commit graphs, and more.
 
-Generated: 2026-12-04
+Generated: 2026-12-10
 
 ---
 
