@@ -9,7 +9,7 @@
       "docsRepos": {
         "gk-cli-docs": {
           "pagesDir": "cli",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": null
         }
       },
@@ -24,7 +24,7 @@
       "docsRepos": {
         "gitkraken-desktop-docs": {
           "pagesDir": "gitkraken-desktop",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": "gitkraken-desktop/current.md"
         }
       },
@@ -39,7 +39,7 @@
       "docsRepos": {
         "git-integration-for-jira-cloud-docs": {
           "pagesDir": "git-integration-for-jira-cloud",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": null
         }
       },
@@ -54,7 +54,7 @@
       "docsRepos": {
         "git-integration-for-jira-self-managed-docs": {
           "pagesDir": "git-integration-for-jira-self-managed",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": null
         }
       },
@@ -69,7 +69,7 @@
       "docsRepos": {
         "gitlens-docs": {
           "pagesDir": "gitlens",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": null
         }
       },
@@ -84,7 +84,7 @@
       "docsRepos": {
         "gk-dev-docs": {
           "pagesDir": "gk-dev",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": null
         }
       },
@@ -99,7 +99,7 @@
       "docsRepos": {
         "gk-insights-docs": {
           "pagesDir": "gk-insights",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": null
         }
       },
@@ -114,7 +114,7 @@
       "docsRepos": {
         "kepler-docs": {
           "pagesDir": "kepler",
-          "indexFiles": "generator: python scripts/build-llms.py",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": "kepler/release-notes-current.md"
         }
       },
@@ -169,8 +169,8 @@
       "stableTagPattern": null,
       "docsRepos": {
         "MCP-Docs": {
-          "pagesDir": "mcp",
-          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml",
+          "pagesDir": "MCP",
+          "indexFiles": "llms.txt, llms-full.txt, sitemap.xml (GK-WP-HC-Design repos/build_index_files.py)",
           "releaseNotesPage": null
         }
       },

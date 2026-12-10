@@ -2,7 +2,8 @@
 
 The source is `redesign-expansion/FRONTMATTER-SCHEMA.md` in GK-WP-HC-Design.
 `scripts/schema.json` is generated from it, and `check_pages.py` enforces it:
-**a metadata error fails CI** (exit 1, decided 2026-11-09). This help
+**a metadata error is an ERROR** (exit 1, decided 2026-11-09), which the docs
+audit's gate and `gkdocs check` refuse. This help
 center's Conditional fields, constants and plan names are in
 `product/config.json` → `metadata` and summarised in `product/PRODUCT.md`.
 

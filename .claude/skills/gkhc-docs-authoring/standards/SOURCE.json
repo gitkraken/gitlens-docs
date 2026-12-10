@@ -1,17 +1,17 @@
 {
   "_comment": "Written by GK-WP-HC-Design skills/standards_sync.py pull. The standards in this folder are copies of gk-docs-automation at this commit; edit them there.",
   "source": "https://github.com/Roberto-Vizcarra/gk-docs-automation.git",
-  "ref": "quality/prose-claim-gate",
-  "commit": "bc1545f3bc394ce46577a2cd5cfdf0bdd0f67529",
+  "ref": "origin/main",
+  "commit": "3c667a2b86f3663f0e0b89afe86544773437baf5",
   "files": {
-    "EDITORIAL-PASS.md": "8620bdcf07da3d34910596dabe69f9b98feb5678b7ab18dbab54aa4748c360c4",
+    "EDITORIAL-PASS.md": "1b8623e582ce3f215f9112350cfba3a93ade8c1e9083021d2de9fe10cbefddba",
     "IMAGE-STANDARDS.md": "37f34c2686ceab843891848d10b1ba3c52a07b173978fb8af4737ee49e4882da",
-    "PAGE-RULES.md": "6f9d6b36d417cd62c234ece1c23e44e894fc2a72677b385a1bee1c492c4c6e4f",
+    "PAGE-RULES.md": "11de1e9634362a57de3d044af32913db62302463c101131e0e5342c2323428d4",
     "WRITING-STANDARDS.md": "26fd70dfbc8208a0ccce59b930138310e5cc3aafea2535364f54f807cbeed4a0",
     "conformance.json": "ed6168d746aff2aefeebc81a86d66bf5bca03f1def3c7311bd268f5b6215d21d",
     "polish-policy.json": "b8cdb6dbcd26652040abd9b124cb3164ac7a61c2631f19e51917a1df22e93a6b",
-    "products.json": "472c3555b3d4822b4679173c6c2eb9a3817bd4f2f00e2b31d007b954b6dd526f",
-    "products/insights.md": "dbb9c39eb3bc172ada79c4897f1767a320f28777ffd76f1172fac3b2e2e0665a",
+    "products.json": "22981c6cd5c2155b2355c052dd1b403a6bc6aacd85952fe5808d66dc583c3102",
+    "products/insights.md": "a1afab98fc50c12d915077aa9a1d1b7e927cd164b42cc6298ef29c9e6f7f45f4",
     "products/kepler.md": "3f511919d466e30ce6118fad5908b0441f1787d57ac150a5e71f4113f0e3daf4",
     "repo-products.json": "d90c92d0849c2a843376db31d40a1bc1ff50c73644fdbb65e5e101bf53f0c866"
   }

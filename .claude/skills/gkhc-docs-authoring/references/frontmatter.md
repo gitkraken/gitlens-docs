@@ -79,8 +79,9 @@ switch"):
   name: `GL-Commit-Graph.md` is the post `gl-commit-graph`. Every reference
   to a page (`nav_parent`, `nav_also`, `anchor_map`, links) uses the lowercase
   slug; the plugin matches `nav_parent` exactly.
-- **Branches.** Redesign work goes on a work branch off `expo`, merged into
-  `expo`; never commit redesign work to `main`.
+- **Branches.** Work goes on a branch off `main`, merged into `main` by PR
+  (Git It Write publishes `main`). The redesign's `expo` branches merged into
+  `main` at the cutover (2026-12).
 
 ## The `custom_fields` the plugin reads
 

@@ -38,7 +38,7 @@ Standard library only.
 
 Slugs are the file names as WordPress stores them: sanitize_title() of the
 file stem (lowercase). Exit status 0 when clean, 1 if any ERROR was reported
-(fails CI), 2 on a usage or config problem. WARN lines are judgement calls;
+(the docs audit's gate and `gkdocs check` refuse it), 2 on a usage or config problem. WARN lines are judgement calls;
 INFO lines are notes.
 """
 import json

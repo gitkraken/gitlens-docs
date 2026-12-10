@@ -88,7 +88,7 @@ help-center documentation for the product's audience.
 ## Humanizer, last (added 2026-11-17)
 
 After the style edits, run gitkraken-marketing-os's `ai-copy-humanizer` skill on the text the audit
-changed (`git diff origin/main -- <page>` in the docs repo; for Insights, `origin/expo`), on a fresh
+changed (`git diff origin/main -- <page>` in the docs repo), on a fresh
 checkout of that repo (`git pull` it first; on 2026-11-30 the local one was 31 commits behind):
 
 - Read the skill (`.agents/skills/ai-copy-humanizer/SKILL.md`) and its checklist

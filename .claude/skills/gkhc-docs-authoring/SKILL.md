@@ -1,6 +1,6 @@
 ---
 name: gkhc-docs-authoring
-description: Write, add, move, split, archive or edit pages of a GitKraken help center (help.gitkraken.com, rendered by the GK-WP-HC-Plugin WordPress plugin through Git It Write) so they render and navigate correctly. Covers the front matter metadata schema (checked in CI), the custom_fields that build the nav, breadcrumbs, card landing pages, home page and search; page types; the Markdown patterns the plugin turns into components; the callout standard; Git It Write's rules for renames, archives, slugs and clearing fields; the house writing, page and image standards (standards/, synced from gk-docs-automation: alt text, serial commas, no pseudo-headings, numerals, scope, claims checked at the latest release tag, image naming and privacy); and the check_pages.py lint (structure plus the same prose and image rules as gkdocs lint), the editorial pass and preview to run before committing. This help center's own facts are in product/ (PRODUCT.md, config.json). Use for any content change in a help center docs repo. For changes to the plugin's PHP, CSS or JS, use the gkhc-plugin-design skill in GK-WP-HC-Design instead.
+description: Write, add, move, split, archive or edit pages of a GitKraken help center (help.gitkraken.com, rendered by the GK-WP-HC-Plugin WordPress plugin through Git It Write) so they render and navigate correctly. Covers the front matter metadata schema (checked by check_pages.py), the custom_fields that build the nav, breadcrumbs, card landing pages, home page and search; page types; the Markdown patterns the plugin turns into components; the callout standard; Git It Write's rules for renames, archives, slugs and clearing fields; the house writing, page and image standards (standards/, synced from gk-docs-automation: alt text, serial commas, no pseudo-headings, numerals, scope, claims checked at the latest release tag, image naming and privacy); and the check_pages.py lint (structure plus the same prose and image rules as gkdocs lint), the editorial pass and preview to run before committing. This help center's own facts are in product/ (PRODUCT.md, config.json). Use for any content change in a help center docs repo. For changes to the plugin's PHP, CSS or JS, use the gkhc-plugin-design skill in GK-WP-HC-Design instead.
 ---
 
 # Authoring help center pages
@@ -10,7 +10,7 @@ write layout HTML. There are three levers:
 
 1. **Metadata** (top-level front matter): product, feature, content type,
    audience, plans, status and so on. Not stored in WordPress; read by
-   `llms.txt`, the docs audit and agents. **Checked in CI**:
+   `llms.txt`, the docs audit and agents. **Checked by `check_pages.py`**:
    [references/metadata.md](references/metadata.md).
 2. **`custom_fields`** become WordPress post meta. The plugin builds the left
    nav, breadcrumbs, landing-page card grids, the home page and the search
@@ -70,8 +70,9 @@ ones its audits enforce. Read them before you write. Do not edit them here
   don't rewrite text you were only asked to move.
 - Look at two or three sibling pages in the same nav section. Copy their
   front matter style and structure, not this skill's examples.
-- **Branch from `expo`** for redesign work, and merge back into `expo`. Never
-  commit redesign work to `main`.
+- **Branch from `main`**, and open the PR into `main`: Git It Write publishes
+  `main` to help.gitkraken.com. (The redesign's `expo` branches merged into
+  `main` at the cutover, 2026-12.)
 
 ## Workflow
 
@@ -100,7 +101,8 @@ ones its audits enforce. Read them before you write. Do not edit them here
    the house standards (`scripts/prose_rules.py`: the same rules and
    severities as gk-docs-automation's `gkdocs lint`) on every page your
    branch changed; name files to check those. It also stops a published
-   image from being overwritten. **Fix every `ERROR`: CI fails on them.**
+   image from being overwritten. **Fix every `ERROR`: the docs audit
+   (`run --apply`, `aeo --apply`) and `gkdocs check` refuse a page with one.**
    Read each `WARN` and either fix it or know why it's fine; the serial-comma
    warning (H-30) is a heuristic, so check each one. To resolve `nav_parent`
    keys that are nav-file groups it needs a GK-WP-HC-Design checkout beside
@@ -126,7 +128,7 @@ ones its audits enforce. Read them before you write. Do not edit them here
    and exits non-zero on a broken internal link or a missing image. Open the
    page you changed and check its nav position, breadcrumb, card,
    components and TOC.
-9. **Commit** on your branch and open a PR into `expo`. Tell the user about
+9. **Commit** on your branch and open a PR into `main`. Tell the user about
    any WordPress-side cleanup the change needs (next section).
 
 ## Git It Write: rules that follow from how it publishes

@@ -43,9 +43,12 @@ disclose the same content (expo only dropped an internal ticket id).
   are written into the prompt and shown in the UI only behind
   `gkDotDevAiAdoptionEffortRubric` (gated). The pages give the five scores
   with hand-written anchors (owner-approved in the PR #28 review, 2026-12-07).
-- Inputs beyond what the Data Collection page lists (it is authoritative on
-  what Insights collects, stores and sends; e.g. the Effort classifier's
-  inputs are the four it names, not the category).
+- Collected data beyond what the Data Collection page lists (it is
+  authoritative on what Insights collects, stores and sends). A value Insights
+  derives and already shows every customer may be named as an input (owner,
+  2026-12-09, PR #28 second review: the Effort classifier's inputs are the
+  four collected ones plus the work-type category, which the product shows on
+  every PR).
 - Anything a Customer Docs Drive guide or a sales document publishes that the
   product does not show every customer. Those documents never widen this line
   (owner, 2026-12-08).
