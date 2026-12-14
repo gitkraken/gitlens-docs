@@ -18,7 +18,7 @@ llms_include: true
 tags: [release-notes, changelog, v19, whats-new]
 taxonomy:
   category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gitlens-release-notes-current"
     nav_label: "Release Notes"
@@ -30,7 +30,7 @@ custom_fields:
     rank_math_description: "GitLens Release Notes"
 ---
 
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Find out what's new, what's fixed, or just take a trip down memory lane remembering those bugs of yesterday.
 
@@ -40,6 +40,183 @@ Check out our [Changelog](https://github.com/gitkraken/vscode-gitlens/blob/main/
 
 Features marked with `PRO` require a [trial or paid plan](https://www.gitkraken.com/gitlens/pricing) for use on privately hosted repos \
 Features marked with `PREVIEW` require a GitKraken Account, with access level based on your [plan](https://www.gitkraken.com/gitlens/pricing), e.g. Community, Pro, etc
+
+---
+
+<a id="v19-8"></a>
+
+## Version 19.8
+
+#### Tuesday, December 15, 2026
+
+GitLens 19.8 redesigns the _Commit Graph_ header around what to do next, shows which AI agent wrote each commit, and walks you through setting up remotes on Git hosts that GitLens does not recognize. It also offers to clean up branches as soon as their pull requests merge, adds right-to-left layout with a Hebrew translation, and fixes a long list of Git, _Commit Graph_, and accessibility issues.
+
+<img src="/wp-content/uploads/gl-19-8-hero.png" class="help-center-img img-bordered" alt="GitLens 19.8 highlights: a Commit Graph header that knows what's next, agent attribution in the Commit Graph, and remote setup for self-hosted Git servers.">
+
+### A Commit Graph Header That Knows What's Next
+
+The _Commit Graph_ header is redesigned so it's quicker to tell where you are and what to do next.
+
+- The repository and branch share one quiet control. Point at the repository for its details or click it to switch repositories, and click the branch to focus the graph on it.
+- The branch's icon shows whether it is ahead, behind, or diverged, with your uncommitted changes beside it.
+- One action fits the branch's state: _Pull_, _Push_, _Publish_, _Resolve Conflicts_, _Continue_, or _Fetch_ when nothing else needs doing. The other actions, the jump links, and auto-fetch are in its menu.
+- A new _Layout_ button shows or hides the side bar, minimap, and details panel, sets where the details panel docks, and saves your default layout.
+- In narrow views, such as the side bar, the actions shorten first and the branch name last, so you can still tell which branch you're on.
+- The _Start New_ menu moves into the _Launchpad_ popover.
+
+### Agent-Aware Commit History
+
+GitLens now recognizes commits that an AI agent wrote or helped write, from the commit's author, committer, and `Co-authored-by` trailers. It knows 15 agents, including Claude, Codex, Copilot, and Cursor. The _Commit Graph_ shows the agent's icon before the author, and _Inspect_ and the graph's details show it as a chip, with more in the author's hover. To hide the icons in the graph, turn off `gitlens.graph.showAgentAttribution`.
+
+Agents also leave less clutter behind. VS Code agent checkpoint commits (`refs/agents/*`) and Git maintenance prefetch commits (`refs/prefetch/*`) are now hidden from the _Commit Graph_, _Search & Compare_, and _Search Commits_. GitLens never hides a commit that's on a branch, remote, tag, or stash, and the new _Hidden Refs_ section in GitLens settings lets you turn the built-in patterns off or add your own.
+
+### Set Up Remotes on Self-Hosted Git Servers
+
+When GitLens does not recognize a remote's host, _Open on Remote_, _Copy Remote URL_, and _Create Pull Request on Remote_ now ask what runs there: GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea or Forgejo, Azure DevOps Server, or Gerrit. GitLens saves a verified `gitlens.remotes` rule, confirms it with a sample link, and then finishes what you started. You can undo or edit the rule, or connect the host's integration for pull requests.
+
+The _Commit Graph_ welcome and _Repository Health_ point out remotes that need setting up, and _Set Up Remote Provider..._ is in the Command Palette. For a host with no web interface, choose _This Host Has No Web Interface_ and GitLens stops asking.
+
+### Clean Up After a Pull Request Merges
+
+Versions 19.6 and 19.7 taught GitLens to recognize branches whose work has landed. In 19.8, cleanup follows the merge itself.
+
+- After you merge a pull request from _Launchpad_ or the _Commit Graph_, GitLens offers to delete its local branch or worktree when the merge carried all of the branch's work. After _Merge Stack_, one offer covers the whole stack.
+- A merged pull request's details in the _Commit Graph_ offer _Delete Branch_ or _Delete Worktree_. The views show a landed branch as landed, such as _Merged via Pull Request #N_, with _Delete_ in place of _Publish Branch_.
+- _Prune Branches_ also finds branches whose pull request merged while their remote branch was kept, and shows why it offers each branch.
+- The _Commit Graph_ header, _Working Changes_, and _Overview_ stop offering to push or publish a branch whose pull request already merged, and the views stop offering those actions inline.
+
+### Also New
+
+- **Start Work on an Issue** from _Launchpad_: choose one of your issues and create a branch or worktree for it.
+- **Right-to-left layout and Hebrew**: GitLens webviews mirror for right-to-left display languages, starting with a new Hebrew translation. Thanks to Y-Ploni ([@Y-PLONI](https://github.com/Y-PLONI)) for the translation.
+- **Review Changes panes**: a branch review in the _Commit Graph_ shows commits, files, and findings as collapsible panes, so you can change the scope without losing your findings.
+- **Commit summaries only**: set `gitlens.graph.showCommitMessageBody` to `false` to show only the first line of each commit message in the _Commit Graph_.
+
+### Everyday Improvements
+
+- GitLens now explains when Git cannot be found or used, instead of silently losing blame, history, and repositories. On macOS, it says when the Xcode license agreement has not been accepted.
+- Staging no longer fails silently when another Git process, such as an AI agent, holds the index lock. GitLens waits longer, then offers _Retry_.
+- _Revert Commit..._ works on merge commits, _Force Create Tag_ works on an existing tag, and _Add Remote_ accepts local folders.
+- SSH remotes written as `host:path`, such as SSH host aliases, get the same remote features as `git@host:path`.
+- _Search & Compare_ comparisons follow `HEAD` and branches as they move.
+- The _Commit Graph_ does less work when it opens, refreshes, and scrolls, and GitLens webviews load less code now that their tooltips, popovers, and dropdowns use lighter built-in controls.
+- GitLens no longer misses changes to tracked files that match a `.gitignore` rule.
+- On macOS, GitLens stops repeatedly showing a _"claude" Not Opened_ dialog: it runs `claude` only when you have Claude Code sessions to check, and stops after it fails to answer twice.
+- _Install Kepler_ recovers from dropped downloads, says when the disk is full, and works without `xdg-mime` on Linux and without PowerShell on the `PATH` on Windows.
+
+---
+
+### Added
+
+- Adds agent attribution &mdash; see which AI agent authored or assisted with each commit, recognized from the commit's author, committer and `Co-authored-by` trailers
+  - Shows the agent's icon before the author in the _Commit Graph_ (hide it with `gitlens.graph.showAgentAttribution`)
+  - Shows the agent as a chip ahead of the commit's autolinks in _Inspect_ and the _Commit Graph_'s details, with details in the author's hover
+  - Recognizes Claude, Codex, Copilot, Cursor, Augment, Antigravity, OpenCode, Jules, Devin, Kiro, Trae, Windsurf, Aider, Amp and Ona
+- Adds hidden refs &mdash; VS Code agent checkpoint commits (`refs/agents/*`) and Git maintenance prefetch commits (`refs/prefetch/*`) no longer clutter the _Commit Graph_, _Search & Compare_ and _Search Commits_ ([#5929](https://github.com/gitkraken/vscode-gitlens/issues/5929))
+  - Never hides a commit that's on a branch, remote, tag or stash
+  - Explains why when you jump to a hidden commit, and offers to open it in _Commit Details_ or show the hidden commits
+  - Adds a _Hidden Refs_ section to GitLens settings to turn the built-in patterns on or off and add your own, with validation
+  - Adds a `gitlens.hiddenRefPatterns` setting &mdash; set a pattern to `false` to show its refs again
+- Adds remote setup for hosts GitLens doesn't recognize &mdash; _Open on Remote_, _Copy Remote URL_ and _Create Pull Request on Remote_ now ask what runs on the host, save a verified `gitlens.remotes` rule, and then finish what you started ([#6230](https://github.com/gitkraken/vscode-gitlens/issues/6230))
+  - Supports GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea or Forgejo, Azure DevOps Server and Gerrit
+  - Confirms with a sample link and offers _Undo_, _Edit Rule_ and connecting the host's integration for pull requests
+  - Adds _Set Up Remote Provider..._ to the Command Palette, and a _This Host Has No Web Interface_ choice that stops GitLens asking about a host until you ask again from there
+  - Explains hosts that look like SSH aliases and offers the _Custom Remotes_ settings, with a way back to the host list
+  - Points out unrecognized remotes in the _Commit Graph_ &mdash; a step in its welcome, and a marker on the header's repository icon whose card offers _Set Up Remote..._ and _No Web Interface_
+  - Adds a _Setup_ group to _Repository Health_ that lists each unrecognized remote with _Set Up Remote..._
+- Adds cleanup after a pull request merges &mdash; GitLens now recognizes when a branch's work has landed, offers to delete what's left behind, and stops offering to push it ([#6336](https://github.com/gitkraken/vscode-gitlens/issues/6336))
+  - Offers to delete the local branch or worktree after you merge its pull request from _Launchpad_ or the _Commit Graph_, when the merge carried all of the branch's work (turn it off with `gitlens.advanced.messages`) ([#6336](https://github.com/gitkraken/vscode-gitlens/issues/6336))
+  - Offers one cleanup for a whole stack after _Merge Stack_, covering each layer whose local branch is still at its pull request's head and the lower layers merged along with it ([#6405](https://github.com/gitkraken/vscode-gitlens/issues/6405))
+  - Adds _Delete Branch_ or _Delete Worktree_ to a merged pull request's details in the _Commit Graph_ when its local branch's work has landed ([#6403](https://github.com/gitkraken/vscode-gitlens/issues/6403))
+  - Shows a landed branch's _Missing upstream branch_ row in the views as landed &mdash; e.g. _Merged via Pull Request #N_ &mdash; with _Delete_ and _Switch_ actions instead of an inline _Publish Branch_, and adds _Delete_ to a merged pull request's row ([#6336](https://github.com/gitkraken/vscode-gitlens/issues/6336))
+  - Improves _Prune Branches_ to also find branches whose pull request merged while their remote branch was kept, and to show why each branch is offered &mdash; nothing is pre-selected, _Select Merged Branches_ selects the ones proven merged, and branches with a missing upstream that aren't known to be merged are never forced ([#6404](https://github.com/gitkraken/vscode-gitlens/issues/6404))
+- Adds _Start Work on an Issue_ to _Launchpad_ and to the _Launchpad_ view's title bar &mdash; choose one of your issues and create a branch or worktree for it; in _Launchpad_ it's selected by default when you have no pull requests, and _Back_ returns to your pull requests
+- Adds right-to-left layout support to the GitLens webviews &mdash; the _Commit Graph_, _Inspect_, _Settings_, _Welcome_, _Visual File History_, _Interactive Rebase_ and the other webviews mirror when VS Code's display language is a right-to-left language GitLens is translated into ([#5920](https://github.com/gitkraken/vscode-gitlens/issues/5920))
+  - Keeps the _Commit Graph_'s rows, the _Visual File History_ chart and code left-to-right
+  - Shows commit messages, branch names, file paths and other text you wrote in its own direction, in every display language
+- Adds a Hebrew translation, the first right-to-left language GitLens is translated into &mdash; install VS Code's Hebrew language pack and GitLens follows, with its webviews mirrored ([#6655](https://github.com/gitkraken/vscode-gitlens/issues/6655)) &mdash; thanks to [PR #5848](https://github.com/gitkraken/vscode-gitlens/pull/5848) by Y-Ploni ([@Y-PLONI](https://github.com/Y-PLONI))
+- Adds a `gitlens.graph.showCommitMessageBody` setting to show only the first line of each commit message in the _Commit Graph_ ([#2621](https://github.com/gitkraken/vscode-gitlens/issues/2621))
+
+### Changed
+
+- Redesigns the _Commit Graph_ header so it's quicker to tell where you are and what to do next ([#6228](https://github.com/gitkraken/vscode-gitlens/issues/6228))
+  - Groups the repository and branch into one quiet control that shows its outline only on hover or focus &mdash; point at the repository for its details, or click it to switch repositories
+  - Shows whether the branch is ahead, behind or diverged on its icon, with the uncommitted changes beside it, and a provider that isn't connected as a badge on its icon
+  - Focuses the graph on the branch when you click it &mdash; hover or focus it for its full name, status and actions, including _Switch Branch..._
+  - Replaces the git actions with one action that fits the branch's state &mdash; _Pull_, _Push_, _Publish_, _Resolve Conflicts_, _Continue_, or _Fetch_ when nothing else needs doing &mdash; with the rest, the jump links and auto-fetch in its menu; _Fetch_, and _Force Push_ when the branch has diverged, stay beside it while there's room
+  - Adds a _Layout_ button that shows or hides the side bar, minimap and details panel, sets where the details panel docks, and saves, applies or resets the default layout
+  - Makes room for the branch name in narrow views, such as the side bar &mdash; the actions shorten first and the branch name last, keeping the end of a name with a path, such as `feature/…`, and shortening any other name in the middle; the separate layout buttons fold into _Layout_ so they're no longer cut off ([#3499](https://github.com/gitkraken/vscode-gitlens/issues/3499))
+  - Moves the _Start New_ menu into the _Launchpad_ popover &mdash; the _Launchpad_ button now opens that popover, and _Open Launchpad_ is in it
+- Changes the _Commit Graph_'s _Review Changes_ mode to show a branch review as three collapsible panes &mdash; commits, files and findings &mdash; so you can change the scope after a review without losing its findings
+  - Moves the _Uncommitted_, _Unpushed_ and _Branch_ scope presets into the commits pane's header, next to the branch, and shows the current scope there while the pane is collapsed
+  - Hides a finding or comment from the diff once the scope changes the file it points at or leaves it out, and brings it back when the file is as it was &mdash; the panel keeps it, marked _changed since review_ or _outside scope_
+  - Restores the previous findings as soon as you go back from a failed review, and no longer shows the viewed files count in the header
+- Replaces the third-party component library behind GitLens' tooltips, popovers, dropdowns, sliders and switches with lighter built-in controls &mdash; webviews load less code, dropdown lists follow the VS Code theme, and the _Interactive Rebase Editor_ renders large rebases faster ([#6326](https://github.com/gitkraken/vscode-gitlens/issues/6326))
+- Improves _Commit Graph_ performance &mdash; opening, refreshing and scrolling do less style and layout work, and pull request and upstream details are requested only for the branches on screen, redrawing only the rows an answer affects
+- Updates an open _Commit Graph_ tooltip in place when what it describes changes, such as a branch's ahead and behind counts after a fetch, instead of keeping the old text until you hover again ([#6573](https://github.com/gitkraken/vscode-gitlens/issues/6573))
+- Shows secondary details in _Commit Graph_ tooltips on a second line, such as a branch's ahead and behind counts under its name and modifier-click alternatives as keycaps
+- Improves the accessibility of the _Commit Graph_ overview bar &mdash; screen readers hear a pill's uncommitted, unpushed and agent states, arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> move between pills, the menu key or <kbd>Shift+F10</kbd> opens a pill's context menu, and the merge target jump says whether it can jump
+- Shows each agent's own icon for Antigravity, Augment, Cursor, Grok, Jules, Pi, Trae, Windsurf and Zed, such as on the terminal GitLens opens when you send work to one of them, instead of a generic robot
+- Shows a specific error on macOS when Git can't run because the Xcode license agreement hasn't been accepted, with the command to accept it, instead of reporting that Git couldn't be found ([#6343](https://github.com/gitkraken/vscode-gitlens/issues/6343))
+
+### Removed
+
+- Removes the hidden, unfinished `gitlens.openPatch` command, which only opened an empty _Patch_ view ([#6241](https://github.com/gitkraken/vscode-gitlens/issues/6241))
+
+### Fixed
+
+- Fixes GitLens silently failing when Git can't be found or used &mdash; blame, history and repositories disappeared without explanation; GitLens now shows the error, and setting `git.path` to a working Git restores everything without reloading the window ([#6343](https://github.com/gitkraken/vscode-gitlens/issues/6343))
+- Fixes staging and unstaging from views, _Inspect_ and the _Commit Graph_ failing silently when another Git process (such as an AI agent) holds the repository's index lock &mdash; GitLens now waits longer for the lock, then shows an error with a _Retry_ action, and the _Commit Graph_'s checkbox no longer stays flipped after a failed stage ([#6352](https://github.com/gitkraken/vscode-gitlens/issues/6352))
+- Fixes GitLens showing a cherry-pick, merge, revert or rebase as still in progress after it finished cleanly, until the repository was reopened, and a rebase paused by Git's apply backend showing as step 0 of 0
+- Fixes GitLens not noticing changes to tracked files that match a `.gitignore` rule, such as files added with `git add -f` &mdash; views and the _Commit Graph_'s working changes now update when they change ([#6466](https://github.com/gitkraken/vscode-gitlens/issues/6466))
+- Fixes GitLens using a removed repository's or worktree's Git data for a new repository later created at the same path, when the removal happened while GitLens was still looking that path up
+- Fixes the _Commit Graph_ header, _Working Changes_, branch details and _Overview_ offering _Push_, _Force Push_ or _Publish_ for a branch whose pull request was merged while its remote branch was kept, or deleted on the remote but not yet pruned locally &mdash; they now offer _Pull_ only to bring in follow-up work ([#6335](https://github.com/gitkraken/vscode-gitlens/issues/6335))
+- Fixes the _Branches_, _Commits_, _Repositories_ and _Worktrees_ views offering _Publish Branch_, _Create Pull Request_, _Recompose_ and _Push_ inline for a branch or worktree whose pull request was merged, and inline _Publish Branch_ for one whose remote branch is gone &mdash; context menus still offer them ([#6336](https://github.com/gitkraken/vscode-gitlens/issues/6336))
+- Fixes deleting a branch or worktree from the views ignoring that its pull request was merged &mdash; _Delete Branch_ and _Delete Worktree_ now explain why it's safe to delete, and deleting a worktree that isn't open in the current window no longer switches windows ([#6336](https://github.com/gitkraken/vscode-gitlens/issues/6336))
+- Fixes _Merge Stack_ and _Rebase Stack_ counting pull requests in a stack that have already merged &mdash; after lower layers merge, merging a layer from the _Commit Graph_, _Launchpad_ or a branch's card now confirms only the pull requests it will actually merge ([#6408](https://github.com/gitkraken/vscode-gitlens/issues/6408))
+- Fixes _Revert Commit..._ failing on a merge commit &mdash; GitLens now asks which parent to keep and reverts against it ([#4206](https://github.com/gitkraken/vscode-gitlens/issues/4206))
+- Fixes _Force Create Tag_ being unusable: _Create Tag_ rejected an existing tag name before the confirmation, and _Force Create Tag_ didn't pass `--force` to Git &mdash; an existing name now continues to the confirmation, which offers only _Force Create Tag_ to move the tag ([#4256](https://github.com/gitkraken/vscode-gitlens/issues/4256))
+- Fixes _Add Remote_ rejecting local-folder URLs such as `file://`, absolute paths, Windows drive paths and UNC shares ([#4117](https://github.com/gitkraken/vscode-gitlens/issues/4117))
+- Fixes GitLens not recognizing SSH remotes written as `host:path` without a user, such as an SSH host alias `myalias:org/repo.git` &mdash; they now get the same remote features and remote setup as `git@host:path`, and _Add Remote_ accepts them ([#6564](https://github.com/gitkraken/vscode-gitlens/issues/6564))
+- Fixes the _Commit Graph_ header showing no branch name, and hiding _Launchpad_, notifications and the account off-screen, in a narrow side bar ([#6228](https://github.com/gitkraken/vscode-gitlens/issues/6228))
+- Fixes the _Commit Graph_ header offering _Publish Branch_ on a detached HEAD or while a rebase is paused ([#6228](https://github.com/gitkraken/vscode-gitlens/issues/6228))
+- Fixes the _Commit Graph_ header not showing conflicts left by applying a stash &mdash; it now offers _Resolve Conflicts_ ([#6228](https://github.com/gitkraken/vscode-gitlens/issues/6228))
+- Fixes hover cards in the _Commit Graph_, such as the ones on _Pull_ and _Push_, coming back after you click the control they belong to &mdash; a card now stays closed until you move the pointer away ([#6228](https://github.com/gitkraken/vscode-gitlens/issues/6228))
+- Fixes screen readers not hearing whether the _Commit Graph_'s pull request sheet, resolve and review panels, and Git health toggles are expanded ([#6228](https://github.com/gitkraken/vscode-gitlens/issues/6228))
+- Fixes _Show in Commit Graph_ selecting the commit's row while the details show _Working Changes_, and not scrolling to an older commit, when the _Commit Graph_ has to open or switch repositories ([#6225](https://github.com/gitkraken/vscode-gitlens/issues/6225))
+- Fixes jumping to a commit in the _Commit Graph_ stopping short of its row when rows update while the jump is still travelling, or being carried away from a commit already in view by an earlier jump
+- Fixes double-clicking a pull request or issue chip on a _Commit Graph_ branch pill opening it twice and unpinning the pinned branch
+- Fixes row marker bands in the _Commit Graph_ running past their dot after scrolling sideways, so pointing at the dot expanded the marker and a click missed its lane toggle
+- Fixes toggling the _Commit Graph_'s _Only Follow First Parent_ setting not refreshing the graph until the repository changed
+- Fixes the _Commit Graph_'s _Review Changes_ scope presets disappearing on a pushed branch with a clean working tree, and after _Load more commits_ &mdash; _Branch_ stays one click away to bring the scope back to the branch's own commits
+- Fixes <kbd>Escape</kbd> not closing the _Commit Graph_'s overlay side bar while focus is on the rows and nothing is selected
+- Fixes the _Commit Graph_ never retrying avatars that failed to load
+- Fixes the _Commit Graph_'s side bar and _Overview_ never offering _Remove from Favorites_ for a favorite branch ([#4822](https://github.com/gitkraken/vscode-gitlens/issues/4822))
+- Fixes the _Commit Graph_'s side bar not updating after a branch is added to or removed from favorites ([#4822](https://github.com/gitkraken/vscode-gitlens/issues/4822))
+- Fixes the _Commit Graph_'s lane fold tooltips and screen reader labels saying "1 commits" for a lane with one commit ([#6572](https://github.com/gitkraken/vscode-gitlens/issues/6572))
+- Fixes the _Commit Graph_ overview bar sometimes never marking a worktree's unpublished branch as unpushed for the rest of the session ([#6569](https://github.com/gitkraken/vscode-gitlens/issues/6569))
+- Fixes the _Commit Graph_ overview bar showing the merge target name and the HEAD icon in low contrast in light themes &mdash; they now use the same light-theme darkening as the graph's rows ([#6220](https://github.com/gitkraken/vscode-gitlens/issues/6220))
+- Fixes branch and tag names on a selected _Commit Graph_ row reading below 4.5:1 in light themes with a darker selection color, such as Solarized Light &mdash; names on a selected row are now darkened a little more, keeping their lane's hue ([#6222](https://github.com/gitkraken/vscode-gitlens/issues/6222))
+- Fixes translucent theme colors in the _Commit Graph_ being flattened onto the editor background instead of showing as the theme defines them
+- Fixes the _Commit Graph_'s branches and tags popover on a row's _+N_ pill running off the bottom of the view when a commit has many branches or tags &mdash; the list now fits the view and scrolls ([#6224](https://github.com/gitkraken/vscode-gitlens/issues/6224))
+- Fixes screen readers not hearing when the _Commit Graph_ fails to load or a search filter matches no commits, and _Retry_ moving keyboard focus out of the graph
+- Fixes screen readers not naming the action dropdown on each _Interactive Rebase Editor_ row
+- Fixes comparisons in the _Search & Compare_ view not following `HEAD` or a branch after a commit or checkout &mdash; comparisons now update on their own, and a revision typed into the comparison pickers (e.g. `HEAD` or `HEAD~1`) is kept as typed instead of being pinned to the commit it pointed to ([#6583](https://github.com/gitkraken/vscode-gitlens/issues/6583), [#1795](https://github.com/gitkraken/vscode-gitlens/issues/1795))
+- Fixes the _Repositories_ view's _Stashes_, _Remotes_ and _Tags_ sections not updating until a manual refresh, such as after dropping a stash ([#4829](https://github.com/gitkraken/vscode-gitlens/issues/4829))
+- Fixes _Line History_ and _Show Commits in View_ including the next line when a selection ends at the start of a line ([#6317](https://github.com/gitkraken/vscode-gitlens/issues/6317))
+- Fixes _Copy Link to File_ and _Copy Link to Code_ failing on vscode.dev and github.dev, and copying a link to a file that doesn't exist for some file names ([#6136](https://github.com/gitkraken/vscode-gitlens/issues/6136)) &mdash; thanks to pcbeingused33 ([@pcbeingused33](https://github.com/pcbeingused33)) for the diagnosis
+- Fixes editing a multi-line tooltip or hover format on the GitLens Settings page removing its line breaks &mdash; these formats now edit in a multi-line field; press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> (<kbd>Cmd</kbd>+<kbd>Enter</kbd> on macOS) or leave the field to apply ([#6232](https://github.com/gitkraken/vscode-gitlens/issues/6232))
+- Fixes GitLens repeatedly running a `claude` binary that macOS blocks, which showed a _"claude" Not Opened_ dialog when a window opened &mdash; GitLens now runs `claude` only when you have Claude Code sessions to check, stops after it fails to answer twice, and on macOS explains why with _Try Again_ and _Open Privacy & Security_ actions; the _Agents_ section of GitLens settings shows when it has stopped, with _Try Again_ ([#6582](https://github.com/gitkraken/vscode-gitlens/issues/6582), [#6626](https://github.com/gitkraken/vscode-gitlens/issues/6626))
+- Fixes the AI model shown for composing commits, reviewing changes, and resolving conflicts staying on the previous default after you change the default AI model in GitLens, until the window is reloaded ([#6353](https://github.com/gitkraken/vscode-gitlens/issues/6353))
+- Fixes the GitKraken CLI and GitKraken MCP failing to install automatically when AI is turned on after VS Code starts, and later attempts failing because the CLI file was in use &mdash; GitLens now replaces the CLI without writing over a running copy ([#6565](https://github.com/gitkraken/vscode-gitlens/issues/6565))
+- Fixes GitLens downloading the GitKraken CLI again on every startup when it can't read the CLI's version output &mdash; GitLens now also reads a single version, as upcoming CLI releases report, instead of requiring separate core and installer versions ([#6103](https://github.com/gitkraken/vscode-gitlens/issues/6103))
+- Fixes GitKraken MCP _Start Work_ waiting on a base branch picker when the issue's repository is open but GitLens only remembers clones that have since moved or been deleted &mdash; GitLens now finds the open clone, and when it can't find the repository or its default branch, _Start Work_ over MCP returns an error instead of asking ([#6122](https://github.com/gitkraken/vscode-gitlens/issues/6122))
+- Fixes the GitKraken MCP _Launchpad_ tool returning pull requests without GitLens Pro &mdash; it now refuses with a sign-in, email verification, or upgrade message ([#5681](https://github.com/gitkraken/vscode-gitlens/issues/5681))
+- Fixes GitLens deleting an integration's saved credentials, disconnecting it, when VS Code's secret storage fails to read them
+- Fixes _Install Kepler_ failing when the connection drops or stalls during the download &mdash; the download now picks up where it stopped, and on Windows checking the setup's signature has more time and stops at once when you cancel
+- Fixes _Install Kepler_ reporting an interrupted download and offering to download Kepler in a browser when the disk is full &mdash; it now says there is not enough disk space and how much the download needs
+- Fixes _Install Kepler_ on Linux removing the Kepler it just installed when `xdg-mime` is missing or fails &mdash; GitLens now sets the `kepler://` handler in `mimeapps.list` itself when `xdg-mime` is missing, keeps the install either way, and warns when `kepler://` links may not open
+- Fixes _Install Kepler_ failing on Windows when PowerShell is not on `PATH` &mdash; GitLens now starts PowerShell and `reg.exe` from the Windows system folder
 
 ---
 
