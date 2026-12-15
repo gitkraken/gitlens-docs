@@ -103,8 +103,9 @@ Source: the docs-audit skill, "Update the last-updated markers and the derived i
   `repos/build_index_files.py` (in an audit, `gkdocs aeo --apply` runs it; by hand,
   `python repos/build_index_files.py <docs repo>` from a GK-WP-HC-Design checkout at
   `origin/main`). Never edit them by hand: the next run rebuilds them from the pages. A page with
-  `llms_include: false` or `nav_category: hidden`, and every archived page, stays out of all
-  three.
+  `nav_category: hidden`, and every archived page, stays out of all three. A page with
+  `llms_include: false` stays out of `llms.txt` and `llms-full.txt` only: it is still a published
+  page, so `sitemap.xml` keeps it (owner, 2026-12-14; the Insights release-notes page).
 
 ## 6. Pages and structure you leave alone
 

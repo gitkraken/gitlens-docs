@@ -24,7 +24,7 @@ docs audit and agents.
 | `plan_required` | list (a comma string is accepted) | The lowest plans that can use it, from this help center's plan names; `[all]` when unrestricted |
 | `status` | enum | `GA`, `preview`, `beta`, `deprecated`, `legacy`, `draft` |
 | `last_verified` | `YYYY-MM` | When the content was last substantively checked. Adding metadata is not substantive: don't bump it |
-| `llms_include` | `true` / `false`, unquoted | `true` for nav pages; `false` for templates, forms, tests, pages outside the nav |
+| `llms_include` | `true` / `false`, unquoted | `true` for nav pages; `false` for templates, forms, tests, pages outside the nav. `false` keeps a page out of `llms.txt` and `llms-full.txt` only; `sitemap.xml` still lists it unless it is `nav_category: hidden` |
 | `tags` | list | 3-8 lowercase search keywords |
 
 ## Conditional fields: where the product has the dimension

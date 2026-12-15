@@ -2,11 +2,11 @@
   "_comment": "Written by GK-WP-HC-Design skills/standards_sync.py pull. The standards in this folder are copies of gk-docs-automation at this commit; edit them there.",
   "source": "https://github.com/Roberto-Vizcarra/gk-docs-automation.git",
   "ref": "origin/main",
-  "commit": "3c667a2b86f3663f0e0b89afe86544773437baf5",
+  "commit": "c4884e0d5008ad72777c3920496e8d89f56ba97a",
   "files": {
     "EDITORIAL-PASS.md": "1b8623e582ce3f215f9112350cfba3a93ade8c1e9083021d2de9fe10cbefddba",
     "IMAGE-STANDARDS.md": "37f34c2686ceab843891848d10b1ba3c52a07b173978fb8af4737ee49e4882da",
-    "PAGE-RULES.md": "11de1e9634362a57de3d044af32913db62302463c101131e0e5342c2323428d4",
+    "PAGE-RULES.md": "92860f1d314ee4ccae3c43ea72a266e0e26d7fc7db565bf829b1c195154c6497",
     "WRITING-STANDARDS.md": "26fd70dfbc8208a0ccce59b930138310e5cc3aafea2535364f54f807cbeed4a0",
     "conformance.json": "ed6168d746aff2aefeebc81a86d66bf5bca03f1def3c7311bd268f5b6215d21d",
     "polish-policy.json": "b8cdb6dbcd26652040abd9b124cb3164ac7a61c2631f19e51917a1df22e93a6b",
