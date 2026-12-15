@@ -51,7 +51,7 @@ Features marked with `PREVIEW` require a GitKraken Account, with access level ba
 
 GitLens 19.8 redesigns the _Commit Graph_ header around what to do next, shows which AI agent wrote each commit, and walks you through setting up remotes on Git hosts that GitLens does not recognize. It also offers to clean up branches as soon as their pull requests merge, adds right-to-left layout with a Hebrew translation, and fixes a long list of Git, _Commit Graph_, and accessibility issues.
 
-<img src="/wp-content/uploads/gl-19-8-hero.png" class="help-center-img img-bordered" alt="GitLens 19.8 highlights: a Commit Graph header that knows what's next, agent attribution in the Commit Graph, and remote setup for self-hosted Git servers.">
+<img src="/wp-content/uploads/gl-19-8-hero.png" class="help-center-img img-bordered" alt="GitLens 19.8 highlights: a Commit Graph header that knows what's next, and agent attribution in the Commit Graph.">
 
 ### A Commit Graph Header That Knows What's Next
 
