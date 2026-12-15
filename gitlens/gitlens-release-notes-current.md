@@ -51,7 +51,13 @@ Features marked with `PREVIEW` require a GitKraken Account, with access level ba
 
 GitLens 19.8 redesigns the _Commit Graph_ header around what to do next, shows which AI agent wrote each commit, and walks you through setting up remotes on Git hosts that GitLens does not recognize. It also offers to clean up branches as soon as their pull requests merge, adds right-to-left layout with a Hebrew translation, and fixes a long list of Git, _Commit Graph_, and accessibility issues.
 
-<img src="/wp-content/uploads/gl-19-8-hero.png" class="help-center-img img-bordered" alt="GitLens 19.8 highlights: a Commit Graph header that knows what's next, and agent attribution in the Commit Graph.">
+<img src="/wp-content/uploads/gl-19-8-hero.png" class="help-center-img img-bordered" alt="GitLens 19.8 highlights: agents in your history, a clearer Commit Graph, and clean up after the merge, beside the Commit Graph with agent icons next to commit authors.">
+
+### Agent-Aware Commit History
+
+GitLens now recognizes commits that an AI agent wrote or helped write, from the commit's author, committer, and `Co-authored-by` trailers. It knows 15 agents, including Claude, Codex, Copilot, and Cursor. The _Commit Graph_ shows the agent's icon before the author, and _Inspect_ and the graph's details show it as a chip, with more in the author's hover. To hide the icons in the graph, turn off `gitlens.graph.showAgentAttribution`.
+
+Agents also leave less clutter behind. VS Code agent checkpoint commits (`refs/agents/*`) and Git maintenance prefetch commits (`refs/prefetch/*`) are now hidden from the _Commit Graph_, _Search & Compare_, and _Search Commits_. GitLens never hides a commit that's on a branch, remote, tag, or stash, and the new _Hidden Refs_ section in GitLens settings lets you turn the built-in patterns off or add your own.
 
 ### A Commit Graph Header That Knows What's Next
 
@@ -64,18 +70,6 @@ The _Commit Graph_ header is redesigned so it's quicker to tell where you are an
 - In narrow views, such as the side bar, the actions shorten first and the branch name last, so you can still tell which branch you're on.
 - The _Start New_ menu moves into the _Launchpad_ popover.
 
-### Agent-Aware Commit History
-
-GitLens now recognizes commits that an AI agent wrote or helped write, from the commit's author, committer, and `Co-authored-by` trailers. It knows 15 agents, including Claude, Codex, Copilot, and Cursor. The _Commit Graph_ shows the agent's icon before the author, and _Inspect_ and the graph's details show it as a chip, with more in the author's hover. To hide the icons in the graph, turn off `gitlens.graph.showAgentAttribution`.
-
-Agents also leave less clutter behind. VS Code agent checkpoint commits (`refs/agents/*`) and Git maintenance prefetch commits (`refs/prefetch/*`) are now hidden from the _Commit Graph_, _Search & Compare_, and _Search Commits_. GitLens never hides a commit that's on a branch, remote, tag, or stash, and the new _Hidden Refs_ section in GitLens settings lets you turn the built-in patterns off or add your own.
-
-### Set Up Remotes on Self-Hosted Git Servers
-
-When GitLens does not recognize a remote's host, _Open on Remote_, _Copy Remote URL_, and _Create Pull Request on Remote_ now ask what runs there: GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea or Forgejo, Azure DevOps Server, or Gerrit. GitLens saves a verified `gitlens.remotes` rule, confirms it with a sample link, and then finishes what you started. You can undo or edit the rule, or connect the host's integration for pull requests.
-
-The _Commit Graph_ welcome and _Repository Health_ point out remotes that need setting up, and _Set Up Remote Provider..._ is in the Command Palette. For a host with no web interface, choose _This Host Has No Web Interface_ and GitLens stops asking.
-
 ### Clean Up After a Pull Request Merges
 
 Versions 19.6 and 19.7 taught GitLens to recognize branches whose work has landed. In 19.8, cleanup follows the merge itself.
@@ -84,6 +78,12 @@ Versions 19.6 and 19.7 taught GitLens to recognize branches whose work has lande
 - A merged pull request's details in the _Commit Graph_ offer _Delete Branch_ or _Delete Worktree_. The views show a landed branch as landed, such as _Merged via Pull Request #N_, with _Delete_ in place of _Publish Branch_.
 - _Prune Branches_ also finds branches whose pull request merged while their remote branch was kept, and shows why it offers each branch.
 - The _Commit Graph_ header, _Working Changes_, and _Overview_ stop offering to push or publish a branch whose pull request already merged, and the views stop offering those actions inline.
+
+### Set Up Remotes on Self-Hosted Git Servers
+
+When GitLens does not recognize a remote's host, _Open on Remote_, _Copy Remote URL_, and _Create Pull Request on Remote_ now ask what runs there: GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea or Forgejo, Azure DevOps Server, or Gerrit. GitLens saves a verified `gitlens.remotes` rule, confirms it with a sample link, and then finishes what you started. You can undo or edit the rule, or connect the host's integration for pull requests.
+
+The _Commit Graph_ welcome and _Repository Health_ point out remotes that need setting up, and _Set Up Remote Provider..._ is in the Command Palette. For a host with no web interface, choose _This Host Has No Web Interface_ and GitLens stops asking.
 
 ### Also New
 
