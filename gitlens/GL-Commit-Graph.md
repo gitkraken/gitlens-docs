@@ -109,7 +109,7 @@ Select the arrow beside the button to open the Git action menu. The menu holds:
 You can enable automatic fetching with the **Auto-fetch** checkbox in the Git action menu or the `gitlens.graph.autoFetch.enabled` setting. When it is on, GitLens periodically runs `git fetch` for repositories visible in the Commit Graph, so the graph stays up to date without manual refreshes. If VS Code's own Git auto-fetch (`git.autofetch`) is on, the menu reads **Auto-fetch handled by VS Code Git** instead of showing the checkbox.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-info-01-v3@2x.png" srcset="/wp-content/uploads/gl-graph-info-01-v3@2x.png" class="help-center-img img-bordered" alt="The top of the Commit Graph in the editor area, tab &quot;Commit Graph: Playground2026&quot;: the header shows the GitHub icon and the main branch, a green Push 2 button with its menu open listing &quot;main is 2 commits ahead of origin/main on GitHub&quot;, Push 2 commits, Fetch (Last fetched last week), the Auto-fetch checkbox and Jump to Upstream, Oldest Outgoing and HEAD." />
+  <img src="/wp-content/uploads/gl-graph-info-01-v4@2x.png" srcset="/wp-content/uploads/gl-graph-info-01-v4@2x.png" class="help-center-img img-bordered" alt="The top of the Commit Graph in the editor area, tab &quot;Commit Graph: Playground2026&quot;: the header shows the GitHub icon and the main branch, a green Push 2 button with its menu open listing &quot;main is 2 commits ahead of origin/main on GitHub&quot;, Push 2 commits, Fetch (Last fetched last week), the Auto-fetch checkbox and Jump to Upstream, Oldest Outgoing and HEAD." />
   <figcaption style="text-align: center; color: #888">The Commit Graph header with the Git action menu open</figcaption>
 </figure>
 
@@ -423,7 +423,7 @@ Select **Layout**, next to the search box, to arrange the graph's panels:
 When the Commit Graph is too narrow, the separate side bar, minimap, and details panel buttons beside **Layout** are hidden. Use the **Layout** menu instead.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-layout-popover.png" alt="The Commit Graph's Layout button with its menu open: under Show, switches for Side Bar, Minimap (Shows while searching) and Details Panel; under Details placement, Auto, Right and Bottom; then Save as Default Layout and Reset Layout." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-layout-popover-01-v2@2x.png" alt="The Commit Graph's Layout button with its menu open: under Show, switches for Side Bar, Minimap (Shows while searching) and Details Panel; under Details placement, Auto, Right and Bottom; then Save as Default Layout and Reset Layout." class="help-center-img img-bordered">
   <figcaption style="text-align: center; color: #888">The Layout menu in the Commit Graph</figcaption>
 </figure>
 
@@ -683,7 +683,7 @@ Additional options let you hide or show:
 **Simplify Merge History** makes the graph follow only the first parent of each commit (the `gitlens.graph.onlyFollowFirstParent` setting). You can also dim merge commit rows for clarity with **Dim Merge Commit Rows**. **Show Agent Attribution**, on by default, shows the icon of the AI agent that authored or assisted with a commit in the **Author** column (see [Columns](#columns)).
 
 <figure>
-  <img src="/wp-content/uploads/gl-filter-options-2-01-v4@2x.png" class="help-center-img img-bordered" alt="The Commit Graph branch-visibility menu: All, Current, Smart, Agent and Favorited Branches, Focus Branch and Focus Pull Request, and under Graph Options the ringed toggles for remote-only branches, stashes and tags, then Simplify Merge History, Dim Merge Commit Rows and a checked Show Agent Attribution" />
+  <img src="/wp-content/uploads/gl-filter-options-2-01-v5@2x.png" class="help-center-img img-bordered" alt="The Commit Graph branch-visibility menu: All, Current, Smart, Agent and Favorited Branches, Focus Branch and Focus Pull Request, and under Graph Options the ringed toggles for remote-only branches, stashes and tags, then Simplify Merge History, Dim Merge Commit Rows and a checked Show Agent Attribution" />
   <figcaption style="text-align: center; color: #888">Commit Graph filter options</figcaption>
 </figure>
 

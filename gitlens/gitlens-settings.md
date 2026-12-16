@@ -168,7 +168,7 @@ Use the **Views** group to configure the Commit Graph and the GitLens views in t
 - **Stashes**: configure the Stashes view layout and display options.
 
 <figure>
-  <img src="/wp-content/uploads/gl-settings-views-01-v3@2x.png" alt="GitLens Settings with the Commits view category selected in the Views group, showing the commit label, commit description, file and file description formats as single-line fields and the Commit tooltip format as a multi-line box. A footer points to gitlens.views.commits and gitlens.views in the VS Code Settings UI." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-settings-views-01-v4@2x.png" alt="GitLens Settings with the Commits view category selected in the Views group, showing the commit label, commit description, file and file description formats as single-line fields and the Commit tooltip format as a multi-line box. A footer points to gitlens.views.commits and gitlens.views in the VS Code Settings UI." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Commits view category</figcaption>
 </figure>
 
@@ -197,7 +197,7 @@ Use the **General** group to configure date formatting, the GitLens items in men
 Changes save to the scope selected in the **Save for** toggle. Hidden refs apply to local repositories. They are separate from hiding individual branches, remotes, or tags in the Commit Graph (see [Hiding Remotes, Branches, or Tags](/gitlens/gl-commit-graph/#hiding-remotes-branches-or-tags)).
 
 <figure>
-  <img src="/wp-content/uploads/gl-settings-hidden-refs.png" alt="GitLens Settings with the Hidden Refs category selected in the General group, listing the built-in Agent checkpoints and Prefetched commits patterns, each checked with a Built in source badge. Below the list are the Add a pattern field and the Hide button." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-settings-hidden-refs-01-v2@2x.png" alt="GitLens Settings with the Hidden Refs category selected in the General group, listing the built-in Agent checkpoints and Prefetched commits patterns, each checked with a Built in source badge. Below the list are the Add a pattern field and the Hide button." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Hidden Refs category</figcaption>
 </figure>
 

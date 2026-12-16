@@ -39,7 +39,7 @@ custom_fields:
 Review Changes turns a set of changes into a checklist you work through in the GitLens Commit Graph. You pick what to review, read each file's diff, and mark it viewed. When you want a second reader, GitKraken AI can review the diff or plan a reading order, and your coding agent can review the changes in the repository.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-review-01-v3@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">A review in progress: one file viewed, one excluded.</figcaption>
 </figure>
 
@@ -73,7 +73,7 @@ When you review a **Working Changes** row, a **Commits** pane at the top of the 
 The selected preset is the current scope. GitLens hides a preset that would select the same changes as another one. For example, on a branch with no upstream, **Unpushed** would match **Branch**, so only **Branch** shows. Select the pane's header to fold it. A folded **Commits** pane shows the scope in words, for example **Branch · 3 commits**.
 
 <figure>
-  <img src="/wp-content/uploads/gl-review-scope-presets-01-v2@2x.png" alt="The Commits pane in Review mode: the branch name, change counts and Scope: with the Uncommitted, Unpushed and Branch preset icons, Unpushed selected. Below it the highlighted range covers the unstaged changes and the one unpushed commit, above the branch's pushed commits and its merge base." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-review-scope-presets-01-v3@2x.png" alt="The Commits pane in Review mode: the branch name, change counts and Scope: with the Uncommitted, Unpushed and Branch preset icons, Unpushed selected. Below it the highlighted range covers the unstaged changes and the one unpushed commit, above the branch's pushed commits and its merge base." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Unpushed selects the uncommitted changes and the unpushed commit.</figcaption>
 </figure>
 

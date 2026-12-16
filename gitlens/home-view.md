@@ -139,7 +139,7 @@ See human and agent work happening across branches, worktrees, and sessions, and
 Review human or agent-generated changes file by file, checking off each one as you read. With GitKraken AI, select **Review Diff** to surface findings tagged by severity, comment on them, and send them back to your coding agent with **Address Findings with Agent** when another pass is needed. See [Review Changes in the Commit Graph](/gitlens/gl-review-changes/).
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-review-01-v3@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
 </figure>
 
 ### 3. Compose

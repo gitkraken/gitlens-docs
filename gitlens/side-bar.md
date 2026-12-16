@@ -190,7 +190,7 @@ When an AI agent authored, committed, or co-authored a commit, a chip with the a
 The author's hover card also lists the agents under **AI assistance**, with a note on where GitLens found them, such as *From the commit's Co-authored-by trailers*. The chip appears on commits only, not on uncommitted changes or stashes. It appears even when autolinks are turned off.
 
 <figure>
-  <img src="/wp-content/uploads/gl-inspect-agent-attribution.png" alt="Inspect view showing a commit by Alex Lee with a Co-authored-by: Claude trailer, where a Claude chip with the agent's icon sits ahead of &quot;No Autolinks Found&quot;. Its tooltip reads &quot;Co-authored with Claude&quot;." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-inspect-agent-attribution-01-v2@2x.png" alt="Inspect view showing a commit by Alex Lee with a Co-authored-by: Claude trailer, where a Claude chip with the agent's icon sits ahead of &quot;No Autolinks Found&quot;. Its tooltip reads &quot;Co-authored with Claude&quot;." class="help-center-img img-bordered">
 </figure>
 
 ### Overview

@@ -112,7 +112,7 @@ Use these GitLens commands to open or copy links to files, commits, branches, co
 When you open or copy a link on a remote whose host GitLens does not recognize, or run **Create Pull Request on Remote** for one, GitLens asks what runs on the host before it continues. It does not ask about a host you marked as having no web interface.
 
 <figure>
-  <img src="/wp-content/uploads/gl-remote-setup.png" alt="The picker titled GitLens doesn't recognize git.acme-corp.example (origin), listing GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea or Forgejo, Azure DevOps Server and Gerrit as host types. Below them are Something Else (Custom URLs)... and This Host Has No Web Interface." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-remote-setup-01-v2@2x.png" alt="The picker titled GitLens doesn't recognize git.acme-corp.example (origin), listing GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea or Forgejo, Azure DevOps Server and Gerrit as host types. Below them are Something Else (Custom URLs)... and This Host Has No Web Interface." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Choose what runs on an unrecognized host</figcaption>
 </figure>
 

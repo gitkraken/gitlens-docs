@@ -103,7 +103,7 @@ From here, you can:
 - Click the account button to open its popover. The popover holds your account actions (**Synchronize Status**, **Manage Account**, **Send Feedback**, and **Sign Out**), the AI model you use and your GitKraken AI usage, your agents, and your connected integrations. Sections that are not set up yet offer **Set up AI**, **Set up agents**, or **Set up integrations**, which open GitLens Settings.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-info-01-v3@2x.png" srcset="/wp-content/uploads/gl-graph-info-01-v3@2x.png" alt="The top of the Commit Graph in the editor area, tab &quot;Commit Graph: Playground2026&quot;: the header shows the GitHub icon and the main branch, a green Push 2 button with its menu open listing &quot;main is 2 commits ahead of origin/main on GitHub&quot;, Push 2 commits, Fetch (Last fetched last week), the Auto-fetch checkbox and Jump to Upstream, Oldest Outgoing and HEAD." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-info-01-v4@2x.png" srcset="/wp-content/uploads/gl-graph-info-01-v4@2x.png" alt="The top of the Commit Graph in the editor area, tab &quot;Commit Graph: Playground2026&quot;: the header shows the GitHub icon and the main branch, a green Push 2 button with its menu open listing &quot;main is 2 commits ahead of origin/main on GitHub&quot;, Push 2 commits, Fetch (Last fetched last week), the Auto-fetch checkbox and Jump to Upstream, Oldest Outgoing and HEAD." class="help-center-img img-bordered">
   <figcaption style="text-align: center; color: #888">The header's Git action menu holds the branch's other actions</figcaption>
 </figure>
 
@@ -418,7 +418,7 @@ You can further control what is shown using the filter dropdown:
 - **Show Agent Attribution** (on by default) — show the icon of the AI agent that authored or assisted with a commit in the **Author** column
 
 <figure>
-  <img src="/wp-content/uploads/gl-filter-options-2-01-v4@2x.png" alt="The Commit Graph branch-visibility menu: All, Current, Smart, Agent and Favorited Branches, Focus Branch and Focus Pull Request, and under Graph Options the ringed toggles for remote-only branches, stashes and tags, then Simplify Merge History, Dim Merge Commit Rows and a checked Show Agent Attribution" class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-filter-options-2-01-v5@2x.png" alt="The Commit Graph branch-visibility menu: All, Current, Smart, Agent and Favorited Branches, Focus Branch and Focus Pull Request, and under Graph Options the ringed toggles for remote-only branches, stashes and tags, then Simplify Merge History, Dim Merge Commit Rows and a checked Show Agent Attribution" class="help-center-img img-bordered">
   <figcaption style="text-align: center; color: #888">Customize your view with filter presets</figcaption>
 </figure>
 
