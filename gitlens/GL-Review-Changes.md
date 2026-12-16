@@ -14,12 +14,12 @@ git_hosts: [generic]
 integrations: [claude-code, codex, copilot-cli, opencode]
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [review-changes, commit-graph, code-review, ai-review, orient, ai-agents]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gl-popular-features"
     nav_label: "Review Changes"
@@ -32,20 +32,20 @@ custom_fields:
     rank_math_description: "Review working changes, commits, branches, and pull requests file by file in the GitLens Commit Graph, with optional AI and agent review."
 ---
 
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Review Changes in the Commit Graph
 
 Review Changes turns a set of changes into a checklist you work through in the GitLens Commit Graph. You pick what to review, read each file's diff, and mark it viewed. When you want a second reader, GitKraken AI can review the diff or plan a reading order, and your coding agent can review the changes in the repository.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with Uncommitted and Branch scope presets above the unstaged changes and the unpushed commit, a checklist reading &quot;1 of 3 viewed&quot; with one file checked as viewed and README.md marked excluded, and an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">A review in progress: one file viewed, one excluded.</figcaption>
 </figure>
 
 **Who can use what:**
 
-- **Review Changes** (the checklist, reading controls and comments) is part of the Commit Graph. It works without AI and is free on public and local repositories; private repositories need GitLens Pro. See [Commit Graph availability](/gitlens/gl-commit-graph/#availability).
+- **Review Changes** (the checklist, reading controls, and comments) is part of the Commit Graph. It works without AI and is free on public and local repositories; private repositories need GitLens Pro. See [Commit Graph availability](/gitlens/gl-commit-graph/#availability).
 - **Review Diff** and **Orient** are GitKraken AI features and need GitLens Pro (Pro, Advanced, or Business plans).
 - **Review in Repo** and the **Address … with Agent** actions hand the work to your own coding agent rather than a GitKraken AI model.
 - The instructions box with **Review Diff**, **Orient**, and **Review in Repo** shows only when GitLens AI features are on (`gitlens.ai.enabled`).
@@ -64,16 +64,16 @@ The details panel switches to **Reviewing Changes** and lists the changed files.
 
 ### Choose what to review
 
-When you review a **Working Changes** row, the top of the panel shows the uncommitted changes and your branch's commits. The highlighted range is what you review. Drag the handles above and below the range to change it, or select a preset:
+When you review a **Working Changes** row, a **Commits** pane at the top of the panel shows the uncommitted changes and your branch's commits. Its header shows the branch, its change counts, and the scope. The highlighted range is what you review. Drag the handles above and below the range to change it, or select one of the preset icons after **Scope:** in the pane's header (hover an icon to see its name):
 
 - **Uncommitted**: only the uncommitted changes.
 - **Unpushed**: the uncommitted changes and the commits you have not pushed yet.
 - **Branch**: every commit since the branch split off from its merge target, plus the uncommitted changes.
 
-The selected preset is the current scope. GitLens hides a preset that would select the same changes as another one. For example, on a branch with no upstream, **Unpushed** would match **Branch**, so only **Branch** shows.
+The selected preset is the current scope. GitLens hides a preset that would select the same changes as another one. For example, on a branch with no upstream, **Unpushed** would match **Branch**, so only **Branch** shows. Select the pane's header to fold it. A folded **Commits** pane shows the scope in words, for example **Branch · 3 commits**.
 
 <figure>
-  <img src="/wp-content/uploads/gl-review-scope-presets-01-v2@2x.png" alt="The Review scope presets Uncommitted, Unpushed and Branch above the scope picker, with Unpushed selected so the highlighted range covers the unstaged changes and the one unpushed commit, while the branch's pushed commits and its merge base sit below it." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-review-scope-presets-01-v2@2x.png" alt="The Commits pane in Review mode: the branch name, change counts and Scope: with the Uncommitted, Unpushed and Branch preset icons, Unpushed selected. Below it the highlighted range covers the unstaged changes and the one unpushed commit, above the branch's pushed commits and its merge base." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Unpushed selects the uncommitted changes and the unpushed commit.</figcaption>
 </figure>
 
@@ -94,7 +94,7 @@ The checklist header counts your progress, for example **1 of 3 viewed**. Two ta
 
 When every included file is viewed, the header reads **Review complete**, with a count of files viewed and, after an AI review, the open and dismissed findings. Select **Copy Summary** to copy the summary. If findings are still open, select **Address Remaining with Agent** to send them to your coding agent.
 
-The **Checklist** and, after an AI review, **Findings** panes fold to their headers. Select a pane's header to fold or unfold it.
+The **Checklist** pane, and the **Commits** and **Findings** panes when they show, fold to their headers. Select a pane's header to fold or unfold it. The **Findings** pane appears only after a review has run. Only one of the **Commits** and **Findings** panes is open at a time.
 
 ***
 
@@ -106,7 +106,7 @@ When you open a file from the review, its diff editor shows three buttons first 
 - **Mark File as Viewed and Go to Next**
 - **Next File in Review**
 
-**Next** and **Previous** go to the nearest file you have not viewed yet. Once every other file is viewed, they step through the list in order. Hold <kbd>Alt</kbd> while you select an arrow to go in list order instead.
+**Next** and **Previous** go to the nearest file you have not viewed yet. Once every other file is viewed, they step through the list in order. Hold <kbd>Alt/⌥</kbd> while you select an arrow to go in list order instead.
 
 While a review diff is open, the checklist header in the Commit Graph follows it. It reads **Reading 2 of 4** with the file's path, and offers the same three steps, with **Mark Viewed & Next** between the arrows.
 
@@ -117,11 +117,11 @@ While a review diff is open, the checklist header in the Commit Graph follows it
 
 The keyboard shortcuts work when the diff of a file in the review has focus. Which set you get depends on the `gitlens.keymap` setting (default: `chorded`):
 
-| Action | `chorded` (Windows and Linux) | `chorded` (macOS) | `alternate` |
-|---|---|---|---|
-| Mark File as Viewed and Go to Next | <kbd>Ctrl+Shift+G</kbd> <kbd>V</kbd> | <kbd>⌘⌥G</kbd> <kbd>V</kbd> | <kbd>Alt+V</kbd> |
-| Next File in Review | <kbd>Ctrl+Shift+G</kbd> <kbd>]</kbd> | <kbd>⌘⌥G</kbd> <kbd>]</kbd> | <kbd>Alt+]</kbd> |
-| Previous File in Review | <kbd>Ctrl+Shift+G</kbd> <kbd>[</kbd> | <kbd>⌘⌥G</kbd> <kbd>[</kbd> | <kbd>Alt+[</kbd> |
+| Action | `chorded` | `alternate` |
+|---|---|---|
+| Mark File as Viewed and Go to Next | <kbd>Ctrl + Shift + G</kbd> <kbd>V</kbd> (macOS: <kbd>⌘ + ⌥ + G</kbd> <kbd>V</kbd>) | <kbd>Alt/⌥ + V</kbd> |
+| Next File in Review | <kbd>Ctrl + Shift + G</kbd> <kbd>]</kbd> (macOS: <kbd>⌘ + ⌥ + G</kbd> <kbd>]</kbd>) | <kbd>Alt/⌥ + ]</kbd> |
+| Previous File in Review | <kbd>Ctrl + Shift + G</kbd> <kbd>[</kbd> (macOS: <kbd>⌘ + ⌥ + G</kbd> <kbd>[</kbd>) | <kbd>Alt/⌥ + [</kbd> |
 
 The same commands, plus **Next File in List Order** and **Previous File in List Order**, are in the Command Palette while you read a review. See [Keyboard Shortcut Settings](/gitlens/gitlens-settings/#keyboard-shortcut-settings) for `gitlens.keymap`.
 
@@ -151,7 +151,7 @@ Each finding card has these actions:
 - **Dismiss Finding**: close the finding. Dismissed findings collapse into a **dismissed findings** count; select **Reopen** to bring one back.
 - **Delete Finding**
 
-A finding tagged **changed since review** points at a file that changed after the review ran, so it may no longer apply.
+A finding tagged **changed since review** points at a file that changed after the review ran, so it may no longer apply. A finding or comment tagged **outside scope** points at a file that is no longer in the review scope, for example after you choose a different preset.
 
 To act on everything at once, use the buttons above the instructions box or in the **Findings** header: **Address Findings with Agent**, **Copy Review Findings**, and **Delete Findings**. Each focus area has **Copy Focus Area Findings** and **Address Focus Area with Agent**. **Delete Findings** removes the AI and agent findings, along with any replies you left on them. Your viewed marks, excluded files, and your own comments stay.
 

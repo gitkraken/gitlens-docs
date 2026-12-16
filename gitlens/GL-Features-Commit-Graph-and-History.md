@@ -13,12 +13,12 @@ git_hosts: [generic]
 integrations: []
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [commit-graph, visual-history, search, minimap, layout, filters, repository-health]
 taxonomy:
   category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gitlens-features"
     nav_label: "Commit Graph and History"
@@ -30,7 +30,7 @@ custom_fields:
     card_description: "The Commit Graph, its layout, search and filters, Visual History, and large-history performance"
     rank_math_description: "The GitLens Commit Graph shows branches, worktrees, and pull requests beside your history, and Visual History shows who changed a file and when."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 You can search and filter the GitLens Commit Graph, change its layout, scope it to a worktree, and check Repository Health from it. Visual History shows when a file, folder, repository, or branch changed, what changed, and who changed it.
 
@@ -76,21 +76,35 @@ The Commit Graph opens automatically when you click the GitLens icon in the Acti
 
 The Commit Graph header shows:
 
-- **Repository** — the hosting provider's icon (hover it for the repository name; the editor tab is titled *Commit Graph: &lt;repository&gt;*)
-- **Checked-out branch**
-- **Last fetched time** — beside **Fetch** and in its hover
+- **Repository** — the hosting provider's icon. Hover it for a card with the repository name, **Open on &lt;provider&gt;**, and the provider connection. The editor tab is titled *Commit Graph: &lt;repository&gt;*.
+- **Checked-out branch**, with a count of your working changes beside it when you have any
+- **Git action** — one button for the next Git step the branch needs, with a menu of the other actions. While the header has room, **Fetch** stays beside it with the time since the last fetch. On a diverged branch, **Force Push** also stays there.
+- **Launchpad** — your pull requests and ways to start new work (see [Launchpad](/gitlens/gl-launchpad/))
 - **Account button** — your avatar and plan, last in the header
 
 From here, you can:
 
-- Click the branch name to switch branches
-- Click **Fetch** to update commit data
+- Click the branch name to focus the graph on the branch, and click it again to unfocus. Hover it for **Switch Branch...**, **Focus on Current Branch**, **Focus on a Branch...**, and, while the graph is scoped to a worktree, **Unscope Worktree**. While the branch is focused, **Focus on Current Branch** reads **Unfocus Current Branch**, and on a detached HEAD it is not shown.
+- Click the working changes count (**Jump to WIP**) to jump to the Working Changes row.
+- Click the Git action button to run the step it shows:
+  - The resolve or continue action while an operation is paused or files have conflicts
+  - **Pull** when the branch is behind its upstream
+  - **Push** when the branch is ahead, except while its pull request is in a merge queue or after its work has landed
+  - **Publish Branch** when the branch has no upstream
+  - **Fetch** otherwise
+- Click the arrow beside the Git action button to open its menu:
+  - The branch's status
+  - The other actions, such as **Push N commits**, **Fetch** with the last fetched time, and **Stash Changes...** when you have working changes
+  - The **Auto-fetch** checkbox
+  - **Jump to** links for the upstream, the oldest incoming commit, the oldest outgoing commit, and HEAD
+- Click **Launchpad** for a **Needs you** summary of your pull requests from your connected integrations, **Open Launchpad**, and a **Start** group: **Start Work on an Issue…**, **Start Review on a PR…**, **Create Branch…**, **Create Worktree…**, and **Apply / Pop Stash…**.
+- If GitLens does not recognize the host of one of the repository's remotes, the repository icon is marked. Hover it and select **Set Up Remote...**, or **No Web Interface** to stop GitLens asking about that host. For details, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).
 - Click **Publish Repository** to open the Git Command Palette's **Publish** step with **Publish Repository…** selected. That choice creates a repository on a hosting provider and publishes the current branch to it. To add a remote of your own instead, choose **Add Remote…** (see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette)). **Publish Repository** replaces **Publish Branch** when the repository has no remotes, and **Fetch** is hidden then.
 - Click the account button to open its popover. The popover holds your account actions (**Synchronize Status**, **Manage Account**, **Send Feedback**, and **Sign Out**), the AI model you use and your GitKraken AI usage, your agents, and your connected integrations. Sections that are not set up yet offer **Set up AI**, **Set up agents**, or **Set up integrations**, which open GitLens Settings.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-info-01-v3@2x.png" srcset="/wp-content/uploads/gl-graph-info-01-v3@2x.png" alt="The top of the Commit Graph in the editor area: the tab reads &quot;Commit Graph: Playground2026&quot;, the header shows the current branch (main) with Push and &quot;Fetch (1wk ago)&quot; buttons, and the Fetch button's hover popover lists the upstream (origin/main on GitHub), &quot;Last fetched last week&quot; and the Auto-fetch option" class="help-center-img img-bordered">
-  <figcaption style="text-align: center; color: #888">Access key branch controls directly from the header</figcaption>
+  <img src="/wp-content/uploads/gl-graph-info-01-v3@2x.png" srcset="/wp-content/uploads/gl-graph-info-01-v3@2x.png" alt="The top of the Commit Graph in the editor area, tab &quot;Commit Graph: Playground2026&quot;: the header shows the GitHub icon and the main branch, a green Push 2 button with its menu open listing &quot;main is 2 commits ahead of origin/main on GitHub&quot;, Push 2 commits, Fetch (Last fetched last week), the Auto-fetch checkbox and Jump to Upstream, Oldest Outgoing and HEAD." class="help-center-img img-bordered">
+  <figcaption style="text-align: center; color: #888">The header's Git action menu holds the branch's other actions</figcaption>
 </figure>
 
 > **Note:** To share feedback on the Commit Graph, join the [Commit Graph discussion on GitHub](https://github.com/gitkraken/vscode-gitlens/discussions/2158).
@@ -99,7 +113,7 @@ From here, you can:
 
 Scoping re-centers the Commit Graph on another worktree of the same repository, so that worktree's `HEAD` and Working Changes are treated as the current ones. To scope the graph, do any of the following:
 
-- Select **Scope to Worktree** on a worktree row in the side bar's **Worktrees** panel. <kbd>Alt/⌥</kbd>-click the same button to use **Focus on Branch** instead.
+- Select **Scope to Worktree** on a worktree row in the side bar's **Worktrees** panel. <kbd>Alt/⌥</kbd> + click the same button to use **Focus on Branch** instead.
 - Right-click a worktree row, or the Working Changes row of another worktree, and select **Scope to Worktree** or **Focus on Branch**.
 - Double-click the Working Changes row of another worktree, or its pill in the overview bar above the graph.
 
@@ -132,10 +146,12 @@ You can customize every column in the Commit Graph:
 - Drag and drop column headers to rearrange the layout.
 - Right-click a column header to toggle columns on or off.
 - Right-click a column header and select **Group Graph Column** or **Group Branches / Tags Column** to show that content inside the adjacent column. Select **Ungroup Graph Column** or **Ungroup Branches / Tags Column** to give it its own column again.
-- Right-click a column header, or use the gear in the **Graph** column header, to manage the layout of columns and panels (minimap, side bar, and details panel):
+- Right-click a column header, use the gear in the **Graph** column header, or select **Layout** beside the search box, to manage the layout of columns and panels (minimap, side bar, and details panel):
   - **Save as Default Layout** — Saves the current layout as your default. New workspaces open with it.
   - **Apply Saved Layout** — Applies your saved default layout to the current workspace. This item appears only after you save a default.
   - **Reset Layout** — Restores the original columns and panels.
+- In the **Layout** menu, turn **Side Bar**, **Minimap**, and **Details Panel** on or off under **Show**. Under **Details placement**, choose **Auto**, **Right**, or **Bottom**. **Side Bar** appears only while `gitlens.graph.sidebar.enabled` is on, and **Minimap** only while `gitlens.graph.minimap.enabled` is on. When the Commit Graph is too narrow, the separate side bar, minimap, and details panel buttons are hidden and the **Layout** menu holds them.
+- When a recognized AI agent, such as Claude, Codex, Copilot, or Cursor, is a commit's author or committer, or appears in its `Co-authored-by` trailers, the **Author** column shows the agent's icon before the author. To hide the icons, clear **Show Agent Attribution** in the filter dropdown or set `gitlens.graph.showAgentAttribution` to `false`.
 - The **Changes** column visualizes added and deleted lines per commit. The `gitlens.graph.changesColumn.mode` setting controls the display style: `numbers` (numeric counts), `squares` (colored blocks), `bar` (horizontal bar), or `bipolar` (split additions/deletions bar).
 
 <figure>
@@ -234,6 +250,8 @@ The view shows a verdict for the repository and an **Optimizations** list:
 - **Untracked cache**, **File system monitor**, **Large-repository index**, **Sparse index**, and **Scheduled maintenance** — Optional optimizations that change your repository's Git config or register it with your operating system's scheduler. GitLens never applies them automatically. Select **Enable** to apply one, and **Undo** to restore the previous value.
 
 Select **Run Maintenance Now** to run the maintenance tasks immediately. When GitLens notices that Git operations have been slow, or that the repository is very large, a banner above the graph offers **Show Repository Health**. Dismissing the banner hides it for that repository.
+
+If the repository has a remote whose host GitLens does not recognize, and you have not marked that host as having no web interface, the view also shows a **Setup** group. It lists each such remote as **Not set up**, with **Set Up Remote...**. Commit and file links, avatars, and pull requests stay off for a remote until it is set up.
 
 ---
 
@@ -350,7 +368,7 @@ Click the **Compose** button to generate an AI-assisted commit message based on 
 
 ### Multi-File Selection
 
-The Commit Graph and Inspect panels support multi-file selection using <kbd>Shift</kbd>-click and <kbd>Ctrl/⌘</kbd>-click in Working Changes, commit details, compare, compose, and review file lists. You can stage, unstage, discard, or stash all the selected files at once. Each file also has its own inline action buttons.
+The Commit Graph and Inspect panels support multi-file selection using <kbd>Shift</kbd> + click and <kbd>Ctrl/⌘</kbd> + click in Working Changes, commit details, compare, compose, and review file lists. You can stage, unstage, discard, or stash all the selected files at once. Each file also has its own inline action buttons.
 
 To ignore untracked files, right-click one or more of them in Working Changes and select **Add to .gitignore**. GitLens appends an entry for each file to the `.gitignore` at the repository root, creates that file if it does not exist, and opens it so you can review the change.
 
@@ -370,7 +388,11 @@ For GitHub and GitLab, GitLens shows a **Pull Request icon** on branches with ac
 You can hide individual remotes, branches, or tags from the Commit Graph to show only the refs you are working with.
 
 - **To hide**: Right-click a branch or tag pill and select **Hide Local Branch**, **Hide Remote Branch**, or **Hide Tag**. To hide every branch of a remote, including branches added later, right-click a remote branch pill or a remote in the side bar's **Remotes** panel and select **Hide Remote**. To hide whole classes of refs, use the scope/filter popover next to the search box.
-- **To show again**: In the Commit Graph header, select the hidden refs button (its tooltip reads, for example, *2 hidden branches and tags*) to open the **Hidden Branches / Tags** menu, then select the ref, or select **Show All**. Hidden refs also stay listed, dimmed, in the side bar's **Branches**, **Remotes**, and **Tags** panels; right-click one and select **Show Local Branch**, **Show Remote Branch**, **Show Tag**, or **Show Remote**. Showing one branch of a hidden remote keeps the rest of that remote hidden.
+- **To show again**: In the Commit Graph header, select the hidden branches and tags button (its tooltip reads, for example, *2 hidden branches and tags*) to open the **Hidden Branches / Tags** menu, then select the ref, or select **Show All**. Hidden branches, remotes, and tags also stay listed, dimmed, in the side bar's **Branches**, **Remotes**, and **Tags** panels; right-click one and select **Show Local Branch**, **Show Remote Branch**, **Show Tag**, or **Show Remote**. Showing one branch of a hidden remote keeps the rest of that remote hidden.
+
+Separately from the branches, remotes, and tags you hide yourself, GitLens hides commits in local repositories that only refs created by other tools reach. By default, it hides agent checkpoints and prefetched commits from Git maintenance. These commits do not appear in the Commit Graph or in commit search. A commit that any branch, remote, tag, or stash reaches is never hidden. A `commit:` search for a hidden commit's SHA still finds it.
+
+To change which refs hide commits, select **Hidden Refs** in the **General** group of [GitLens Settings](/gitlens/gitlens-settings/#general), or edit `gitlens.hiddenRefPatterns`. If you jump to a commit hidden this way, the graph says that it is hidden by the Hidden Refs setting. It offers **Open Details**, **Show Hidden Commits…** (when GitLens knows which pattern hides the commit), and **Settings**.
 
 <figure>
   <img src="/wp-content/uploads/gl-hide-refs-01-v3@2x.gif" alt="Hiding a branch in the Commit Graph: right-clicking the conflict-branch ref opens its context menu, and choosing Hide Local Branch removes the ref from the graph" class="help-center-img img-bordered">
@@ -393,9 +415,10 @@ You can further control what is shown using the filter dropdown:
   - Tags
   - Stashes
 - Option to **dim merge commits**
+- **Show Agent Attribution** (on by default) — show the icon of the AI agent that authored or assisted with a commit in the **Author** column
 
 <figure>
-  <img src="/wp-content/uploads/gl-filter-options-2-01-v4@2x.png" alt="The Commit Graph branch-visibility menu: All, Current, Smart, Agent and Favorited Branches, Focus Branch and Focus Pull Request, and under Graph Options the ringed toggles for remote-only branches, stashes and tags, then Simplify Merge History and Dim Merge Commit Rows" class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-filter-options-2-01-v4@2x.png" alt="The Commit Graph branch-visibility menu: All, Current, Smart, Agent and Favorited Branches, Focus Branch and Focus Pull Request, and under Graph Options the ringed toggles for remote-only branches, stashes and tags, then Simplify Merge History, Dim Merge Commit Rows and a checked Show Agent Attribution" class="help-center-img img-bordered">
   <figcaption style="text-align: center; color: #888">Customize your view with filter presets</figcaption>
 </figure>
 
@@ -407,7 +430,7 @@ The **Minimap** shows a summary of repository activity over time:
 
 - Locate `HEAD`, remotes, tags, and stashes
 - Jump to any region in the graph
-- Toggle it with the **Minimap icon** in the top right
+- Select **Show Minimap** or **Hide Minimap** beside the search box, or turn **Minimap** on or off in the **Layout** menu
 
 <figure>
   <img src="/wp-content/uploads/gl-minimap-2.png" alt="Minimap view in Commit Graph" class="help-center-img img-bordered">

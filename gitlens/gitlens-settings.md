@@ -13,12 +13,12 @@ git_hosts: [generic]
 integrations: [github, gitlab, bitbucket, azure-devops, jira, jira-data-center, linear, trello, claude-code, codex, copilot-cli, opencode]
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [settings, settings-editor, settings-json, views, blame, commit-graph, ai, keyboard-shortcuts]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gl-start-here"
     nav_label: "GitLens Settings Overview"
@@ -30,7 +30,7 @@ custom_fields:
     card_description: "Learn how to access and customize GitLens settings in Visual Studio Code"
     rank_math_description: "Open GitLens Settings to customize GitLens in Visual Studio Code, and look up each GitLens setting for settings.json."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Overview
 
@@ -43,7 +43,12 @@ To open the editor, run _GitLens: Open Settings_ (`gitlens.showSettingsPage`) fr
   <figcaption style="text-align:center; color:#888">GitLens Settings, Inline Blame category</figcaption>
 </figure>
 
-The editor's navigation rail on the left lists **Account**, **Notifications**, and **Get Started** at the top, followed by 4 groups: **Integrations**, **Views**, **Editor**, and **General**. Each category shows its controls with live previews, and changes apply immediately. Use the search bar at the top to filter across all categories, and the **User / Workspace** scope toggle to apply changes globally or to the current workspace only.
+The editor's navigation rail on the left lists **Account**, **Notifications**, and **Get Started** at the top, followed by 4 groups: **Integrations**, **Views**, **Editor**, and **General**. Each category shows its controls with live previews, and changes apply immediately. Use the search bar at the top to filter across all categories. Use the **Save for** toggle (**User** or **Workspace**) to apply changes globally or to the current workspace only.
+
+Format template fields are the exception to immediate changes:
+
+- A format field applies your change when you press Enter or leave the field.
+- The multi-line formats (**Commit tooltip format**, **Stash tooltip format**, **Hover tooltip format**, and **Commit details format**) use a multi-line box. Enter adds a line, and **Ctrl/⌘ + Enter** or leaving the field applies the change.
 
 ### Setup
 
@@ -90,6 +95,8 @@ Use the **Integrations** group to set up AI, agents, cloud integrations, and oth
 - Install or uninstall GitKraken Hooks (**Hooks**), which let GitLens track the agent's sessions and coordinate permissions.
 
 Hooks are available for Claude Code, Codex, GitHub Copilot CLI, and OpenCode. Codex does not run the hooks until you trust them by running `/hooks` in Codex. Until then, a warning icon next to an installed Codex row shows this reminder and a button to start a Codex session.
+
+GitLens pauses live Claude Code session status when the `claude` program does not respond. While it is paused, and if AI features are turned on and allowed by your organization, the **Agents** category shows a warning. Select **Try Again** to check again. On macOS, the warning also offers **Open Privacy & Security**, which opens that pane of System Settings.
 
 <figure>
   <img src="/wp-content/uploads/gl-settings-agents-table-01-v2@2x.png" alt="The Agents category of GitLens Settings: a table of agents with Default, MCP and Hooks columns, listing Copilot Chat and the detected Claude Code, Codex, GitHub Copilot CLI and OpenCode CLIs with their GitKraken Hooks state, the Hooks column header ringed." class="help-center-img img-bordered">
@@ -161,7 +168,7 @@ Use the **Views** group to configure the Commit Graph and the GitLens views in t
 - **Stashes**: configure the Stashes view layout and display options.
 
 <figure>
-  <img src="/wp-content/uploads/gl-settings-views-01-v3@2x.png" alt="GitLens Settings with the Commits view category selected in the Views group: format templates for the commit label, commit description, commit tooltip, file rows and file description, each with a token picker, and a footer link to the full gitlens.views.commits options in the VS Code Settings UI" class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-settings-views-01-v3@2x.png" alt="GitLens Settings with the Commits view category selected in the Views group, showing the commit label, commit description, file and file description formats as single-line fields and the Commit tooltip format as a multi-line box. A footer points to gitlens.views.commits and gitlens.views in the VS Code Settings UI." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Commits view category</figcaption>
 </figure>
 
@@ -169,7 +176,7 @@ Use the **Views** group to configure the Commit Graph and the GitLens views in t
 
 ### General
 
-Use the **General** group to configure date formatting and the GitLens items in menus and toolbars.
+Use the **General** group to configure date formatting, the GitLens items in menus and toolbars, and the refs whose commits GitLens hides.
 
 <figure>
   <img src="/wp-content/uploads/gl-settings-dates-01-v2.png" alt="GitLens Settings Dates and Times category showing date format options" class="help-center-img img-bordered">
@@ -178,6 +185,21 @@ Use the **General** group to configure date formatting and the GitLens items in 
 
 - **Dates & Times**: control absolute and relative date formatting across GitLens.
 - **Menus & Toolbars**: show or hide GitLens items in editor context menus, title bars, and toolbars.
+- **Hidden Refs**: choose which refs created by other tools have their commits hidden in GitLens, such as in the Commit Graph and commit search. GitLens hides a commit only when no branch, remote, tag, or stash reaches it. Branches, remotes, tags, and stashes themselves are never hidden.
+
+**Hidden Refs** lists 2 built-in patterns, **Agent checkpoints** (`refs/agents/*`) and **Prefetched commits** (`refs/prefetch/*`), both selected by default, followed by any patterns you add. The **Source** column shows whether each pattern is **Built in** or comes from your **User** or **Workspace** settings.
+
+- Clear a pattern's checkbox to show its commits again.
+- To hide another tool's refs, type a full ref name in **Add a pattern**, such as `refs/my-tool/*`, and select **Hide**. A `*` matches nested refs.
+- Select the trash icon beside a pattern you added to remove it.
+- After you change a built-in pattern, select **Reset to defaults** to restore the built-in patterns.
+
+Changes save to the scope selected in the **Save for** toggle. Hidden refs apply to local repositories. They are separate from hiding individual branches, remotes, or tags in the Commit Graph (see [Hiding Remotes, Branches, or Tags](/gitlens/gl-commit-graph/#hiding-remotes-branches-or-tags)).
+
+<figure>
+  <img src="/wp-content/uploads/gl-settings-hidden-refs.png" alt="GitLens Settings with the Hidden Refs category selected in the General group, listing the built-in Agent checkpoints and Prefetched commits patterns, each checked with a Built in source badge. Below the list are the Add a pattern field and the Hide button." class="help-center-img img-bordered">
+  <figcaption style="text-align:center; color:#888">Hidden Refs category</figcaption>
+</figure>
 
 ***
 
@@ -1399,17 +1421,17 @@ These settings control how files and avatars are displayed, and what clicking a 
 </tr>
 <tr>
 <td><code>gitlens.remotes</code></td>
-<td>Defines custom remote services to match Git remotes for detecting custom domains or supporting additional remote services.<br><br>Supported types include:<br>
+<td>Defines custom remote services to match Git remotes for detecting custom domains or supporting additional remote services.<br><br>GitLens can also add a rule for you: when you open or copy a link on a remote whose host GitLens does not recognize, it asks what runs on the host and saves the rule. See <a href="/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host">Set Up an Unrecognized Remote Host</a>.<br><br>Supported <code>type</code> values include:<br>
 <ul>
-<li>GitHub</li>
-<li>GitLab</li>
-<li>Gerrit</li>
-<li>GoogleSource</li>
-<li>Gitea</li>
-<li>AzureDevOps</li>
-<li>Bitbucket</li>
-<li>BitbucketServer</li>
-<li>Custom</li>
+<li><code>GitHub</code></li>
+<li><code>GitLab</code></li>
+<li><code>Gerrit</code></li>
+<li><code>GoogleSource</code></li>
+<li><code>Gitea</code></li>
+<li><code>AzureDevOps</code></li>
+<li><code>Bitbucket</code></li>
+<li><code>BitbucketServer</code></li>
+<li><code>Custom</code></li>
 </ul>
 Examples:<br>
 <pre><code>\"gitlens.remotes\": [{ \"domain\": \"git.corporate-url.com\", \"type\": \"GitHub\" }]</code></pre>
@@ -1473,7 +1495,7 @@ Another custom example:<br>
 </tr>
 <tr>
 <td><code>gitlens.defaultDateLocale</code></td>
-<td>Specifies the locale for date formatting, using a <a href="https://en.wikipedia.org/wiki/IETF_language_tag#List_of_major_primary_language_subtags" rel="nofollow">BCP 47 language tag</a>. Defaults to the VS Code locale. Use <code>system</code> to follow the current system locale or specify a locale like <code>en-US</code> (US English), <code>en-GB</code> (British English), <code>de-DE</code> (German), <code>ja-JP</code> (Japanese), etc.<br><br>This setting affects only date formatting. GitLens has no separate interface-language setting: it follows VS Code's display language, with translations for Spanish, Simplified Chinese, and Traditional Chinese and English as the fallback. To change it, run <em>Configure Display Language</em> from the Command Palette.</td>
+<td>Specifies the locale for date formatting, using a <a href="https://en.wikipedia.org/wiki/IETF_language_tag#List_of_major_primary_language_subtags" rel="nofollow">BCP 47 language tag</a>. Defaults to the VS Code locale. Use <code>system</code> to follow the current system locale or specify a locale like <code>en-US</code> (US English), <code>en-GB</code> (British English), <code>de-DE</code> (German), <code>ja-JP</code> (Japanese), etc.<br><br>This setting affects only date formatting. GitLens has no separate interface-language setting: it follows VS Code's display language, with translations for Spanish, Simplified Chinese, Traditional Chinese, and Hebrew, and English as the fallback. To change it, run <em>Configure Display Language</em> from the Command Palette.</td>
 </tr>
 <tr>
 <td><code>gitlens.defaultDateShortFormat</code></td>
@@ -1837,6 +1859,10 @@ Another custom example:<br>
 <td>Maximum number of items shown in search results. Use 0 for no limit.</td>
 </tr>
 <tr>
+<td><code>gitlens.hiddenRefPatterns</code></td>
+<td>Specifies the ref patterns (full ref names, such as <code>refs/agents/*</code>) whose commits are hidden when no branch, remote, tag, or stash reaches them. <code>refs/agents/*</code> and <code>refs/prefetch/*</code> are hidden by default. Set a pattern to <code>false</code> to show it. Patterns that would hide branches, remotes, tags, or stashes are ignored. Applies to local repositories. You can also edit the patterns in the <a href="#general">Hidden Refs</a> category of GitLens Settings.</td>
+</tr>
+<tr>
 <td><code>gitlens.advanced.messages</code></td>
 <td>Specifies which messages to suppress.</td>
 </tr>
@@ -2023,6 +2049,14 @@ GitLens defines themable colors. VS Code themes can set them, and you can custom
 <td>Dims (deemphasizes) merge commit rows in the graph.</td>
 </tr>
 <tr>
+<td><code>gitlens.graph.showCommitMessageBody</code></td>
+<td>Shows the body of a multi-line commit message after its summary in the Commit Graph. When off, only the first line shows. On by default.</td>
+</tr>
+<tr>
+<td><code>gitlens.graph.showAgentAttribution</code></td>
+<td>Shows which AI agent authored or assisted with each commit in the Commit Graph. On by default.</td>
+</tr>
+<tr>
 <td><code>gitlens.graph.scrollRowPadding</code></td>
 <td>Number of rows from the edge at which the graph scrolls when changing the selected row via keyboard or search.</td>
 </tr>
@@ -2145,9 +2179,9 @@ Honored when opening the Commit Graph from the command palette.
 <tr>
 <td><code>gitlens.graph.details.location</code></td>
 <td>Controls where the details panel appears relative to the graph.<br><br>
-<code>right</code>: shows the details panel to the right of the Commit Graph<br>
+<code>right</code>: shows the details panel to the side of the Commit Graph<br>
 <code>bottom</code>: shows the details panel below the Commit Graph<br>
-<code>auto</code> (default): places the details panel to the right of or below the Commit Graph automatically</td>
+<code>auto</code> (default): places the details panel to the side of or below the Commit Graph, based on the available width</td>
 </tr>
 <tr>
 <td><code>gitlens.graph.details.maximizeOnMode</code></td>
@@ -2299,7 +2333,13 @@ Honored when opening the Commit Graph from the command palette.
 <tr>
 <td><code>gitlens.graph.shortcuts.overrides</code></td>
 <td>Changes or disables individual Commit Graph keyboard shortcuts, keyed by shortcut id. To see an id, press <kbd>?</kbd> in the Commit Graph and hover a shortcut; only shortcuts that show an id can be changed.<br><br>
-Set an id to a key combination, a list of them, or <code>false</code> to disable it. A key ending in <code>.*</code> set to <code>false</code> disables every shortcut with that prefix (for example, <code>"panels.*": false</code>), and <code>"*": false</code> disables them all; wildcards cannot rebind. Key combinations join modifiers (<code>ctrl</code>, <code>alt</code>, <code>shift</code>, <code>meta</code>, or <code>mod</code> for <kbd>Ctrl/⌘</kbd>) with <code>+</code> before a key, for example <code>"mod+shift+ArrowUp"</code>. Letters and digits use physical key names (<code>KeyA</code> to <code>KeyZ</code>, <code>Digit0</code> to <code>Digit9</code>); other keys use their <code>KeyboardEvent.key</code> value (<code>ArrowUp</code>, <code>Enter</code>, <code>/</code>, or <code>" "</code> for Space). Modifier and key names are not case-sensitive (<code>"ALT+keym"</code> works like <code>"alt+KeyM"</code>), but a single character is matched exactly.<br><br>
+Set an id to a key combination, a list of them, or <code>false</code> to disable it.
+<ul>
+<li>A key ending in <code>.*</code> set to <code>false</code> disables every shortcut with that prefix (for example, <code>"panels.*": false</code>), and <code>"*": false</code> disables them all. Wildcards cannot rebind.</li>
+<li>Key combinations join modifiers (<code>ctrl</code>, <code>alt</code>, <code>shift</code>, <code>meta</code>, or <code>mod</code> for <kbd>Ctrl/⌘</kbd>) with <code>+</code> before a key, for example <code>"mod+shift+ArrowUp"</code>.</li>
+<li>Letters and digits use physical key names (<code>KeyA</code> to <code>KeyZ</code>, <code>Digit0</code> to <code>Digit9</code>). Other keys use their <code>KeyboardEvent.key</code> value (<code>ArrowUp</code>, <code>Enter</code>, <code>/</code>, or <code>" "</code> for Space).</li>
+<li>Modifier and key names are not case-sensitive (<code>"ALT+keym"</code> works like <code>"alt+KeyM"</code>), but a single character is matched exactly.</li>
+</ul>
 If a combination has an unknown modifier or key name, GitLens ignores it, keeps the shortcut's default keys, and writes the reason to the <em>GitLens</em> output channel.</td>
 </tr>
 </tbody>

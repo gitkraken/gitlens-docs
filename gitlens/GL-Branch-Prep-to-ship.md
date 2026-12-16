@@ -14,12 +14,12 @@ git_hosts: [generic]
 integrations: []
 hosted_variant: both
 status: GA
-last_verified: 2026-09
+last_verified: 2026-12
 llms_include: true
 tags: [branches, compare, commit-composer, ai-rebase, merge-conflicts, ai-review, commit-graph]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 
 custom_fields:
     nav_category: "gl-workflows"
@@ -35,7 +35,7 @@ custom_fields:
     entry_order: 30
     rank_math_description: "Check where your branch stands, compare it, clean up its commits, rebase, resolve conflicts and review it in the GitLens Commit Graph before you merge."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Use the GitLens Commit Graph to get a finished change ready to merge. Upstream changes, messy commit history, overlapping work, and merge conflicts can all stand between your work and a branch that is ready to ship. From the Commit Graph, you can:
 
@@ -124,7 +124,7 @@ After you update your branch and resolve its conflicts, give the resulting chang
 Use [Review Changes](/gitlens/gl-review-changes/) to read each changed file and check it off as viewed. With GitKraken AI, select **Review Diff** to surface findings tagged by severity before you open or update your pull request.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with Uncommitted and Branch scope presets above the unstaged changes and the unpushed commit, a checklist reading &quot;1 of 3 viewed&quot; with one file checked as viewed and README.md marked excluded, and an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
 </figure>
 
 If something needs another pass, address it yourself or send the findings back to your coding agent with **Address Findings with Agent** before the branch moves forward.

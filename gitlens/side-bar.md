@@ -13,12 +13,12 @@ git_hosts: [generic]
 integrations: []
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [sidebar, views, inspect, commits, branches, file-history, worktrees, search-compare]
 taxonomy:
   category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gl-start-here"
     nav_label: "GitLens Views"
@@ -31,7 +31,7 @@ custom_fields:
     rank_math_description: "GitLens adds views such as Commits, Branches, Worktrees, and Search & Compare to the GitLens Inspect, GitLens, and Source Control sidebars in VS Code."
 ---
 
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 GitLens views appear in 3 sidebars in Visual Studio Code:
 
@@ -185,6 +185,14 @@ The **Commit Details** tab updates as you move your cursor through the file or s
   <img src="/wp-content/uploads/gl-inspect-commit-details-01-v3@2x.png" class="help-center-img img-bordered" alt="GitLens Inspect view showing the details of the commit under the caret: the author and date, the commit message ending in &quot;Closes #7&quot;, the Autolinks section listing the resolved #7 pull-request chip, and the changed file">
 </figure>
 
+When an AI agent authored, committed, or co-authored a commit, a chip with the agent's icon and name appears before the commit's autolinks. If more than one agent is involved, the chip names the first agent and adds a count, such as **+1**. Hover over the chip to see each agent's role, such as *Authored by*, *Co-authored with*, or *Committed by*.
+
+The author's hover card also lists the agents under **AI assistance**, with a note on where GitLens found them, such as *From the commit's Co-authored-by trailers*. The chip appears on commits only, not on uncommitted changes or stashes. It appears even when autolinks are turned off.
+
+<figure>
+  <img src="/wp-content/uploads/gl-inspect-agent-attribution.png" alt="Inspect view showing a commit by Alex Lee with a Co-authored-by: Claude trailer, where a Claude chip with the agent's icon sits ahead of &quot;No Autolinks Found&quot;. Its tooltip reads &quot;Co-authored with Claude&quot;." class="help-center-img img-bordered">
+</figure>
+
 ### Overview
 
 The **Overview** tab helps you stage or unstage changes, open files to view modifications, and access associated pull requests. To review the [Code Suggestions](/gitlens/gl-code-suggest/) on a pull request, expand the pull request in a GitLens view, and then expand **Code Suggestions**.
@@ -307,12 +315,27 @@ The **Branches** view lists all local branches and includes:
   - **Changes to pull** — incoming commits
 - Associated pull request — shown when linked to a branch
 
-A branch that is not published yet offers **Publish Branch**, inline and in its context menu. If the branch's repository has no remotes at all, **Publish Repository** takes its place; it opens the Git Command Palette's **Publish** step, where you can create a repository on a hosting provider or add a remote (see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette)). Each repository is judged on its own, so in a workspace with several repositories, branches of a published repository still offer **Publish Branch**. Worktree rows in the **Worktrees** view work the same way.
+A branch that is not published yet offers **Publish Branch** inline and in its context menu. If the branch's repository has no remotes at all, **Publish Repository** takes its place; it opens the Git Command Palette's **Publish** step, where you can create a repository on a hosting provider or add a remote (see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette)). Each repository is judged on its own, so in a workspace with several repositories, branches of a published repository still offer **Publish Branch**. Worktree rows in the **Worktrees** view work the same way.
 
 <figure>
   <img src="/wp-content/uploads/gl-views-publish-repository-01-v4@2x.png" class="help-center-img img-bordered" alt="The Branches view in the Source Control side bar listing two repositories, Playground2026 and release-notes, with the context menu open on release-notes' main branch. The repository has no remotes, so the menu offers Publish Repository (below Switch Branch... and Open in Commit Graph) and no Publish Branch." />
   <figcaption style="text-align: center; color: #888">Publish Repository on a branch in a repository with no remotes</figcaption>
 </figure>
+
+### Branches Whose Work Has Landed
+
+A branch has landed when its work has been merged into its merge target. When a branch's upstream branch is gone and its work has landed, the branch's upstream status row shows a merge icon and says where the work went, instead of **Missing upstream branch**. For example, the row reads **Merged via Pull Request #12**, **Branch Merged into main**, or **Branch Likely Merged into main**. When the target is a local branch only, the row reads **Branch Merged Locally into main**.
+
+The **Branches**, **Commits**, and **Repositories** views show this row only while the branch's tip is the commit that landed. To recognize a merged pull request, GitLens needs a connected hosting integration, and the view's pull request settings must be turned on.
+
+From that row you can:
+
+- Select **Delete Branch...** to delete the branch, or **Delete Worktree...** when the branch is checked out in another worktree.
+- Select **Switch Branch...** to move off the branch first.
+
+A merged pull request listed under a landed branch offers the same **Delete Branch...** or **Delete Worktree...**. The confirmation step says why the delete is safe, such as *Pull request #12 was merged* or *Its changes are in 'main' (likely squash or rebase merged)*. GitLens turns on **Force** for you only when the branch's tip is the head of the merged pull request.
+
+On a landed branch's row, inline actions such as **Publish Branch**, **Push**, and **Create Pull Request** no longer appear. They stay in the branch's context menu.
 
 ***
 
@@ -374,6 +397,8 @@ The **Launchpad** view lists your pull requests as a tree in the sidebar. You ca
 
 The view is hidden by default. To open it, run `GitLens: Show Launchpad View` from the Command Palette.
 
+To start work on one of your issues from the view, select **Start Work on an Issue...** in the view's title bar. It opens [Start Work](/gitlens/gl-features-pull-requests-and-collaboration/#start-work-pro), which needs a connected issue integration.
+
 ***
 
 ## Workspaces
@@ -432,7 +457,13 @@ Right-click a repository and choose **Remove from Workspace...** to remove it.
 
 ### Converting to Cloud Workspaces
 
-To convert a local Workspace, click **Convert to Cloud Workspace...**, add a name and description, and save. Your Workspace is then available across GitKraken tools.
+To convert a local Workspace:
+
+1. Click **Convert to Cloud Workspace...**.
+2. Add a name and description.
+3. Save.
+
+Your Workspace is then available across GitKraken tools.
 
 <figure>
   <img src="/wp-content/uploads/gl-convert-workspace-to-cloud.png" class="help-center-img img-bordered" alt="Convert local Workspace to GitKraken Cloud">
@@ -496,6 +527,8 @@ Right-click a worktree in the Worktrees view to run these actions:
 The agent session actions appear when GitLens AI features are enabled.
 
 When you select **Run Task on Worktree...**, the list shows your recent tasks and the tasks defined in your workspace first. Select **All Tasks...** to see every available task. To set a default task, select the checkmark next to a task. The **Run Default Task** button on Working Changes rows in the Commit Graph runs the default task.
+
+When a worktree's branch has landed, a merged pull request listed under the worktree offers **Delete Worktree...**. The action does not appear for the worktree open in the current window. The confirmation step shows why the delete is safe. For more, see [Branches Whose Work Has Landed](/gitlens/side-bar/#branches-whose-work-has-landed).
 
 ***
 
