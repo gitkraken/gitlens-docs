@@ -84,7 +84,7 @@ To try Pro features, [start your free 14-day trial](https://gitkraken.dev/regist
 
 Connecting your code host lets GitLens show pull requests beside your branches and commits. It is also required for Launchpad and Code Suggest.
 
-1. Open the Command Palette and run **GitLens: Manage Integrations**.
+1. Open the Command Palette and run **GitLens: Manage Integrations...**.
 2. Select **Connect** for your provider.
 3. Follow the prompts to authorize GitLens, then return to your IDE.
 

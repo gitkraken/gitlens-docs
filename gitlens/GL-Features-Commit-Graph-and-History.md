@@ -76,35 +76,36 @@ The Commit Graph opens automatically when you click the GitLens icon in the Acti
 
 The Commit Graph header shows:
 
-- **Repository** — the hosting provider's icon. Hover it for a card with the repository name, **Open on &lt;provider&gt;**, and the provider connection. The editor tab is titled *Commit Graph: &lt;repository&gt;*.
+- **Repository** — the hosting provider's icon, or a repository icon when GitLens does not recognize the host or the repository has no remote. With more than one repository open, it also shows the repository's name while the header has room. Hover it for a card with the repository name, **Open on &lt;provider&gt;**, and, for a provider GitLens has an integration for, the provider connection. The editor tab is titled *Commit Graph: &lt;repository&gt;*.
 - **Checked-out branch**, with a count of your working changes beside it when you have any
-- **Git action** — one button for the next Git step the branch needs, with a menu of the other actions. While the header has room, **Fetch** stays beside it with the time since the last fetch. On a diverged branch, **Force Push** also stays there.
+- **Git action** — one button for the next Git step the branch needs, with a menu that repeats that step and holds the other actions. While the header has room, a **Fetch** button stays beside it. Hover **Fetch** for the time since the last fetch. On a diverged branch, **Force Push** also stays there, unless its pull request is in a merge queue or its work has landed.
 - **Launchpad** — your pull requests and ways to start new work (see [Launchpad](/gitlens/gl-launchpad/))
+- **Notifications** — when you're signed in, a bell shows how many unread messages from GitKraken you have
 - **Account button** — your avatar and plan, last in the header
 
 From here, you can:
 
-- Click the branch name to focus the graph on the branch, and click it again to unfocus. Hover it for **Switch Branch...**, **Focus on Current Branch**, **Focus on a Branch...**, and, while the graph is scoped to a worktree, **Unscope Worktree**. While the branch is focused, **Focus on Current Branch** reads **Unfocus Current Branch**, and on a detached HEAD it is not shown.
+- Click the branch name to focus the graph on the branch, and click it again to unfocus (not available on a detached HEAD). Hover it for **Switch Branch...**, **Focus on Current Branch**, and **Focus on a Branch...**. While the graph is scoped to a worktree, the first item reads **Switch Branch in Worktree...** and **Unscope Worktree** is added. While the branch is focused, **Focus on Current Branch** reads **Unfocus Current Branch**, and on a detached HEAD it is not shown.
 - Click the working changes count (**Jump to WIP**) to jump to the Working Changes row.
-- Click the Git action button to run the step it shows:
+- Click the Git action button to run the step it shows (**Resolve Conflicts** instead jumps to the Working Changes row and opens its details):
   - The resolve or continue action while an operation is paused or files have conflicts
-  - **Pull** when the branch is behind its upstream
+  - **Pull** when the branch is behind its upstream, unless it is also ahead and its work has landed
   - **Push** when the branch is ahead, except while its pull request is in a merge queue or after its work has landed
-  - **Publish Branch** when the branch has no upstream
+  - **Publish Branch** when the branch has no upstream and its work has not landed
   - **Fetch** otherwise
 - Click the arrow beside the Git action button to open its menu:
   - The branch's status
-  - The other actions, such as **Push N commits**, **Fetch** with the last fetched time, and **Stash Changes...** when you have working changes
-  - The **Auto-fetch** checkbox
-  - **Jump to** links for the upstream, the oldest incoming commit, the oldest outgoing commit, and HEAD
+  - The button's own step and the other actions, such as **Push N commits**, **Fetch** with the last fetched time, and **Stash Changes...** when you have working changes and no conflicts or paused operation
+  - When the repository has a remote, the **Auto-fetch** checkbox, or *Auto-fetch handled by VS Code Git* when VS Code's own Git auto-fetch is on
+  - **Jump to** links for the upstream, the oldest incoming commit (when the branch is behind), the oldest outgoing commit (when it is ahead), and HEAD
 - Click **Launchpad** for a **Needs you** summary of your pull requests from your connected integrations, **Open Launchpad**, and a **Start** group: **Start Work on an Issue…**, **Start Review on a PR…**, **Create Branch…**, **Create Worktree…**, and **Apply / Pop Stash…**.
-- If GitLens does not recognize the host of one of the repository's remotes, the repository icon is marked. Hover it and select **Set Up Remote...**, or **No Web Interface** to stop GitLens asking about that host. For details, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).
+- If GitLens does not recognize the host of the repository's main remote (its default remote or `origin`), or of any remote when none is recognized, and you have not marked that host as having no web interface, the repository icon is marked. Hover it and select **Set Up Remote...**, or **No Web Interface** to stop GitLens asking about that host. For details, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).
 - Click **Publish Repository** to open the Git Command Palette's **Publish** step with **Publish Repository…** selected. That choice creates a repository on a hosting provider and publishes the current branch to it. To add a remote of your own instead, choose **Add Remote…** (see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette)). **Publish Repository** replaces **Publish Branch** when the repository has no remotes, and **Fetch** is hidden then.
-- Click the account button to open its popover. The popover holds your account actions (**Synchronize Status**, **Manage Account**, **Send Feedback**, and **Sign Out**), the AI model you use and your GitKraken AI usage, your agents, and your connected integrations. Sections that are not set up yet offer **Set up AI**, **Set up agents**, or **Set up integrations**, which open GitLens Settings.
+- Click the account button to open its popover. The popover holds your account actions (**Send Feedback**, **Synchronize Status**, **Manage Account**, and **Sign Out**), the AI model you use and your GitKraken AI usage, your agents, and your connected integrations. Sections that are not set up yet offer **Set up AI**, **Set up agents**, or **Set up integrations**, which open GitLens Settings.
 
 <figure>
   <img src="/wp-content/uploads/gl-graph-info-01-v4@2x.png" srcset="/wp-content/uploads/gl-graph-info-01-v4@2x.png" alt="The top of the Commit Graph in the editor area, tab &quot;Commit Graph: Playground2026&quot;: the header shows the GitHub icon and the main branch, a green Push 2 button with its menu open listing &quot;main is 2 commits ahead of origin/main on GitHub&quot;, Push 2 commits, Fetch (Last fetched last week), the Auto-fetch checkbox and Jump to Upstream, Oldest Outgoing and HEAD." class="help-center-img img-bordered">
-  <figcaption style="text-align: center; color: #888">The header's Git action menu holds the branch's other actions</figcaption>
+  <figcaption style="text-align: center; color: #888">The header's Git action menu holds the branch's status and actions</figcaption>
 </figure>
 
 > **Note:** To share feedback on the Commit Graph, join the [Commit Graph discussion on GitHub](https://github.com/gitkraken/vscode-gitlens/discussions/2158).

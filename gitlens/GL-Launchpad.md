@@ -67,7 +67,7 @@ To learn more about Launchpad, open the GitLens **Welcome** view, which includes
 
 ### Review Pull Requests
 
-The Launchpad shows pull requests for your repositories, grouped by status. The groups include:
+The Launchpad shows your pull requests from your connected integrations, grouped by status. The groups include:
 
 - **Ready to Merge**
 - **Blocked**
@@ -86,7 +86,7 @@ Select a pull request to:
 - Rebase its stack with **Rebase Stack...**, for a GitHub stacked pull request
 - Switch to the branch or worktree
 
-After you merge a pull request with **Merge...**, GitLens offers to delete its local branch if the branch's tip still matches the pull request's head. The message reads, for example, *Pull request #12 was merged. Do you want to delete the local branch 'feature/login'?* Select **Delete Branch**, or **Delete Worktree** when the branch is checked out in a worktree other than the main one. For a GitHub stacked pull request, GitLens can offer **Delete Branches** for the local branches of the merged layers. It skips any branch checked out in the main worktree or in a worktree open in VS Code. The same offer follows a merge from the Commit Graph. To stop these offers, select **Don't Show Again**, which sets `suppressPullRequestMergedCleanupPrompt` in `gitlens.advanced.messages`.
+After you merge a pull request with **Merge...**, GitLens offers to delete its local branch if the branch's tip still matches the pull request's head. The message reads, for example, *Pull request #12 was merged. Do you want to delete the local branch 'feature/login'?* Select **Delete Branch**, or **Delete Worktree** when the branch is checked out in a worktree other than the main one. For a GitHub stacked pull request, GitLens can offer **Delete Branches** for the local branches of the merged layers. It skips any branch checked out in the main worktree or in a worktree open in the current VS Code window. The same offer follows a merge from the Commit Graph, unless the pull request's branch is your current branch. To stop these offers, select **Don't Show Again**, which sets `suppressPullRequestMergedCleanupPrompt` in `gitlens.advanced.messages`.
 
 To find a pull request that is not in your list, select **Search for Pull Request...** and enter a term. Launchpad matches the term against pull request titles and descriptions. You can also paste a pull request URL to act on that pull request.
 
@@ -95,7 +95,7 @@ To start work on one of your issues instead, select **Start Work on an Issue…*
 - **Start Work on an Issue...** in the title bar of the **Launchpad** view
 - The **Launchpad** button (rocket icon) in the Commit Graph header, which opens a menu with a **Needs you** summary of your pull requests, **Open Launchpad**, and a **Start** group: **Start Work on an Issue…**, **Start Review on a PR…**, **Create Branch…**, **Create Worktree…**, and **Apply / Pop Stash…**
 
-Start Work needs a connected issue integration.
+Start Work needs a connected GitHub, GitHub Enterprise, GitLab, GitLab Self-Hosted, Azure DevOps, Azure DevOps Server, Bitbucket, Jira, or Linear integration.
 
 <figure>
   <img src="/wp-content/uploads/gl-view-pull-request.png" class="help-center-img img-bordered" alt="Pull request details in the Launchpad" />

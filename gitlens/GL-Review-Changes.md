@@ -64,13 +64,13 @@ The details panel switches to **Reviewing Changes** and lists the changed files.
 
 ### Choose what to review
 
-When you review a **Working Changes** row, a **Commits** pane at the top of the panel shows the uncommitted changes and your branch's commits. Its header shows the branch, its change counts, and the scope. The highlighted range is what you review. Drag the handles above and below the range to change it, or select one of the preset icons after **Scope:** in the pane's header (hover an icon to see its name):
+When you review a **Working Changes** row, a **Commits** pane at the top of the panel shows the uncommitted changes and your branch's commits. Its header shows the branch, its uncommitted change counts, its upstream status, its pull request if it has one, and the scope. The highlighted range is what you review. Drag the handles above and below the range to change it, or, when the header shows presets, select one of the preset icons after **Scope:** (hover an icon to see its name):
 
 - **Uncommitted**: only the uncommitted changes.
 - **Unpushed**: the uncommitted changes and the commits you have not pushed yet.
 - **Branch**: every commit since the branch split off from its merge target, plus the uncommitted changes.
 
-The selected preset is the current scope. GitLens hides a preset that would select the same changes as another one. For example, on a branch with no upstream, **Unpushed** would match **Branch**, so only **Branch** shows. Select the pane's header to fold it. A folded **Commits** pane shows the scope in words, for example **Branch · 3 commits**.
+The selected preset is the current scope. GitLens hides a preset that would select the same changes as another one. For example, on a branch with no upstream, **Unpushed** would match **Branch**, so **Unpushed** does not show. Select the pane's header to fold it. A folded **Commits** pane shows the scope in words, for example **Branch · 3 commits**.
 
 <figure>
   <img src="/wp-content/uploads/gl-review-scope-presets-01-v3@2x.png" alt="The Commits pane in Review mode: the branch name, change counts and Scope: with the Uncommitted, Unpushed and Branch preset icons, Unpushed selected. Below it the highlighted range covers the unstaged changes and the one unpushed commit, above the branch's pushed commits and its merge base." class="help-center-img img-bordered">
@@ -94,7 +94,7 @@ The checklist header counts your progress, for example **1 of 3 viewed**. Two ta
 
 When every included file is viewed, the header reads **Review complete**, with a count of files viewed and, after an AI review, the open and dismissed findings. Select **Copy Summary** to copy the summary. If findings are still open, select **Address Remaining with Agent** to send them to your coding agent.
 
-The **Checklist** pane, and the **Commits** and **Findings** panes when they show, fold to their headers. Select a pane's header to fold or unfold it. The **Findings** pane appears only after a review has run. Only one of the **Commits** and **Findings** panes is open at a time.
+The **Checklist** pane, and the **Commits** and **Findings** panes when they show, fold to their headers. Select a pane's header to fold or unfold it. The **Findings** pane appears once you start a review. Only one of the **Commits** and **Findings** panes is open at a time.
 
 ***
 

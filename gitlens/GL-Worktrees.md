@@ -76,7 +76,7 @@ Git cannot delete a branch while a worktree has it checked out. When you delete 
 
 If you delete several branches at once and only some of them are checked out in worktrees, GitLens handles those branches and their worktrees in this step, then deletes the remaining branches. When you prune a branch instead of deleting it, the step reads **Prune Branch & Delete Worktree**. To learn which branches **Git Prune Branches...** offers, see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette).
 
-When the branch's work has already landed, for example through a merged pull request, the confirmation step says why the delete is safe, such as *Pull request #12 was merged* or *Its changes are in 'main' (likely squash or rebase merged)*. In the **Branches** view, the upstream status row of a landed branch checked out in a worktree offers **Delete Worktree...** directly. For more, see [Branches Whose Work Has Landed](/gitlens/side-bar/#branches-whose-work-has-landed).
+When you delete a single branch from a GitLens view or the Commit Graph, and the branch's work has already landed, for example through a merged pull request, the confirmation step says why the delete is safe, such as *Pull request #12 was merged* or *Its changes are in 'origin/main' (likely squash or rebase merged)*. In the **Branches** view, when a landed branch checked out in a worktree has lost its upstream, its upstream status row offers **Delete Worktree...** directly. For more, see [Branches Whose Work Has Landed](/gitlens/side-bar/#branches-whose-work-has-landed).
 
 ### Start an Agent Session in a Worktree
 

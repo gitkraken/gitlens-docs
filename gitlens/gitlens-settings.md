@@ -43,11 +43,11 @@ To open the editor, run _GitLens: Open Settings_ (`gitlens.showSettingsPage`) fr
   <figcaption style="text-align:center; color:#888">GitLens Settings, Inline Blame category</figcaption>
 </figure>
 
-The editor's navigation rail on the left lists **Account**, **Notifications**, and **Get Started** at the top, followed by 4 groups: **Integrations**, **Views**, **Editor**, and **General**. Each category shows its controls with live previews, and changes apply immediately. Use the search bar at the top to filter across all categories. Use the **Save for** toggle (**User** or **Workspace**) to apply changes globally or to the current workspace only.
+The editor's navigation rail on the left lists **Account**, **Notifications**, and **Get Started** at the top, followed by 4 groups: **Integrations**, **Views**, **Editor**, and **General**. Each category shows its controls, and the **Editor** categories and the **Commit Graph** category also show a **Live preview**. Changes apply immediately. Use the search bar at the top to filter across all categories. When a folder is open, use the **Save for** toggle (**User** or **Workspace**) to apply changes globally or to the current workspace only. Without an open folder, changes save to your user settings.
 
-Format template fields are the exception to immediate changes:
+Format template fields and number fields are the exceptions to immediate changes:
 
-- A format field applies your change when you press Enter or leave the field.
+- A format field or number field applies your change when you press Enter or leave the field.
 - The multi-line formats (**Commit tooltip format**, **Stash tooltip format**, **Hover tooltip format**, and **Commit details format**) use a multi-line box. Enter adds a line, and **Ctrl/⌘ + Enter** or leaving the field applies the change.
 
 ### Setup
@@ -96,7 +96,7 @@ Use the **Integrations** group to set up AI, agents, cloud integrations, and oth
 
 Hooks are available for Claude Code, Codex, GitHub Copilot CLI, and OpenCode. Codex does not run the hooks until you trust them by running `/hooks` in Codex. Until then, a warning icon next to an installed Codex row shows this reminder and a button to start a Codex session.
 
-GitLens pauses live Claude Code session status when the `claude` program does not respond. While it is paused, and if AI features are turned on and allowed by your organization, the **Agents** category shows a warning. Select **Try Again** to check again. On macOS, the warning also offers **Open Privacy & Security**, which opens that pane of System Settings.
+GitLens pauses live Claude Code session status when the `claude` program does not respond twice in a row. While it is paused, and if AI features are turned on and allowed by your organization, the **Agents** category shows a warning. Select **Try Again** to check again. On macOS, the warning also offers **Open Privacy & Security**, which opens that pane of System Settings.
 
 <figure>
   <img src="/wp-content/uploads/gl-settings-agents-table-01-v2@2x.png" alt="The Agents category of GitLens Settings: a table of agents with Default, MCP and Hooks columns, listing Copilot Chat and the detected Claude Code, Codex, GitHub Copilot CLI and OpenCode CLIs with their GitKraken Hooks state, the Hooks column header ringed." class="help-center-img img-bordered">
@@ -194,7 +194,7 @@ Use the **General** group to configure date formatting, the GitLens items in men
 - Select the trash icon beside a pattern you added to remove it.
 - After you change a built-in pattern, select **Reset to defaults** to restore the built-in patterns.
 
-Changes save to the scope selected in the **Save for** toggle. Hidden refs apply to local repositories. They are separate from hiding individual branches, remotes, or tags in the Commit Graph (see [Hiding Remotes, Branches, or Tags](/gitlens/gl-commit-graph/#hiding-remotes-branches-or-tags)).
+Changes save to the scope selected in the **Save for** toggle. A pattern already set in your Workspace settings is changed there instead. Removing a pattern or resetting the built-in patterns clears them from both User and Workspace settings. Hidden refs apply to local repositories. They are separate from hiding individual branches, remotes, or tags in the Commit Graph (see [Hiding Remotes, Branches, or Tags](/gitlens/gl-commit-graph/#hiding-remotes-branches-or-tags)).
 
 <figure>
   <img src="/wp-content/uploads/gl-settings-hidden-refs-01-v2@2x.png" alt="GitLens Settings with the Hidden Refs category selected in the General group, listing the built-in Agent checkpoints and Prefetched commits patterns, each checked with a Built in source badge. Below the list are the Add a pattern field and the Hide button." class="help-center-img img-bordered">

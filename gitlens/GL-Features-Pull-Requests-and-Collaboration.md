@@ -89,7 +89,7 @@ Click a PR to:
 - Rebase the stack (for a GitHub stacked pull request)
 - Switch to the branch or open in a worktree
 
-After you merge a pull request with **Merge...**, GitLens offers to delete its local branch when the branch's tip still matches the pull request's head. Select **Delete Branch**, or **Delete Worktree** when the branch is checked out in a worktree other than the main one. For a GitHub stacked pull request, GitLens can offer **Delete Branches** for the merged layers' local branches. The same offer follows a merge from the Commit Graph. To stop these offers, select **Don't Show Again**, which sets `suppressPullRequestMergedCleanupPrompt` in `gitlens.advanced.messages`.
+After you merge a pull request with **Merge...**, GitLens offers to delete its local branch when the branch's tip still matches the pull request's head. Select **Delete Branch**, or **Delete Worktree** when the branch is checked out in a worktree other than the main one. For a GitHub stacked pull request, GitLens can offer **Delete Branches** for the merged layers' local branches. The same offer follows a merge from the Commit Graph, unless the pull request's branch is your current branch. To stop these offers, select **Don't Show Again**, which sets `suppressPullRequestMergedCleanupPrompt` in `gitlens.advanced.messages`.
 
 To find a pull request that is not in your groups, select **Search for Pull Request...** and enter a term. Launchpad searches the pull requests of all your connected providers, including Azure DevOps and Bitbucket Data Center, for that term. You can also paste a pull request's URL to open that pull request. Pasting a URL works for every connected provider, including Azure DevOps, Azure DevOps Server, Bitbucket, and Bitbucket Data Center.
 
@@ -124,7 +124,7 @@ When AI features are enabled, Start Review asks whether to open the review in an
 
 The **Start Work** command (`gitlens.startWork`) starts work on an issue from your connected integrations: pick the issue, and GitLens creates a branch for it. If you are not signed in, Start Work first asks you to sign in or start a Pro trial before it offers to connect an integration.
 
-You can start work from these places:
+You can start work from places including:
 
 - The Command Palette: `GitLens: Start Work`
 - **Start Work on an Issue…** in Launchpad

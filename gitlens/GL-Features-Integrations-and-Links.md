@@ -72,7 +72,7 @@ These integrations also add commands to open or copy URLs for files, commits, br
 - **Open Repository on Remote** (`gitlens.openRepoOnRemote`) — Open the repository
 - **Copy Remote Repository URL** (`gitlens.copyRemoteRepositoryUrl`) — Copy the repository URL
 
-When you open or copy a link on a remote whose host GitLens does not recognize, or run **Create Pull Request on Remote** for one, GitLens asks what runs on the host, such as **GitHub Enterprise Server** or **Gitea or Forgejo**. It saves a `gitlens.remotes` rule for the host and then finishes the command. You can also run **GitLens: Set Up Remote Provider...** from the Command Palette in a trusted workspace that has remotes. For the steps, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).
+When you open or copy a link in a repository where GitLens recognizes none of the remotes, GitLens asks what runs on the host, such as **GitHub Enterprise Server** or **Gitea or Forgejo**. It also asks when you open or copy a link for a specific remote whose host it does not recognize, or run **Create Pull Request on Remote** for one. It saves a `gitlens.remotes` rule for the host and, once it picks the rule up, finishes the command. You can also run **GitLens: Set Up Remote Provider...** from the Command Palette in a trusted workspace that has remotes. For the steps, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).
 
 ### Connecting the GitHub and GitLab Integration
 
@@ -123,7 +123,7 @@ To connect either integration, let GitLens add the `gitlens.remotes` rule for yo
 To let GitLens add the rule:
 
 1. Open or copy a link on the remote, or run **GitLens: Set Up Remote Provider...** from the Command Palette.
-2. Choose **GitHub Enterprise Server** or **GitLab Self-Managed**.
+2. If GitLens asks, choose the remote to set up. Then choose **GitHub Enterprise Server** or **GitLab Self-Managed**. For an SSH host alias, select **It's a Real Host Name...** first.
 3. In the confirmation message, select **Connect to GitHub Enterprise Server...** or **Connect to GitLab Self-Managed...**.
 
 For details, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).

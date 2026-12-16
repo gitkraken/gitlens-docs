@@ -109,26 +109,30 @@ Use these GitLens commands to open or copy links to files, commits, branches, co
 
 ### Set Up an Unrecognized Remote Host
 
-When you open or copy a link on a remote whose host GitLens does not recognize, or run **Create Pull Request on Remote** for one, GitLens asks what runs on the host before it continues. It does not ask about a host you marked as having no web interface.
+When you open or copy a link in a repository where GitLens recognizes none of the remotes, GitLens asks what runs on the host before it continues. It also asks when you open or copy a link for a specific remote whose host GitLens does not recognize, or run **Create Pull Request on Remote** for one. For a host you marked as having no web interface, GitLens shows a message saying so instead of the picker. Select **Ask Again** in the message to set up the host.
 
 <figure>
   <img src="/wp-content/uploads/gl-remote-setup-01-v2@2x.png" alt="The picker titled GitLens doesn't recognize git.acme-corp.example (origin), listing GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, Gitea or Forgejo, Azure DevOps Server and Gerrit as host types. Below them are Something Else (Custom URLs)... and This Host Has No Web Interface." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Choose what runs on an unrecognized host</figcaption>
 </figure>
 
-1. In the picker, select the host type: **GitHub Enterprise Server**, **GitLab Self-Managed**, **Bitbucket Data Center**, **Gitea or Forgejo**, **Azure DevOps Server**, or **Gerrit**. Types that match the remote's URL move to the top, marked **suggested by the URL**.
+1. If GitLens asks, choose the remote to set up. Then, in the picker, select the host type: **GitHub Enterprise Server**, **GitLab Self-Managed**, **Bitbucket Data Center**, **Gitea or Forgejo**, **Azure DevOps Server**, or **Gerrit**. Types that match the remote's URL move to the top, marked **suggested by the URL**.
 
-   GitLens saves the host as a rule in your `gitlens.remotes` settings. Once GitLens picks up the rule, it finishes the command you ran. The rule goes into your user settings, unless your workspace or workspace folder settings already have `gitlens.remotes` rules.
+   If the host looks like an SSH host alias, GitLens first offers **Set Up Custom URLs...**. Select **It's a Real Host Name...** to see the host types.
+
+   GitLens saves the host as a rule in your `gitlens.remotes` settings. The rule goes into your user settings, unless your workspace or workspace folder settings already have `gitlens.remotes` rules.
+
+   If GitLens picks up the rule within a few seconds, it finishes the command you ran. Otherwise, a message says the rule is saved but not picked up yet. Select **Check Again**, then run the command again, or select **Undo** to remove the rule.
 2. If the confirmation message shows a sample commit link, select it to check that links to the host work. In the message, you can also:
-   - Select **Undo** to remove the rule.
-   - Select **Edit Rule** to review the rule in your settings.
    - For GitHub Enterprise Server, GitLab Self-Managed, Bitbucket Data Center, or Azure DevOps Server, select the **Connect to** option for that host type, such as **Connect to GitLab Self-Managed...**, to connect the integration.
+   - Select **Edit Rule** to review the rule in your settings.
+   - Select **Undo** to remove the rule.
 
-If GitLens cannot confirm that the rule matches the remote's URLs, it opens the rule for you to review instead of saving it.
+GitLens does not save the rule if it cannot confirm that the rule matches the remote's URLs. Instead, it opens the rule in **Custom Remotes** for you to review. In a multi-root workspace whose `gitlens.remotes` rules are in a workspace folder's settings, it opens that folder's `settings.json` instead. If an existing rule already matches the remote first, GitLens opens that rule instead, because a new one would not apply.
 
 The picker also offers:
 
-- **Something Else (Custom URLs)...**: opens **Custom Remotes** in GitLens Settings, where you enter the host's URLs. Pull requests and other host features stay off for the host.
+- **Something Else (Custom URLs)...**: opens **Custom Remotes** in GitLens Settings, where you enter the host's URLs. In a multi-root workspace whose `gitlens.remotes` rules are in a workspace folder's settings, GitLens opens that folder's `settings.json` instead. Pull requests and other host features stay off for the host.
 - **This Host Has No Web Interface**: stops GitLens from asking about the host in every repository. Select **Undo** in the message that follows to change your mind.
 
 To set up a remote later, or to be asked again about a host you marked as having no web interface, run **GitLens: Set Up Remote Provider...** from the Command Palette. The command is available in a trusted workspace that has remotes.
@@ -143,7 +147,7 @@ You connect GitHub or GitLab to GitLens through your GitKraken account, on the [
 ### Steps to Connect
 
 1. Open your integrations in one of these ways:
-   - Open the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>) and run `GitLens: Manage Integrations`.
+   - Open the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>) and run **GitLens: Manage Integrations...**. The command appears once you are signed in to your GitKraken account.
    - Open the Commit Graph and select the **Account** button (your avatar and plan badge) in its header. In the popover, select the **Integrations** row, or **Set up integrations** if nothing is connected yet, to open **Cloud Integrations** in GitLens Settings.
 
 <figure>

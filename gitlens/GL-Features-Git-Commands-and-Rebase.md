@@ -73,8 +73,10 @@ To push tags to a remote, run the **Tag** command and choose **Push Tags**. Pick
 To move a tag that already exists:
 
 1. Run the **Tag** command and choose **Create Tag**.
-2. Enter the existing tag's name. The name box warns *A tag named 'v1.0.0' already exists. Continue to move it with Force Create Tag*.
-3. On the **Confirm Create Tag** step, select **Force Create Tag**, the only option offered. GitLens moves the tag to the commit you chose.
+2. Choose the branch to move the tag to.
+3. Enter the existing tag's name. The name box warns *A tag named 'v1.0.0' already exists. Continue to move it with Force Create Tag*.
+4. Enter an optional message, or leave it empty.
+5. On the **Confirm Create Tag** step, select **Force Create Tag**, the only option offered. GitLens moves the tag to the commit you chose.
 
 The **Confirm Create Tag** step appears for an existing tag even if you skip Create Tag confirmations.
 

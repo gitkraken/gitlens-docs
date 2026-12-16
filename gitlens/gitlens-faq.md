@@ -46,17 +46,7 @@ You sign in to GitLens with your GitKraken account, and sign out from the Commit
 
 ### Sign In to GitLens
 
-To sign in with your GitKraken account:
-
-1. Click the GitLens icon in the sidebar.
-2. Under **GITKRAKEN ACCOUNT**, select `Sign In`.
-
-<figure>
-  <img src="/wp-content/uploads/GL-sign-in-LS-Update.png" alt="GitLens sidebar with sign-in option" class="help-center-img img-bordered">
-  <figcaption style="text-align: center; color: #888">Sign in from the GitLens sidebar</figcaption>
-</figure>
-
-You can also sign in via the VS Code Command Palette:
+To sign in with your GitKraken account from the VS Code Command Palette:
 
 1. Open the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>).
 2. Type and select `GitLens: Sign In to GitKraken...`.
