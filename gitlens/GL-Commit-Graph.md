@@ -87,7 +87,7 @@ At the top of the Commit Graph, you'll see:
 - **Git action** — one button for the next Git step the branch needs, with a menu that repeats that step and holds the branch's other actions
 - **Launchpad** — the rocket button opens a menu with a **Needs you** summary of your pull requests from your connected integrations, **Open Launchpad**, and a **Start** group: **Start Work on an Issue…**, **Start Review on a PR…**, **Create Branch…**, **Create Worktree…**, and **Apply / Pop Stash…**
 - **Notifications** — when you're signed in, a bell shows how many unread messages from GitKraken you have. Select it to see the newest notifications, select **Mark as Read** or **Mark All as Read**, or select **View All Notifications** to open the Notifications inbox in [GitLens Settings](/gitlens/gitlens-settings/)
-- **Account** — the account button opens a popover with your plan and the **Send Feedback**, **Synchronize Status**, **Manage Account**, and **Sign Out** actions, plus rows for your connected integrations, your AI model and GitKraken AI usage, and your agents
+- **Account** — the account button opens a popover with your plan, **Send Feedback**, and, when you're signed in, **Synchronize Status**, **Account Settings**, and **Sign Out**, plus sections for AI, your agents (once AI is set up), and your connected integrations
 
 The Git action button shows the step that fits the branch's state:
 
