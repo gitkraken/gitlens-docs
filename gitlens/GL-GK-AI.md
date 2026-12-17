@@ -14,12 +14,12 @@ git_hosts: [generic]
 integrations: [copilot, openai, google, mistral, azure-ai, ollama, openrouter]
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [gitkraken-ai, ai, commit-messages, explain, changelog, ai-review, ai-providers, ai-credits]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 
 custom_fields:
     nav_category: "gl-gk-ai"
@@ -35,7 +35,7 @@ custom_fields:
     rank_math_description: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
 ---
 
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Use GitKraken AI in GitLens to write commit and stash messages, explain changes, generate changelogs and pull requests, review changes, and resolve conflicts during a rebase. You can also choose your AI provider, track your AI credits, and control which files GitKraken AI sees.
 

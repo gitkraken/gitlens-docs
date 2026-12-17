@@ -478,7 +478,7 @@ You connect GitHub or GitLab to GitLens through your GitKraken account, on the [
 
 1. Open your integrations in one of these ways:
    - Open the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>) and run **GitLens: Manage Integrations...**. The command appears once you are signed in to your GitKraken account.
-   - Open the Commit Graph and select the **Account** button (your avatar and plan badge) in its header. In the popover, select the **Integrations** row, or **Set up integrations** if nothing is connected yet, to open **Cloud Integrations** in GitLens Settings.
+   - Open the Commit Graph and select the **Account** button (your avatar) in its header. In the popover, select the **Integrations** row, or **Set up integrations** if nothing is connected yet, to open **Cloud Integrations** in GitLens Settings.
 
 Open your integrations from the Commit Graph account popover
 
@@ -9846,7 +9846,7 @@ Enjoy GitLens Pro free for 14 days. When you're ready, [upgrade your plan](https
 URL: https://help.gitkraken.com/gitlens/gl-gk-ai/
 Description: GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase.
 
-Last updated: November 2026
+Last updated: December 2026
 
 Use GitKraken AI in GitLens to write commit and stash messages, explain changes, generate changelogs and pull requests, review changes, and resolve conflicts during a rebase. You can also choose your AI provider, track your AI credits, and control which files GitKraken AI sees.
 
@@ -9974,7 +9974,7 @@ GitKraken AI features use credits, and each plan includes a different number of 
 GitLens shows your GitKraken AI usage in two places:
 
 - **GitLens Settings**: Run `GitLens: Open Settings` from the Command Palette and select **Account** under **Setup**. The **GitKraken AI Usage** card shows how many of your weekly credits you have used and when your weekly allowance resets. If your organization has a shared credit pool, a **Weekly Shared Organization Pool** row splits it into your usage, the rest of the organization's usage, and what remains.
-- **Commit Graph header**: Select the **Account** button (your avatar and plan badge) in the Commit Graph header. The **GitKraken AI** row in the popover shows your usage as a percentage; select it to open the Account settings.
+- **Commit Graph header**: Select the **Account** button (your avatar) in the Commit Graph header. The **GitKraken AI** row in the popover shows your usage, as a percentage when your plan has a weekly allowance; select it to open the Account settings.
 
 Both places show **Nearly out** when you have used more than 90% of your credits, and **Allowance used** in red once you have used all of them. On paid plans, the **GitKraken AI Usage** card includes a **Get more AI credits** button if you have no active organization or you are an owner, admin, or billing contact of your active organization. Other organization members see a note to contact their organization admin or owner for more credits.
 
@@ -11386,7 +11386,7 @@ A queued pull request in the PR sheet
 The Commit Graph shows refs to your remotes, branches, and tags.
 - Right-click a branch or tag pill and select **Hide Local Branch**, **Hide Remote Branch**, or **Hide Tag**. To hide whole classes of refs, use the filter dropdown next to the search box (see [Filter Options](#filter-options)).
 - To hide every branch of a remote, including branches added later, right-click one of its remote branches, or the remote in the sidebar **Remotes** panel, and select **Hide Remote**.
-- To show them again, select the hidden branches and tags button at the top of the Commit Graph (its tooltip reads, for example, *2 hidden branches and tags*) to open the **Hidden Branches / Tags** menu, then select the refs to show, or select **Show All**. Hidden branches, remotes, and tags also stay in the sidebar **Branches**, **Remotes**, and **Tags** panels, dimmed and marked **Hidden**. Right-click one and select **Show Local Branch**, **Show Remote Branch**, **Show Tag**, or **Show Remote**.
+- To show them again, select the hidden branches and tags button in the Commit Graph header (its tooltip reads, for example, *2 hidden branches and tags*) to open the **Hidden Branches / Tags** menu, then select the refs to show, or select **Show All**. Hidden branches, remotes, and tags also stay in the sidebar **Branches**, **Remotes**, and **Tags** panels, dimmed and marked **Hidden**. Right-click one and select **Show Local Branch**, **Show Remote Branch**, **Show Tag**, or **Show Remote**.
 - If you jump to a hidden ref, the graph tells you that it's hidden and offers to show it.
 
 Separately from the branches, remotes, and tags you hide, GitLens hides commits that only tool-created refs reach. By default, these are agent checkpoints and prefetched commits from Git maintenance. Hidden commits do not appear in the Commit Graph or in commit search, although a `commit:` search still finds a hidden commit. A commit that any branch, remote, tag, or stash reaches is never hidden. Commit hiding applies to local repositories. To change which refs hide commits, open GitLens Settings (**GitLens: Open Settings**) and select **Hidden Refs** in the **General** group, or edit the `gitlens.hiddenRefPatterns` setting (see [GitLens Settings](/gitlens/gitlens-settings/#general)).
