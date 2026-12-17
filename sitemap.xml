@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://help.gitkraken.com/gitlens/gitlens-docs-home/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,37 +14,37 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gitlens-home/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-integrations/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/home-view/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/side-bar/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-gk-account/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gitlens-settings/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gitlens-release-notes-current/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-parallel-dev-workflow/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-branch-prep-to-ship/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -164,25 +164,25 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-commit-graph/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-review-changes/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-launchpad/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-worktrees/</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -218,7 +218,7 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-features-commit-graph-and-history/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -230,7 +230,7 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-features-pull-requests-and-collaboration/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -242,19 +242,19 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-features-git-commands-and-rebase/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-features-integrations-and-links/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-features-interface-and-customization/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -266,13 +266,19 @@
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gitlens-faq/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://help.gitkraken.com/gitlens/gl-terms-and-conditions/</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://help.gitkraken.com/gitlens/gitlens-troubleshooting/</loc>
+    <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

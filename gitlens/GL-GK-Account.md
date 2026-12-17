@@ -13,12 +13,12 @@ git_hosts: [n/a]
 integrations: []
 hosted_variant: cloud
 status: GA
-last_verified: 2026-09
+last_verified: 2026-12
 llms_include: true
 tags: [account, sign-in, gitkraken-dev, profile, delete-account]
 taxonomy:
   category: gitlens
-last_updated: 2026-09
+last_updated: 2026-12
 custom_fields:
     nav_category: "gl-start-here"
     nav_label: "GitKraken Account"
@@ -31,7 +31,7 @@ custom_fields:
     rank_math_description: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
 ---
 
-<kbd>Last updated: September 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Your GitKraken account works across GitKraken products, including GitLens. Create it on gitkraken.dev or in GitLens, and manage it from GitLens Settings or the Commit Graph header.
 
