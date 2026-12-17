@@ -13,12 +13,12 @@ git_hosts: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, a
 integrations: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, azure-devops, jira, jira-data-center, trello]
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [integrations, remote-providers, jira, autolinks, terminal-links, deep-links]
 taxonomy:
   category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gitlens-features"
     nav_label: "Integrations and Links"
@@ -30,7 +30,7 @@ custom_fields:
     card_description: "Remote provider, GitHub Enterprise Server, GitLab Self-Managed, and Jira integrations, plus autolinks, terminal links, and deep links"
     rank_math_description: "Connect GitLens to GitHub, GitLab, their self-hosted editions, or Jira for richer autolinks and hovers, and share Deep Links to commits, files, and comparisons."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 GitLens turns issue and pull request references in your commits into links, and connecting GitHub, GitLab, GitHub Enterprise Server, GitLab Self-Managed, or Jira adds richer hovers and autolinks. In the integrated terminal, GitLens makes Git references clickable, and Deep Links point teammates to repositories, files, and comparisons.
 
@@ -71,6 +71,8 @@ These integrations also add commands to open or copy URLs for files, commits, br
 - **Copy Pull Request URL** (`gitlens.copyRemotePullRequestUrl`) — Copy the pull request URL
 - **Open Repository on Remote** (`gitlens.openRepoOnRemote`) — Open the repository
 - **Copy Remote Repository URL** (`gitlens.copyRemoteRepositoryUrl`) — Copy the repository URL
+
+When you open or copy a link in a repository where GitLens recognizes none of the remotes, GitLens asks what runs on the host, such as **GitHub Enterprise Server** or **Gitea or Forgejo**. It also asks when you open or copy a link for a specific remote whose host it does not recognize, or run **Create Pull Request on Remote** for one. It saves a `gitlens.remotes` rule for the host and, once it picks the rule up, finishes the command. You can also run **GitLens: Set Up Remote Provider...** from the Command Palette in a trusted workspace that has remotes. For the steps, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).
 
 ### Connecting the GitHub and GitLab Integration
 
@@ -116,7 +118,17 @@ After you connect, autolink hovers show more context: your GitHub Enterprise Ser
 
 ### Connecting GitHub Enterprise Server or GitLab Self-Managed
 
-To connect either integration:
+To connect either integration, let GitLens add the `gitlens.remotes` rule for you, or add it yourself.
+
+To let GitLens add the rule:
+
+1. Open or copy a link on the remote, or run **GitLens: Set Up Remote Provider...** from the Command Palette.
+2. If GitLens asks, choose the remote to set up. Then choose **GitHub Enterprise Server** or **GitLab Self-Managed**. For an SSH host alias, select **It's a Real Host Name...** first.
+3. In the confirmation message, select **Connect to GitHub Enterprise Server...** or **Connect to GitLab Self-Managed...**.
+
+For details, see [Set Up an Unrecognized Remote Host](/gitlens/gl-integrations/#set-up-an-unrecognized-remote-host).
+
+To add the rule yourself:
 
 1. Open `settings.json`:
    - Use the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>) > **Preferences: Open User Settings (JSON)**

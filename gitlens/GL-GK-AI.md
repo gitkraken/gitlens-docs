@@ -14,12 +14,12 @@ git_hosts: [generic]
 integrations: [copilot, openai, google, mistral, azure-ai, ollama, openrouter]
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [gitkraken-ai, ai, commit-messages, explain, changelog, ai-review, ai-providers, ai-credits]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 
 custom_fields:
     nav_category: "gl-gk-ai"
@@ -35,7 +35,7 @@ custom_fields:
     rank_math_description: "GitKraken AI in GitLens writes commit messages, changelogs, and pull request descriptions, reviews your changes, and resolves conflicts during a rebase."
 ---
 
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Use GitKraken AI in GitLens to write commit and stash messages, explain changes, generate changelogs and pull requests, review changes, and resolve conflicts during a rebase. You can also choose your AI provider, track your AI credits, and control which files GitKraken AI sees.
 
@@ -173,7 +173,7 @@ GitKraken AI features use credits, and each plan includes a different number of 
 GitLens shows your GitKraken AI usage in two places:
 
 - **GitLens Settings**: Run `GitLens: Open Settings` from the Command Palette and select **Account** under **Setup**. The **GitKraken AI Usage** card shows how many of your weekly credits you have used and when your weekly allowance resets. If your organization has a shared credit pool, a **Weekly Shared Organization Pool** row splits it into your usage, the rest of the organization's usage, and what remains.
-- **Commit Graph header**: Select the **Account** button (your avatar and plan badge) in the Commit Graph header. The **GitKraken AI** row in the popover shows your usage as a percentage; select it to open the Account settings.
+- **Commit Graph header**: Select the **Account** button (your avatar) in the Commit Graph header. The **GitKraken AI** row in the popover shows your usage, as a percentage when your plan has a weekly allowance; select it to open the Account settings.
 
 Both places show **Nearly out** when you have used more than 90% of your credits, and **Allowance used** in red once you have used all of them. On paid plans, the **GitKraken AI Usage** card includes a **Get more AI credits** button if you have no active organization or you are an owner, admin, or billing contact of your active organization. Other organization members see a note to contact their organization admin or owner for more credits.
 

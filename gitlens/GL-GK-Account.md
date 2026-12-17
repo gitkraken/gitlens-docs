@@ -13,12 +13,12 @@ git_hosts: [n/a]
 integrations: []
 hosted_variant: cloud
 status: GA
-last_verified: 2026-09
+last_verified: 2026-12
 llms_include: true
 tags: [account, sign-in, gitkraken-dev, profile, delete-account]
 taxonomy:
   category: gitlens
-last_updated: 2026-09
+last_updated: 2026-12
 custom_fields:
     nav_category: "gl-start-here"
     nav_label: "GitKraken Account"
@@ -31,7 +31,7 @@ custom_fields:
     rank_math_description: "Create a GitKraken account to sign in to GitLens, check your plan and AI credits in GitLens Settings, and edit or delete the account on gitkraken.dev."
 ---
 
-<kbd>Last updated: September 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Your GitKraken account works across GitKraken products, including GitLens. Create it on gitkraken.dev or in GitLens, and manage it from GitLens Settings or the Commit Graph header.
 
@@ -65,7 +65,7 @@ Once your account is created, it is linked to the primary email associated with 
 After you sign in, you can manage your account from two places in GitLens:
 
 - **GitLens Settings**: Run `GitLens: Open Settings` from the Command Palette and select **Account** under **Setup**. The Account category shows your plan, **Manage Account** and **Sign Out** buttons, your active organization with an option to switch it, and a **GitKraken AI Usage** card with your weekly AI credit usage. On paid plans, owners, admins, and billing contacts of the active organization (and users with no active organization) can select **Get more AI credits** there.
-- **Commit Graph header**: Select the **Account** button (your avatar and plan badge) in the Commit Graph header. The popover offers **Synchronize Status**, **Account Settings**, **Manage Account**, **Sign Out**, and **Switch Active Organization**, along with a **GitKraken AI** row that shows your credit usage.
+- **Commit Graph header**: Select the **Account** button (your avatar) in the Commit Graph header. The popover offers **Send Feedback** and, when you're signed in, account actions such as **Synchronize Status**, **Account Settings**, and **Sign Out**, along with sections for AI, your agents (once AI is set up), and your integrations.
 
 For more about AI credits, see [GitKraken AI Features in GitLens](/gitlens/gl-gk-ai/#check-your-ai-credit-usage).
 

@@ -14,12 +14,12 @@ git_hosts: [generic]
 integrations: [claude-code, codex, copilot-cli, opencode]
 hosted_variant: both
 status: GA
-last_verified: 2026-09
+last_verified: 2026-12
 llms_include: true
 tags: [parallel-development, worktrees, ai-agents, agent-sessions, commit-graph, ai-review, commit-composer]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 
 custom_fields:
     nav_category: "gl-workflows"
@@ -35,7 +35,7 @@ custom_fields:
     entry_order: 10
     rank_math_description: "Use the GitLens Commit Graph to see, monitor, review, and land parallel human and agent work across branches and worktrees"
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 When developers and coding agents work across multiple branches, worktrees, and tasks at the same time, the GitLens Commit Graph shows each stream of work together in one place.
 
@@ -138,7 +138,7 @@ You do not have to wait until parallel work becomes a pull request to understand
 Select **Review Changes…** on a Working Changes row to review human or agent-generated work while it is still in progress. Read the changed files and mark each one viewed, add an AI review with **Review Diff**, or hand the review to your coding agent with **Review in Repo**. When another pass is needed, send the whole review, a focus area, or a single finding to your agent with the **Address … with Agent** actions. See [Review Changes in the Commit Graph](/gitlens/gl-review-changes/).
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with Uncommitted and Branch scope presets above the unstaged changes and the unpushed commit, a checklist reading &quot;1 of 3 viewed&quot; with one file checked as viewed and README.md marked excluded, and an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-review-01-v3@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
 </figure>
 
 Reviewing work earlier helps keep changes understandable before multiple streams of development come back together.
