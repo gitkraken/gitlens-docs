@@ -148,7 +148,7 @@ You connect GitHub or GitLab to GitLens through your GitKraken account, on the [
 
 1. Open your integrations in one of these ways:
    - Open the Command Palette (<kbd>Ctrl/⌘ + Shift + P</kbd>) and run **GitLens: Manage Integrations...**. The command appears once you are signed in to your GitKraken account.
-   - Open the Commit Graph and select the **Account** button (your avatar and plan badge) in its header. In the popover, select the **Integrations** row, or **Set up integrations** if nothing is connected yet, to open **Cloud Integrations** in GitLens Settings.
+   - Open the Commit Graph and select the **Account** button (your avatar) in its header. In the popover, select the **Integrations** row, or **Set up integrations** if nothing is connected yet, to open **Cloud Integrations** in GitLens Settings.
 
 <figure>
   <img src="/wp-content/uploads/gl-connect-remote-integration-01-v4@2x.png" srcset="/wp-content/uploads/gl-connect-remote-integration-01-v4@2x.png" alt="The Commit Graph header's account button with its menu open and the Integrations row ringed, a row of provider icons that opens GitLens Settings > Integrations." class="help-center-img img-bordered">
