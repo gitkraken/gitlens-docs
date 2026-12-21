@@ -13,12 +13,12 @@ git_hosts: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, b
 integrations: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, bitbucket-data-center, azure-devops, azure-devops-server]
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [launchpad, pull-requests, start-review, start-work, code-suggest, cloud-patches]
 taxonomy:
   category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gitlens-features"
     nav_label: "Pull Requests and Collaboration"
@@ -30,7 +30,7 @@ custom_fields:
     card_description: "Launchpad, Start Review and Start Work, Code Suggest, and Cloud Patches"
     rank_math_description: "Track your pull requests in GitLens Launchpad, start a review or start work on an issue, apply Code Suggestions, and share work as Cloud Patches."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Launchpad in GitLens groups your pull requests by status, Start Review sets up a pull request's branch or worktree for review, and Start Work creates a branch for an issue. With Code Suggest you apply the edits reviewers suggest on your pull requests, and with Cloud Patches you share in-progress work before you open a pull request.
 
@@ -69,16 +69,16 @@ Launchpad groups your pull requests (PRs) by status, so you can see which ones n
 
 ### Using Launchpad
 
-Launchpad groups PRs by these statuses:
+Launchpad groups PRs by status. The groups include:
 
-- Ready to merge
-- Blocked
-- Requires follow-up
-- Needs your review
-- Waiting for review
-- In merge queue
-- Draft
-- Snoozed
+- **Ready to Merge**
+- **Blocked**
+- **Requires Follow-up**
+- **Needs Your Review**
+- **Waiting for Review**
+- **In Merge Queue**
+- **Draft**
+- **Snoozed**
 
 Click a PR to:
 
@@ -89,7 +89,11 @@ Click a PR to:
 - Rebase the stack (for a GitHub stacked pull request)
 - Switch to the branch or open in a worktree
 
+After you merge a pull request with **Merge...**, GitLens offers to delete its local branch when the branch's tip still matches the pull request's head. Select **Delete Branch**, or **Delete Worktree** when the branch is checked out in a worktree other than the main one. For a GitHub stacked pull request, GitLens can offer **Delete Branches** for the merged layers' local branches. The same offer follows a merge from the Commit Graph, unless the pull request's branch is your current branch. To stop these offers, select **Don't Show Again**, which sets `suppressPullRequestMergedCleanupPrompt` in `gitlens.advanced.messages`.
+
 To find a pull request that is not in your groups, select **Search for Pull Request...** and enter a term. Launchpad searches the pull requests of all your connected providers, including Azure DevOps and Bitbucket Data Center, for that term. You can also paste a pull request's URL to open that pull request. Pasting a URL works for every connected provider, including Azure DevOps, Azure DevOps Server, Bitbucket, and Bitbucket Data Center.
+
+To start work on an issue, select **Start Work on an Issue…**, listed below **Search for Pull Request...**. It opens the [Start Work](#start-work-pro) issue picker inside Launchpad.
 
 For repositories on GitHub.com that merge through a merge queue, queued pull requests appear in the **In Merge Queue** group with their queue status, and pull requests failing in the queue appear under **Blocked** as **Failing in Merge Queue**. Merge queues are not supported for GitHub Enterprise. For details, see [GitHub Merge Queue](/gitlens/gl-integrations/#github-merge-queue).
 
@@ -120,7 +124,12 @@ When AI features are enabled, Start Review asks whether to open the review in an
 
 The **Start Work** command (`gitlens.startWork`) starts work on an issue from your connected integrations: pick the issue, and GitLens creates a branch for it. If you are not signed in, Start Work first asks you to sign in or start a Pro trial before it offers to connect an integration.
 
-Access it from the Command Palette: `GitLens: Start Work`
+You can start work from places including:
+
+- The Command Palette: `GitLens: Start Work`
+- **Start Work on an Issue…** in Launchpad
+- **Start Work on an Issue...** in the title bar of the **Launchpad** view
+- **Start Work on an Issue…** in the menu of the **Launchpad** button (rocket icon) in the Commit Graph header
 
 GitLens suggests a branch name built from the issue, which you can edit before the branch is created. By default the name is the issue ID followed by its title, such as `ABC-123-update-login-flow`. To change the pattern, set **Branch name format** in the **Start Work** category of [GitLens Settings](/gitlens/gitlens-settings/#integrations) (`gitlens.startWork.branchNameFormat`), using `${id}` for the issue ID and `${title}` for the title, for example `feature/${id}/${title}`.
 

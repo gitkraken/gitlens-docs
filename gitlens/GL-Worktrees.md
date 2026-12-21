@@ -13,12 +13,12 @@ git_hosts: [generic]
 integrations: [claude-code]
 hosted_variant: both
 status: GA
-last_verified: 2026-09
+last_verified: 2026-12
 llms_include: true
 tags: [worktrees, branches, commit-graph, agent-sessions, tasks]
 taxonomy:
     category: gitlens
-last_updated: 2026-09
+last_updated: 2026-12
 
 custom_fields:
     nav_category: "gl-popular-features"
@@ -34,7 +34,7 @@ custom_fields:
     rank_math_description: "Use GitLens Worktrees to develop and test multiple branches in VS Code without switching."
 ---
 
-<kbd>Last updated: September 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 ## Worktrees View
 
@@ -47,7 +47,7 @@ The GitLens **Worktrees** view lets you create, view, and manage [worktrees](htt
 
 This makes it easier to develop or test different branches in parallel while minimizing the context switching between them.  
 
-You can also [customize Worktrees settings](gitlens/gitlens-settings/#worktrees-view-settings) to fit your workflow.
+You can also [customize Worktrees settings](/gitlens/gitlens-settings/#worktrees-view-settings) to fit your workflow.
 
 ### Create a Worktree
 
@@ -64,7 +64,7 @@ GitLens saves your **After Creating** choice to the `gitlens.worktrees.openAfter
 
 ### Delete a Worktree
 
-Git can't delete a branch while a worktree has it checked out. When you delete a branch that's checked out in a worktree, for example with **Delete Branch...** in the **Branches** view or the Git Command Palette, GitLens deletes the branch and its worktree together in one step. The confirmation step is titled **Confirm Delete Branch & Worktree**:
+Git cannot delete a branch while a worktree has it checked out. When you delete a branch that's checked out in a worktree, for example with **Delete Branch...** in the **Branches** view or the Git Command Palette, GitLens deletes the branch and its worktree together in one step. The confirmation step is titled **Confirm Delete Branch & Worktree**:
 
 - The **Delete Branch & Worktree** row shows the branch and the worktree folder that will be deleted.
 - Under **Options**, turn on **Force** to delete the worktree even if it has uncommitted changes. GitLens warns you first when a worktree has uncommitted changes.
@@ -74,7 +74,9 @@ Git can't delete a branch while a worktree has it checked out. When you delete a
   <img src="/wp-content/uploads/gl-worktree-delete-branch-confirm-01-v3@2x.png" class="help-center-img img-bordered" alt="The Confirm Delete Branch & Worktree step for feature/api-hardening: a warning that the worktree has uncommitted changes, the ringed Delete Branch & Worktree row, the Force option, and under Additional Actions Delete Branch (checked) and Delete Upstream." />
 </figure>
 
-If you delete several branches at once and only some of them are checked out in worktrees, GitLens handles those branches and their worktrees in this step, then deletes the remaining branches. When you prune a branch instead of deleting it, the step reads **Prune Branch & Delete Worktree**.
+If you delete several branches at once and only some of them are checked out in worktrees, GitLens handles those branches and their worktrees in this step, then deletes the remaining branches. When you prune a branch instead of deleting it, the step reads **Prune Branch & Delete Worktree**. To learn which branches **Git Prune Branches...** offers, see [Git Command Palette](/gitlens/gl-features-git-commands-and-rebase/#git-command-palette).
+
+When you delete a single branch from a GitLens view or the Commit Graph, and the branch's work has already landed, for example through a merged pull request, the confirmation step says why the delete is safe, such as *Pull request #12 was merged* or *Its changes are in 'origin/main' (likely squash or rebase merged)*. In the **Branches** view, when a landed branch checked out in a worktree has lost its upstream, its upstream status row offers **Delete Worktree...** directly. For more, see [Branches Whose Work Has Landed](/gitlens/side-bar/#branches-whose-work-has-landed).
 
 ### Start an Agent Session in a Worktree
 
@@ -97,7 +99,7 @@ A command-line agent starts in a new integrated terminal opened in the worktree 
 
 Right-click a worktree in the **Worktrees** view, or a worktree's Working Changes row in the Commit Graph, and select **Run Task on Worktree...** to run a VS Code task with the worktree as its working folder. In the task list, select the checkmark next to a task to set or unset it as the default task.
 
-In the Commit Graph, each Working Changes row also has a **Run Default Task** button. The button runs the default task, or asks you to choose one if you haven't set a default yet. Hold <kbd>Alt</kbd> (<kbd>⌥</kbd> on macOS) while selecting the button to choose a different task. While a task runs, selecting the button shows the running task instead of starting another.
+In the Commit Graph, each Working Changes row also has a **Run Default Task** button. The button runs the default task, or asks you to choose one if you have not set a default yet. Hold <kbd>Alt/⌥</kbd> while selecting the button to choose a different task. While a task runs, selecting the button shows the running task instead of starting another.
 
 ## Worktrees in the Commit Graph
 

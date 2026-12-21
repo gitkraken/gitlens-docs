@@ -14,12 +14,12 @@ git_hosts: [generic]
 integrations: [github, github-enterprise, gitlab, gitlab-self-managed, bitbucket, azure-devops, jira, linear, claude-code]
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [getting-started, install, sign-in, commit-graph, launchpad, ai-review, cloud-patches]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
     
 custom_fields:
     nav_category: "gl-start-here"
@@ -32,7 +32,7 @@ custom_fields:
     card_description: "Install GitLens in VS Code or a VS Code-based IDE and try the Commit Graph, inline blame, Launchpad, worktrees, AI Review, Commit Composer, and collaboration features for the first time"
     rank_math_description: "After you install GitLens in VS Code or a VS Code-based IDE, try the Commit Graph, inline blame, Launchpad, and AI review on your own repository."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 Install GitLens, then try its core features on your own repository: the Commit Graph, code history in the editor, pull request reviews, AI review and commits, sharing with your team, and links to your issues.
 
@@ -84,7 +84,7 @@ To try Pro features, [start your free 14-day trial](https://gitkraken.dev/regist
 
 Connecting your code host lets GitLens show pull requests beside your branches and commits. It is also required for Launchpad and Code Suggest.
 
-1. Open the Command Palette and run **GitLens: Manage Integrations**.
+1. Open the Command Palette and run **GitLens: Manage Integrations...**.
 2. Select **Connect** for your provider.
 3. Follow the prompts to authorize GitLens, then return to your IDE.
 

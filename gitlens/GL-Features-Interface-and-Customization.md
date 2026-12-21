@@ -13,12 +13,12 @@ git_hosts: [n/a]
 integrations: []
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [menus, toolbars, modes, multi-diff, welcome-view, display-language]
 taxonomy:
   category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gitlens-features"
     nav_label: "Interface and Customization"
@@ -30,7 +30,7 @@ custom_fields:
     card_description: "Menus and toolbars, modes, the Welcome view, and display language"
     rank_math_description: "Choose where GitLens commands appear in VS Code menus and toolbars, switch modes, open changes in the multi-diff editor, and use GitLens in another language."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 In GitLens settings, you choose which commands appear in VS Code menus and toolbars, and modes such as Zen Mode and Review Mode switch between sets of settings. The Welcome view walks you through GitLens features, and GitLens follows the VS Code display language.
 
@@ -98,6 +98,14 @@ Open it from the GitLens side bar. VS Code's **Get Started** walkthrough for Git
 
 ## Display Language
 
-GitLens follows the VS Code display language. Experimental Spanish, Simplified Chinese, and Traditional Chinese translations are available, and any text that is not translated yet appears in English. GitLens has no separate language setting.
+GitLens follows the VS Code display language. GitLens is translated into Spanish, Simplified Chinese, Traditional Chinese, and Hebrew. The Spanish and Chinese translations are experimental. Any text that is not translated yet appears in English. GitLens has no separate language setting.
 
-To switch languages, install Microsoft's language pack for that language, run **Configure Display Language** from the Command Palette, choose the language, and restart VS Code. The `gitlens.defaultDateLocale` setting still controls only how dates are formatted.
+To switch languages:
+
+1. Install a language pack for the language in VS Code. For Spanish, Simplified Chinese, or Traditional Chinese, install Microsoft's language pack. Microsoft publishes no Hebrew language pack. For Hebrew, install a Hebrew language pack for VS Code from the Visual Studio Marketplace.
+2. Run **Configure Display Language** from the Command Palette and choose the language.
+3. Restart VS Code.
+
+The `gitlens.defaultDateLocale` setting still controls only how dates are formatted.
+
+When the display language is right-to-left and GitLens is translated into it, as with Hebrew, GitLens views and editors such as the Commit Graph, Inspect, GitLens Settings, and Visual File History switch to a right-to-left layout. The Commit Graph rows, the Visual File History chart, code, and keyboard shortcuts stay left-to-right. In every display language, text that people wrote shows in its own direction. This includes commit messages, branch names, file paths, and pull request titles.

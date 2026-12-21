@@ -13,12 +13,12 @@ git_hosts: [generic]
 integrations: []
 hosted_variant: both
 status: GA
-last_verified: 2026-11
+last_verified: 2026-12
 llms_include: true
 tags: [git-command-palette, commands, interactive-rebase, signatures, submodules]
 taxonomy:
   category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 custom_fields:
     nav_category: "gitlens-features"
     nav_label: "Git Commands and Rebase"
@@ -30,7 +30,7 @@ custom_fields:
     card_description: "The Git Command Palette, powerful commands, the Interactive Rebase Editor, signature verification, and submodules"
     rank_math_description: "GitLens guides you through Git commands in the Git Command Palette, sets up interactive rebases, verifies commit signatures, and supports Git submodules."
 ---
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 The Git Command Palette in GitLens walks you through common Git commands step by step, and in the Interactive Rebase Editor you reorder, squash, edit, and drop commits before a rebase runs. GitLens also verifies commit signatures and tracks Git submodules.
 
@@ -70,6 +70,16 @@ To push tags to a remote, run the **Tag** command and choose **Push Tags**. Pick
   <img src="/wp-content/uploads/gl-git-command-palette-push-tags-01-v2@2x.png" class="help-center-img img-bordered" alt="The Git Command Palette's Push Tags step, titled Push Tags, asking to choose tags to push with the repository's v1.0.0, v1.1.0 and v2.0.0 tags listed as selectable rows." />
 </figure>
 
+To move a tag that already exists:
+
+1. Run the **Tag** command and choose **Create Tag**.
+2. Choose the branch to move the tag to.
+3. Enter the existing tag's name. The name box warns *A tag named 'v1.0.0' already exists. Continue to move it with Force Create Tag*.
+4. Enter an optional message, or leave it empty.
+5. On the **Confirm Create Tag** step, select **Force Create Tag**, the only option offered. GitLens moves the tag to the commit you chose.
+
+The **Confirm Create Tag** step appears for an existing tag even if you skip Create Tag confirmations.
+
 When you run **Push** on a branch that has not been published yet, the command shows a publish step (**Confirm Publish**) so you can choose the remote to publish the branch to. If the repository has no remotes, the **Publish** step reads *Cannot publish; No remotes found* and offers two ways forward:
 
 - **Publish Repository…** creates a new remote repository and publishes the current branch to it. It's selected by default when you push the current branch. If you push another branch, it still publishes the current branch, and **Add Remote…** is selected instead.
@@ -95,6 +105,22 @@ When you add a remote with **Add Remote**, from the **Remote** command or the si
 </figure>
 
 If the remote is added but the first fetch from it fails, a warning offers **Remove Remote**. Likewise, if a push cannot reach a remote you have never fetched from, for example one you just added with a mistyped URL, the error offers **Remove Remote**. That button does not appear for a remote you have fetched from before.
+
+**Git Prune Branches...** (the **Branch** command's **Prune Branches** in the Git Command Palette) deletes local branches that were merged or have missing upstreams. It skips the current branch and branches checked out in the main worktree, and lists the other local branches that have an upstream in two groups:
+
+- **Branches**: branches whose upstream branch is missing.
+- **Merged — remote branch kept**: branches whose remote branch still exists. A branch appears here only after GitLens finds that its current tip was merged, through a merged pull request or because its commits or changes are in the branch it merges into. Finding merged pull requests needs a connected hosting integration.
+
+Each row shows why it is offered, such as *Pull request #12 was merged*, *Its commits are in 'main'*, *Its changes are in 'main' (likely squash or rebase merged)*, or *Not known to be merged*. To select every branch known to be merged, click the **Select Merged Branches** button in the title bar. GitLens turns on **Force** for you on the confirmation step only when every selected branch's tip is the head of its merged pull request.
+
+To revert a merge commit:
+
+1. Run the **Revert** command and choose the merge commit.
+2. On the **Choose Parent to Keep** step, choose the parent to keep. GitLens reverts the changes from the other parent. The step lists **Parent 1 (Target Branch)**, selected for you, then **Parent 2 (Merged Branch)**.
+
+If you choose several merge commits, the step lists **Parent 1**, **Parent 2**, and so on, and keeps that parent of each merge commit. The step appears only when every commit you choose is a merge commit. When you mix merge and non-merge commits, GitLens keeps parent 1 without asking, and the confirmation step shows **Keeping Parent 1**.
+
+Whenever parent 1 is kept, the confirmation step warns **Reverting a Merge Commit**. Merging the branch again will not restore its changes, so revert the revert first.
 
 ---
 
@@ -264,8 +290,6 @@ To show the signature status in a custom commit tooltip, use the `${signature}` 
 Use the **SSH Allowed Signers** editor to manage your trusted SSH signers. The editor lists the signers of SSH-signed commits from your recent history, with their avatars, and you select which keys to trust. GitLens saves the trusted entries to your SSH `allowed_signers` file.
 
 Open it from the Command Palette with `GitLens: Edit SSH Allowed Signers...` (`gitlens.git.editAllowedSigners`).
-
-Access it from the Command Palette: `GitLens: Edit SSH Allowed Signers...` (`gitlens.git.editAllowedSigners`)
 
 ***
 

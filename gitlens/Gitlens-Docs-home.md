@@ -14,12 +14,12 @@ git_hosts: [generic]
 integrations: [github, gitlab, bitbucket, azure-devops, jira]
 hosted_variant: both
 status: GA
-last_verified: 2026-09
+last_verified: 2026-12
 llms_include: true
 tags: [overview, commit-graph, launchpad, worktrees, ai, blame, integrations]
 taxonomy:
     category: gitlens
-last_updated: 2026-11
+last_updated: 2026-12
 
 custom_fields:
     nav_category: "gitlens-docs-home"
@@ -30,7 +30,7 @@ custom_fields:
     rank_math_description: "GitLens, the open-source Git extension for VS Code, brings history, branches, worktrees, pull requests, and coding agent activity into one view in the editor."
 ---
 
-<kbd>Last updated: November 2026</kbd>
+<kbd>Last updated: December 2026</kbd>
 
 GitLens is an [open-source](https://github.com/gitkraken/vscode-gitlens) Git extension for Visual Studio Code, built and maintained by GitKraken. It is the most installed Git extension for VS Code, and it also runs in VS Code-based IDEs such as Cursor, Windsurf, Trae, and Kiro.
 
@@ -80,7 +80,7 @@ Read [AI Agents in GitLens](/gitlens/gl-agents/) for agent sessions, Start Work 
 From the Commit Graph, you can review a change file by file, add an AI review or hand the review to your coding agent, send findings back to your agent for another pass, sort a pile of working changes into separate commits with Commit Composer, and compare any two revisions. GitKraken AI also generates commit messages, stash messages, pull request descriptions, and changelogs, explains what a commit or branch did, and automates rebases and conflict resolution.
 
 <figure>
-  <img src="/wp-content/uploads/gl-graph-review-01-v2@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with Uncommitted and Branch scope presets above the unstaged changes and the unpushed commit, a checklist reading &quot;1 of 3 viewed&quot; with one file checked as viewed and README.md marked excluded, and an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
+  <img src="/wp-content/uploads/gl-graph-review-01-v3@2x.png" alt="Commit Graph in Review mode: the Reviewing Changes panel with a Commits pane whose header holds the branch and Scope: with the Uncommitted preset selected, above the unstaged changes and the unpushed commit. Below, the checklist reads &quot;1 of 3 viewed&quot; with reports.ts checked and README.md tagged excluded, over an instructions box with Review Diff, Orient and Review in Repo." class="help-center-img img-bordered">
   <figcaption style="text-align:center; color:#888">Review your changes in the Commit Graph before you open a pull request.</figcaption>
 </figure>
 
